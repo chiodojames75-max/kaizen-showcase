@@ -1,15 +1,15 @@
 /* Oct 24 · Today option A "Grove on top" (see kztoday-1024e.js). Old parts hide only once the new ones are built (html.kz-tA). */
 
 /* header, every page: the streak replaces water; the visitor feed button is gone (the Grove replaced visitors) */
-html.kz-hA .kz-hright [data-kz-water]:not(#kz-n1):not(#kz-n2) { display: none !important; }
-html.kz-hA .kz-hright [data-kz-feed]:not(#kz-n1):not(#kz-n2) { display: none !important; }
-html.kz-hA .kz-hright [data-kz-streak-pill]:not(#kz-n1):not(#kz-n2) { display: inline-flex !important; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px !important; border-radius: 18px; background: #1C1C1E !important; color: #FF9F0A !important; }
+html.kz-hA .kz-hright [data-kz-water]:not(#Q#Q) { display: none !important; }
+html.kz-hA .kz-hright [data-kz-feed]:not(#Q#Q) { display: none !important; }
+html.kz-hA .kz-hright [data-kz-streak-pill]:not(#Q#Q) { display: inline-flex !important; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px !important; border-radius: 18px; background: #1C1C1E !important; color: #FF9F0A !important; }
 html.kz-hA .kz-hright [data-kz-streak-pill] svg { width: 15px; height: 15px; }
 html.kz-hA .kz-hright [data-kz-streak-pill] b { color: #FFFFFF; font-size: 15px; font-weight: 700; }
 
 /* Today: the old single-tree card, its folded strip, the visitors and the "Your trees" strip */
-html.kz-tA #kz-today-s1 :is(.kz-pcard, .kz-pstrip, .kz-visitor):not(#kz-n1):not(#kz-n2),
-html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html.kz-tA #kz-today-s1 :is(.kz-pcard, .kz-pstrip, .kz-visitor):not(#Q#Q),
+html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#Q#Q) { display: none !important; }
 
 .kzt-hero { position: relative; display: block; height: 236px; margin: 12px 0 0; border-radius: 22px; background: #0E120E; overflow: hidden; color: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; font-family: var(--kz-sans, -apple-system, system-ui, sans-serif); }
 .kzt-hero[hidden] { display: none; }
@@ -41,7 +41,7 @@ html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#k
 .kzt-prog.all .kzt-bar i { background: #34C759; }
 
 /* goal rows: the goal's own tree on the left (taken out of the row's grid so its columns stay as they are) */
-#kz-today-s1 .kz-goal.kzt-has:not(#kz-n1):not(#kz-n2) { padding-left: 70px !important; }
+#kz-today-s1 .kz-goal.kzt-has:not(#Q#Q) { padding-left: 70px !important; }
 #kz-today-s1 .kz-goal > .kzt-th { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 12px; background: #0E120E; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; pointer-events: none; z-index: 1; }
 #kz-today-s1 .kz-goal > .kzt-th img { width: auto; max-width: 40px; object-fit: contain; object-position: 50% 100%; }
 

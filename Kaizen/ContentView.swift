@@ -21,11 +21,11 @@ import StoreKit
 let kaizenHome = URL(string: "kaizen://app/")!
 
 // Backgrounds (dark only since Oct 23; the colours still resolve correctly if a light style is ever added back)
-let kzBackground = UIColor { $0.userInterfaceStyle == .light ? UIColor(red: 242 / 255, green: 242 / 255, blue: 247 / 255, alpha: 1) : UIColor(red: 11 / 255, green: 11 / 255, blue: 13 / 255, alpha: 1) }   // Nov 6: off-black, same as the pages (kzbg-1106.css)
+let kzBackground = UIColor { $0.userInterfaceStyle == .light ? UIColor(red: 242 / 255, green: 242 / 255, blue: 247 / 255, alpha: 1) : UIColor(red: 0, green: 0, blue: 0, alpha: 1) }   // Nov 14 (James: "change the background back to black"): pure black, same as the pages (kzsimple-1114.css)
 let kzRaised = UIColor { $0.userInterfaceStyle == .light ? .white : UIColor(red: 28 / 255, green: 28 / 255, blue: 30 / 255, alpha: 1) }
 // Oct 21: two-tone black split down the middle (same line as the logo's seam): left pure black, right a touch lighter
 let kzBackgroundRight = kzBackground   // Oct 22 (later): one colour, no two-tone
-let kzGold = UIColor(red: 226 / 255, green: 185 / 255, blue: 59 / 255, alpha: 1)
+let kzGold = UIColor(red: 255 / 255, green: 106 / 255, blue: 26 / 255, alpha: 1)   // Nov 14: the one accent is orange (#FF6A1A)
 
 struct ContentView: View {
     // Oct 26: launch skeleton (James picked B): grey shapes in Today's layout from the very first frame,
@@ -287,6 +287,21 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         }
     }
 
+    // Nov 12 · James: "make the bottom glass bar a little smaller". Apple's glass bar has no size setting, so it's drawn at 88%,
+    // pinned to the same bottom edge (taps scale with it). Reset before UIKit lays it out so its frame math stays normal.
+    private let barScale: CGFloat = 0.88
+    override func viewWillLayoutSubviews() {
+        tabBar.transform = .identity
+        super.viewWillLayoutSubviews()
+    }
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard #available(iOS 26.0, *) else { return }
+        let h = tabBar.bounds.height
+        let lift = view.bounds.height - tabBar.frame.maxY
+        tabBar.transform = CGAffineTransform(translationX: 0, y: (h * (1 - barScale)) / 2 + lift * (1 - barScale) * 0.5).scaledBy(x: barScale, y: barScale)
+    }
+
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
         UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.7)
         // Tapping the tab you're on: back to its main screen (iOS does that), or scroll to the top if you're already there
@@ -307,6 +322,21 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
                     waitTask?.cancel()
                     waitTask = Task { @MainActor [weak self] in
                         try? await Task.sleep(nanoseconds: 500_000_000)
+                        guard let self, !Task.isCancelled else { return }
+                        self.finishWait(i)
+                    }
+                    return false
+                }
+                // Nov 14 g (James: Growth "still shows the old version for a millisecond before it loads the new one"): a tab whose
+                // data changed is no longer shown old and then swapped. It's rebuilt first (it stays on the current screen, at
+                // most 0.7 s) and opens already fresh. Tapping it again opens it at once.
+                let stale = dirty.contains(ObjectIdentifier(w)) || buffers[i] != nil
+                if stale && waitingTab != i && n.viewControllers.count == 1 {
+                    if buffers[i] == nil { dirty.remove(ObjectIdentifier(w)); rebuild(i) }
+                    waitingTab = i
+                    waitTask?.cancel()
+                    waitTask = Task { @MainActor [weak self] in
+                        try? await Task.sleep(nanoseconds: 700_000_000)
                         guard let self, !Task.isCancelled else { return }
                         self.finishWait(i)
                     }
@@ -432,7 +462,9 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     }
 
     // MARK: Prebuilt deeper pages (Oct 23)
-    static let warmPaths = ["pages/my-goals", "pages/goal", "pages/journal", "pages/archived-goals", "pages/growth"]
+    // Nov 14 (James: Plan/Growth slow or blank): only the goal screen is kept prebuilt; the rest load on demand. Fewer live
+    // pages means iOS stops killing them for memory, and a check-off no longer reloads ten pages behind your back.
+    static let warmPaths = ["pages/goal"]
     private var warm: [String: KaizenPage] = [:]
     private var switching = false   // a prebuilt goal screen is switching goals; ignore extra taps meanwhile
     private lazy var warmHost: UIView = {
@@ -592,9 +624,11 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
             try? await Task.sleep(nanoseconds: 1_200_000_000)
             guard let self, !Task.isCancelled else { return }
             let seen = self.visibleWeb
-            for w in self.allWebs() where w !== seen && self.dirty.remove(ObjectIdentifier(w)) != nil {
+            // Nov 14: only the 5 tab screens are refreshed ahead of time (a prebuilt deeper page refreshes when it's opened),
+            // spaced out so the screen you're using never stutters
+            for w in (0..<5).compactMap({ self.rootWeb($0) }) where w !== seen && self.dirty.remove(ObjectIdentifier(w)) != nil {
                 self.reloadQuietly(w)
-                try? await Task.sleep(nanoseconds: 220_000_000)   // one screen at a time, so the one you're on stays smooth
+                try? await Task.sleep(nanoseconds: 450_000_000)   // one screen at a time, so the one you're on stays smooth
                 if Task.isCancelled { return }
             }
         }
@@ -632,7 +666,13 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         // if the page never says it's drawn, swap anyway after a moment
         Task { @MainActor [weak self, weak web] in
             try? await Task.sleep(nanoseconds: 2_500_000_000)
-            if let self, let web { _ = self.bufferReady(web) }
+            guard let self, let web, self.buffers[i]?.web === web else { return }
+            // Nov 14 (James: "sometimes it doesn't even load the page"): a fresh copy that never drew is thrown away instead of
+            // being swapped in blank; the old screen stays and is refreshed again the next time you open the tab
+            if self.drawn.contains(ObjectIdentifier(web)) || (web.url != nil && !web.isLoading) { _ = self.bufferReady(web); return }
+            self.buffers.removeValue(forKey: i); self.rebuffer.remove(i); self.retire(web, for: nil)
+            if let old = self.rootWeb(i) { self.dirty.insert(ObjectIdentifier(old)) }
+            if self.waitingTab == i { self.finishWait(i) }
         }
     }
 
@@ -648,7 +688,15 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
                 page.view.layoutIfNeeded()
             }
             if n === selectedViewController, n.view.window != nil {
-                UIView.transition(with: n.view, duration: 0.16, options: [.transitionCrossDissolve, .allowUserInteraction], animations: swap)
+                // Nov 14 f (James: Growth "glitches and looks like it's loading another tab for a millisecond"): moving the
+                // fresh page into place can show one empty frame before it draws. A still picture of the old screen stays on
+                // top while that happens, then fades away, so you only ever see the old screen turn into the new one.
+                let still = n.view.snapshotView(afterScreenUpdates: false)
+                if let still { still.frame = n.view.bounds; still.isUserInteractionEnabled = false; n.view.addSubview(still) }
+                swap()
+                if let still {
+                    UIView.animate(withDuration: 0.18, delay: 0.12, options: [.allowUserInteraction, .curveEaseOut], animations: { still.alpha = 0 }, completion: { _ in still.removeFromSuperview() })
+                }
             } else { swap() }
             if let old, old !== page.web { retire(old, for: page.web) }
         } else {
@@ -872,6 +920,11 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             web?.scrollView.isScrollEnabled = on
             // Oct 23: and the tab bar steps aside, like any iOS sheet, so the sheet's bottom buttons (Lock in, Add goal, Share...) can be tapped
             tabs?.overlay(open: !on, from: message.webView)
+        case "dragLock":   // Nov 15: while a Plan task is lifted to move it, the page can't scroll (a scroll would cancel the drag)
+            let on = (body["on"] as? Bool) ?? false
+            let sv = (message.webView ?? web)?.scrollView
+            sv?.isScrollEnabled = !on
+            sv?.panGestureRecognizer.isEnabled = !on
         case "kbHold":   // Oct 22: a text box was just tapped - hold the view still until the keyboard is up
             holdScroll(for: 0.7)
         case "dirty":   // Oct 22 (live tabs): saved data changed on this screen
@@ -889,15 +942,21 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             let items = body["items"] as? [[String: Any]] ?? []
             let on = body["on"] as? Bool ?? false
             let ask = body["ask"] as? Bool ?? false
-            KaizenNotify.sync(items, on: on, ask: ask) { [weak self] ok in
+            KaizenNotify.sync(items, on: on, ask: ask) { [weak self, weak wv = message.webView] ok in
                 if ask && !ok { self?.notificationsOff() }
+                KaizenNotify.report(to: wv)
             }
+        case "notifyStatus":   // Nov 14 i: the Reminders sheet shows what this phone really has scheduled
+            KaizenNotify.report(to: message.webView)
+        case "notifyTest":     // Nov 14 i: "Send a test" in the Reminders sheet, arrives in 5 seconds
+            KaizenNotify.test { [weak wv = message.webView] in KaizenNotify.report(to: wv) }
         case "todoSync":
             // To-dos with a set time: the page sends every upcoming reminder; the phone keeps exactly those
             let items = body["items"] as? [[String: Any]] ?? []
             let ask = body["ask"] as? Bool ?? false
-            KaizenTodoReminders.sync(items, ask: ask) { [weak self] ok in
+            KaizenTodoReminders.sync(items, ask: ask) { [weak self, weak wv = message.webView] ok in
                 if ask && !ok { self?.notificationsOff() }
+                KaizenNotify.report(to: wv)
             }
         default:
             break
@@ -1267,7 +1326,9 @@ enum KaizenNotify {
             guard on else { done(true); return }
             KaizenReminders.disable()   // the old morning/evening reminders step aside: one system, no doubles
             var settings = await center.notificationSettings()
-            if settings.authorizationStatus == .notDetermined && ask {
+            // Nov 14 i: after a reinstall iOS forgets the permission while your saved reminders come back; ask again
+            // instead of silently scheduling nothing
+            if settings.authorizationStatus == .notDetermined && (ask || !items.isEmpty) {
                 _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
                 settings = await center.notificationSettings()
             }
@@ -1297,12 +1358,55 @@ enum KaizenNotify {
     }
 }
 
+extension KaizenNotify {
+    /// Tells the page what iOS really has: permission and how many Kaizen reminders are waiting.
+    static func report(to webView: WKWebView?) {
+        guard let webView else { return }
+        Task { @MainActor in
+            let center = UNUserNotificationCenter.current()
+            let settings = await center.notificationSettings()
+            let pending = await center.pendingNotificationRequests()
+            let ours = pending.filter { $0.identifier.hasPrefix("kzn-") || $0.identifier.hasPrefix("kzt-") }
+            let next = ours.compactMap { ($0.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() ?? ($0.trigger as? UNTimeIntervalNotificationTrigger)?.nextTriggerDate() }.min()
+            let auth: String
+            switch settings.authorizationStatus {
+            case .authorized, .provisional, .ephemeral: auth = "on"
+            case .denied: auth = "denied"
+            case .notDetermined: auth = "unknown"
+            @unknown default: auth = "on"
+            }
+            let nextMs = next.map { String(Int($0.timeIntervalSince1970 * 1000)) } ?? "0"
+            let js = "window.__kzNotifyStatus={auth:'\(auth)',pending:\(ours.count),next:\(nextMs)};document.dispatchEvent(new CustomEvent('kz:nstatus'));0"
+            webView.evaluateJavaScript(js, completionHandler: nil)
+        }
+    }
+
+    /// One test reminder in 5 seconds, so you can see that reminders reach this phone.
+    static func test(done: @escaping () -> Void) {
+        Task { @MainActor in
+            let center = UNUserNotificationCenter.current()
+            var settings = await center.notificationSettings()
+            if settings.authorizationStatus == .notDetermined {
+                _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+                settings = await center.notificationSettings()
+            }
+            let content = UNMutableNotificationContent()
+            content.title = "Kaizen"
+            content.body = "Reminders are working on this phone."
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
+            try? await center.add(UNNotificationRequest(identifier: "kzx-test", content: content, trigger: trigger))
+            done()
+        }
+    }
+}
+
 enum KaizenTodoReminders {
     static func sync(_ items: [[String: Any]], ask: Bool, done: @escaping (Bool) -> Void) {
         Task { @MainActor in
             let center = UNUserNotificationCenter.current()
             var settings = await center.notificationSettings()
-            if settings.authorizationStatus == .notDetermined && ask && !items.isEmpty {
+            if settings.authorizationStatus == .notDetermined && !items.isEmpty {
                 _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
                 settings = await center.notificationSettings()
             }

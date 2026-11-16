@@ -71,16 +71,15 @@
     return out;
   }
   K.notifyLeft = left;
-  var TITLES = ['%n left today', 'Still %n to go', '%n left. You’ve got this'];
+  var TITLES = ['%t left today', 'Still %t to go', '%t left. You’ve got this'];
   function message(l, slotMin, i, first) {
-    var items = [], n = l.names.length + (l.k66 ? 1 : 0) + (slotMin >= 21 * 60 && l.quit ? 1 : 0);
+    // Nov 10 (v1): a count, never a list. "5 things left today" reads like something you can finish; a list reads like a chore.
+    var quit = slotMin >= 21 * 60 && l.quit ? 1 : 0, rest = l.names.length + quit, n = rest + (l.k66 ? 1 : 0);
     if (!n) return null;
-    if (l.k66) items.push('Kaizen 66: ' + l.k66.name);
-    if (slotMin >= 21 * 60 && l.quit) items.push(l.quit === 1 ? '1 quit check-in' : l.quit + ' quit check-ins');   // only checkable from 9 PM, so it goes near the top
-    l.names.forEach(function (x) { items.push(x); });
-    var body = items.slice(0, 4).map(function (x) { return String(x).slice(0, 60); }).join(', ') + (items.length > 4 ? ' +' + (items.length - 4) + ' more' : '');
-    var title = l.k66 && (first || i % 3 === 0) ? 'Kaizen 66 · Day ' + l.k66.day + ' still open' : first ? (n === 1 ? '1 thing today' : n + ' things today') : TITLES[i % TITLES.length].replace('%n', n);
-    return { title: title.slice(0, 80), body: body.slice(0, 240) };
+    var things = function (k) { return k === 1 ? '1 thing' : k + ' things'; };
+    if (l.k66 && (first || i % 3 === 0)) return { title: ('Kaizen 66 · Day ' + l.k66.day + ' is still open').slice(0, 80), body: rest ? 'Plus ' + things(rest) + ' left today.' : 'One check-off keeps the climb going.' };
+    var title = first ? (n === 1 ? '1 thing today' : n + ' things today') : TITLES[i % TITLES.length].replace('%t', things(n));
+    return { title: title.slice(0, 80), body: l.k66 ? 'Including your Kaizen 66.' : 'Open Kaizen to check them off.' };
   }
   // the reminders for the next days, newest-first-capped
   function plan(now) {

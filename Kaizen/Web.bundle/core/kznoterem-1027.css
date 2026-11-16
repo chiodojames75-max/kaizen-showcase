@@ -10,5 +10,5 @@ html body .kznr-notes b { font-size: 16px; font-weight: 600; color: #fff; }
 html body .kznr-notes small { font-size: 13px; line-height: 1.35; color: #8E8E93; }
 html body .kzn-prev .kznr-list { white-space: pre-line; line-height: 1.5; }
 /* every close X in the app is just the X (no circle or pill behind it) */
-html body :is(.kzn-x, .kzo-x, .kzaw-x, .kz66-x, .kz-wc-x, .kz-p4-x, [data-kz-close], [data-kz-menu-close], [data-t="pv-close"], [data-t="pm-close"], [data-dy="close"]):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4):not(#kz-n5):not(#kz-n6):not(#kz-n7):not(#kz-n8):not(#kz-n9):not(#kz-n10) {
+html body :is(.kzn-x, .kzo-x, .kzaw-x, .kz66-x, .kz-wc-x, .kz-p4-x, [data-kz-close], [data-kz-menu-close], [data-t="pv-close"], [data-t="pm-close"], [data-dy="close"]):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) {
   background: none !important; box-shadow: none !important; border: 0 !important; color: #AEAEB2 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

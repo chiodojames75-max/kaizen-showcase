@@ -185,7 +185,7 @@
   });
   K.reminderICS = function (m, evening) {
     var d = K.addDays(K.today(), 1), ymd = K.key(d).replace(/-/g, ''), pad = function (n) { return String(n).padStart(2, '0'); };
-    var url = "https://yzinwv-8v.myshopify.com/", nm = K.treeNamed() ? K.treeName() : 'your tree', stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var url = "https://kaizengrow.app/", nm = K.treeNamed() ? K.treeName() : 'your tree', stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
     var ev = function (uid, hh, mm, title, desc) {
       return ['BEGIN:VEVENT', 'UID:' + uid + '-' + stamp + '@kaizen', 'DTSTAMP:' + stamp, 'DTSTART:' + ymd + 'T' + pad(hh) + pad(mm) + '00', 'DURATION:PT5M', 'RRULE:FREQ=DAILY', 'SUMMARY:' + title, 'DESCRIPTION:' + desc + '\\n' + url, 'URL:' + url, 'TRANSP:TRANSPARENT',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
@@ -439,7 +439,7 @@
     });
   };
   K.share = function () {
-    var url = "https://yzinwv-8v.myshopify.com/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
+    var url = "https://kaizengrow.app/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
     return K.shareCard().then(function (blob) {
       var file = blob && new File([blob], 'kaizen-' + K.key(K.today()) + '.png', { type: 'image/png' });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text: text + ' ' + url }).then(function () { K.track('kz_share', { via: 'sheet' }); }).catch(function () {});

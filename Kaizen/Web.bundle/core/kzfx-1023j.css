@@ -1,6 +1,6 @@
 /* Oct 23 fix pass */
 /* 1. Nothing rides up under the status bar or the Dynamic Island: every sheet stops 12 pt below the safe area */
-html body .kz-sheet49 .kz-sheet-in:not(#kz-none):not(#kz-fx) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
+html body .kz-sheet49 .kz-sheet-in:not(#Q#Q) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
 html body .kz-p4 .kz-p4-in { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
 /* 2. Today's tree picture: one rounded edge (the box's), art edge to edge, soil-colored behind so no dark corners show */
 html body .kz-pcard-tree svg, html body .kz-pcard-tree svg.kz-lifetree { border-radius: 0 !important; display: block; width: 100% !important; height: 100% !important; }

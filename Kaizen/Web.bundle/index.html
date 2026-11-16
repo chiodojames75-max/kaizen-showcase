@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><link rel="stylesheet" href="/core/kzgate-1028.css"><script src="/core/kzb-6686e5cb4b.js"></script><style id="kz-skel-css">/* Oct 26: launch skeleton (James picked B): grey shapes in Today's layout while it finishes drawing, then a cross-fade */html.kz-sk:not(.kz-shown) body{opacity:1!important}html.kz-sk:not(.kz-shown) body>*:not(#kz-skel){opacity:0!important}html.kz-fading body>*{transition:opacity .22s ease-out}#kz-skel{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#000;padding:env(safe-area-inset-top,47px) 20px 0;box-sizing:border-box;display:flex;flex-direction:column}html.kz-shown #kz-skel{opacity:0}#kz-skel i{display:block;border-radius:7px;background:#1C1C1E}#kz-skel .r{display:flex;align-items:center;gap:10px}#kz-skel .c{border-radius:22px;background:#121214}#kz-skel .row{display:flex;align-items:center;gap:22px;height:52px;border-bottom:1px solid #1A1A1C}#kz-skel .row:last-child{border-bottom:0}@media (prefers-reduced-motion:no-preference){#kz-skel .c,#kz-skel i{animation:kzsk 1.1s ease-in-out infinite alternate}}@keyframes kzsk{from{opacity:.75}to{opacity:1}}</style><style id="kz-gate">html{background:#000}html:not(.kz-shown) body{opacity:0!important}html.kz-shown body{transition:opacity .16s ease-out}</style><script>document.documentElement.classList.add("kz-sk")</script><script id="kz-gate-js">/* Oct 26: show the screen only once it has finished drawing (no flashes of older layouts while the page sets itself up). Revealed after 100 ms with no changes, or at 700 ms at most. */(function(){var d=document.documentElement,done=0,last=0,t0=0;function show(){if(done)return;done=1;try{mo.disconnect()}catch(e){}d.classList.add("kz-fading");d.classList.add("kz-shown");setTimeout(function(){d.classList.remove("kz-fading");var k=document.getElementById("kz-skel");if(k)k.remove()},420)}var mo=new MutationObserver(function(){last=Date.now()});mo.observe(d,{subtree:true,childList:true,attributes:true,characterData:true});function tick(){var n=Date.now();if(n-last>100||n-t0>700)show();else requestAnimationFrame(tick)}function go(){t0=last=Date.now();requestAnimationFrame(function(){requestAnimationFrame(tick)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();setTimeout(show,1500)})();</script><meta http-equiv="Content-Security-Policy" content="default-src 'self' kaizen:; script-src 'self' kaizen: 'unsafe-inline'; style-src 'self' kaizen: 'unsafe-inline'; img-src 'self' kaizen: data: blob:; font-src 'self' kaizen: data:; media-src 'self' kaizen: data: blob:; connect-src 'self' kaizen: data: blob:; frame-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><script src="/core/kzb-823243f827.js"></script><script>/* Oct 22: tab slide direction, set before the first frame */try{var kzd=JSON.parse(sessionStorage.getItem('kz_vtdir')||'null');sessionStorage.removeItem('kz_vtdir');if(kzd&&Date.now()-kzd.t<2500)document.documentElement.classList.add('kz-vt','kz-vt-'+kzd.d);}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0D0F13"><meta name="format-detection" content="telephone=no"><title>Today · Kaizen</title><link rel="stylesheet" href="/core/c308fb0c3e38.css"><script>(function(){var id="fresh-2026-10-22";try{if(localStorage.getItem("kzreset")!==id){Object.keys(localStorage).forEach(function(k){if(k.indexOf("kz_")===0)localStorage.removeItem(k)});try{sessionStorage.clear()}catch(e){}localStorage.setItem("kzreset",id)}}catch(e){}})();</script><script src="/core/d8db67ae2f89.js"></script><script src="/art/sprites.js"></script><link rel="stylesheet" href="/core/6c39794d2aaf.css"><script src="/core/1483bd119abb.js"></script><script>(function(){var y=null,F=/^(INPUT|TEXTAREA|SELECT)$/;document.addEventListener("focusin",function(e){if(F.test(e.target.tagName)&&y===null&&!document.documentElement.classList.contains("kz-lock"))y=window.scrollY;},true);document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(a&&F.test(a.tagName))return;if(y!==null){if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);y=null;}},80);},true);})();</script><link rel="stylesheet" href="/core/e58c600ad45e.css">
+<!doctype html><html lang="en"><head><link rel="stylesheet" href="/core/kzgate-1028.css"><script src="/core/kzb-1d74ec5cc7.js"></script><style id="kz-skel-css">/* Oct 26: launch skeleton (James picked B); Nov 15: redrawn to match the new plain-row Today. Grey shapes in Today's layout while it finishes drawing, then a cross-fade */html.kz-sk:not(.kz-shown) body{opacity:1!important}html.kz-sk:not(.kz-shown) body>*:not(#kz-skel){opacity:0!important}html.kz-fading body>*{transition:opacity .22s ease-out}#kz-skel{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#000;padding:env(safe-area-inset-top,47px) 20px 0;box-sizing:border-box;display:flex;flex-direction:column}html.kz-shown #kz-skel{opacity:0}#kz-skel i{display:block;border-radius:7px;background:#1C1C1E}#kz-skel .r{display:flex;align-items:center;gap:10px}#kz-skel .c{border-radius:22px;background:#121214}#kz-skel .row{display:flex;align-items:center;gap:22px;height:52px;border-bottom:1px solid #1A1A1C}#kz-skel .ls{margin-top:4px}#kz-skel .row:last-child{border-bottom:0}@media (prefers-reduced-motion:no-preference){#kz-skel .c,#kz-skel i{animation:kzsk 1.1s ease-in-out infinite alternate}}@keyframes kzsk{from{opacity:.75}to{opacity:1}}</style><style id="kz-gate">html{background:#000}html:not(.kz-shown) body{opacity:0!important}html.kz-shown body{transition:opacity .16s ease-out}</style><script>document.documentElement.classList.add("kz-sk")</script><script id="kz-gate-js">/* Oct 26: show the screen only once it has finished drawing (no flashes of older layouts while the page sets itself up). Revealed after 100 ms with no changes, or at 700 ms at most. */(function(){var d=document.documentElement,done=0,last=0,t0=0;function show(){if(done)return;done=1;try{mo.disconnect()}catch(e){}d.classList.add("kz-fading");d.classList.add("kz-shown");setTimeout(function(){d.classList.remove("kz-fading");var k=document.getElementById("kz-skel");if(k)k.remove()},420)}var mo=new MutationObserver(function(){last=Date.now()});mo.observe(d,{subtree:true,childList:true,attributes:true,characterData:true});function tick(){var n=Date.now();if(n-last>100||n-t0>700)show();else requestAnimationFrame(tick)}function go(){t0=last=Date.now();requestAnimationFrame(function(){requestAnimationFrame(tick)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();setTimeout(show,1500)})();</script><meta http-equiv="Content-Security-Policy" content="default-src 'self' kaizen:; script-src 'self' kaizen: 'unsafe-inline'; style-src 'self' kaizen: 'unsafe-inline'; img-src 'self' kaizen: data: blob:; font-src 'self' kaizen: data:; media-src 'self' kaizen: data: blob:; connect-src 'self' kaizen: data: blob:; frame-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><script src="/core/kzb-823243f827.js"></script><script>/* Oct 22: tab slide direction, set before the first frame */try{var kzd=JSON.parse(sessionStorage.getItem('kz_vtdir')||'null');sessionStorage.removeItem('kz_vtdir');if(kzd&&Date.now()-kzd.t<2500)document.documentElement.classList.add('kz-vt','kz-vt-'+kzd.d);}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0D0F13"><meta name="format-detection" content="telephone=no"><title>Today · Kaizen</title><link rel="stylesheet" href="/core/c308fb0c3e38.css"><script>(function(){var id="fresh-2026-10-22";try{if(localStorage.getItem("kzreset")!==id){Object.keys(localStorage).forEach(function(k){if(k.indexOf("kz_")===0)localStorage.removeItem(k)});try{sessionStorage.clear()}catch(e){}localStorage.setItem("kzreset",id)}}catch(e){}})();</script><script src="/core/d8db67ae2f89.js"></script><script src="/art/sprites.js"></script><link rel="stylesheet" href="/core/6c39794d2aaf.css"><script src="/core/1483bd119abb.js"></script><script>(function(){var y=null,F=/^(INPUT|TEXTAREA|SELECT)$/;document.addEventListener("focusin",function(e){if(F.test(e.target.tagName)&&y===null&&!document.documentElement.classList.contains("kz-lock"))y=window.scrollY;},true);document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(a&&F.test(a.tagName))return;if(y!==null){if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);y=null;}},80);},true);})();</script><link rel="stylesheet" href="/core/e58c600ad45e.css">
 <style>
   /* v85 · while a text box is focused the animals hold still, so typing gets the phone's full attention */
   .kz-typing .kz-cr, .kz-typing .kz-cr * { animation-play-state: paused !important; }
@@ -344,7 +344,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
 <style>/* Oct 22: black void. No backdrop, no two-tone, just black behind everything */html:not(#kz-none),body.kz49:not(#kz-none){background:#000 !important}</style><link rel="stylesheet" href="/core/kzb-3ab9a3b3f4.css">
 
 
-<script id="kz-early-h">/* Oct 24: set the header classes before first paint so the top bar does not flicker on load */document.documentElement.classList.add('kz-hA','kzp-lt')</script><link rel="stylesheet" href="/core/kzb-3b58828c8f.css"></head><body class="kz kz49"><div id="kz-skel" aria-hidden="true"><div class="r" style="height:48px;margin-top:4px"><i style="width:76px;height:20px"></i><i style="width:46px;height:14px;background:#141416"></i><span style="flex:1"></span><i style="width:42px;height:34px;border-radius:17px;background:#141416"></i><i style="width:56px;height:34px;border-radius:17px;background:#141416"></i><i style="width:44px;height:44px;border-radius:22px;background:#2A2615"></i></div><div class="c r" style="margin-top:11px;height:100px;padding:0 16px;gap:14px;box-shadow:inset 0 0 0 1px #2A2615"><i style="width:60px;height:60px;border-radius:14px"></i><div style="display:flex;flex-direction:column;gap:9px;flex:1"><i style="width:96px;height:10px;background:#2A2615"></i><i style="width:70%;height:16px"></i><i style="width:50%;height:12px;background:#161618"></i></div></div><div class="r" style="margin-top:28px;height:44px"><i style="width:86px;height:22px"></i><i style="width:44px;height:15px;background:#141416"></i></div><div class="c" style="margin-top:18px;padding:4px 14px 6px"><div class="row"><i style="width:56px;height:12px"></i><i style="width:110px;height:15px"></i><span style="flex:1"></span><i style="width:40px;height:40px;border-radius:20px"></i></div><div class="row"><i style="width:56px;height:12px"></i><i style="width:110px;height:15px"></i><span style="flex:1"></span><i style="width:40px;height:40px;border-radius:20px"></i></div><div class="row"><i style="width:56px;height:12px"></i><i style="width:110px;height:15px"></i><span style="flex:1"></span><i style="width:40px;height:40px;border-radius:20px"></i></div><div class="row"><i style="width:56px;height:12px"></i><i style="width:110px;height:15px"></i><span style="flex:1"></span><i style="width:40px;height:40px;border-radius:20px"></i></div><div class="row"><i style="width:56px;height:12px"></i><i style="width:110px;height:15px"></i><span style="flex:1"></span><i style="width:40px;height:40px;border-radius:20px"></i></div></div><div class="r" style="margin-top:22px;height:44px"><i style="width:70px;height:22px"></i><i style="width:40px;height:15px;background:#141416"></i></div><div class="c" style="margin-top:18px;height:137px"></div></div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="kzseam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BFC4CC"/><stop offset=".5" stop-color="#BFC4CC"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="kzseamgold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8902E"/><stop offset=".5" stop-color="#B8902E"/><stop offset=".5" stop-color="#E9C55A"/><stop offset="1" stop-color="#E9C55A"/></linearGradient></defs></svg><style id="kz-nosplash">#kz-splash{display:none!important}</style><div id="kz-splash" aria-hidden="true"><i class="kz-sp-bg"></i><svg viewBox="56 52 88 78"><defs><linearGradient id="kzsp" gradientUnits="userSpaceOnUse" x1="64" y1="0" x2="136" y2="0"><stop offset="0" stop-color="#B8902E"/><stop offset=".5" stop-color="#B8902E"/><stop offset=".5" stop-color="#E9C55A"/><stop offset="1" stop-color="#E9C55A"/></linearGradient></defs><path class="track" d="M64 122 H136 L100 60 L82 91" fill="none" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/><path class="glow" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="#E2B93B" stroke-width="8"/><path class="run" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="#F4D676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path class="full" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="url(#kzsp)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>KAIZEN</span></div><script>(function(){var s=document.getElementById("kz-splash"),seen=0;try{seen=sessionStorage.getItem("kz_splash")}catch(e){}/* Oct 26: no launch animation; Today shows immediately */if(s)s.remove();try{sessionStorage.setItem("kz_splash","1")}catch(e){}return;if(seen){s.remove();return}try{sessionStorage.setItem("kz_splash","1")}catch(e){}s.classList.add("kz-shock");s.dataset.t0=Date.now();setTimeout(function(){if(s.isConnected&&!s.dataset.go){s.classList.add("out");setTimeout(function(){s.remove()},550)}},2500);setTimeout(function(){if(s.isConnected){s.classList.add("out");setTimeout(function(){s.remove()},550)}},8000)})();</script>
+<script id="kz-early-h">/* Oct 24: set the header classes before first paint so the top bar does not flicker on load */document.documentElement.classList.add('kz-hA','kzp-lt')</script><link rel="stylesheet" href="/core/kzb-a1c3bd2547.css"></head><body class="kz kz49"><div id="kz-skel" aria-hidden="true"><div class="r" style="height:48px;margin-top:2px"><i style="width:56px;height:18px"></i><i style="width:96px;height:12px;background:#141416"></i><span style="flex:1"></span><i style="width:22px;height:22px;border-radius:11px;background:#141416;margin-right:8px"></i><i style="width:36px;height:36px;border-radius:18px;background:#141416"></i></div><div class="r" style="margin-top:12px;height:22px"><i style="width:118px;height:11px;background:#161618"></i><span style="flex:1"></span><i style="width:10px;height:6px;background:#121214"></i></div><div class="ls"><div class="row" style="border-bottom:0"><i style="width:140px;height:15px"></i><span style="flex:1"></span><i style="width:26px;height:26px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1.5px #1F1F22"></i></div></div><div class="r" style="margin-top:31px;height:22px"><i style="width:52px;height:11px;background:#161618"></i><span style="flex:1"></span><i style="width:10px;height:6px;background:#121214"></i></div><div class="ls"><div class="row"><i style="width:160px;height:15px"></i><span style="flex:1"></span><i style="width:26px;height:26px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1.5px #1F1F22"></i></div><div class="row" style="border-bottom:0"><i style="width:104px;height:15px"></i><span style="flex:1"></span><i style="width:26px;height:26px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1.5px #1F1F22"></i></div></div><div class="r" style="margin-top:32px;height:22px"><i style="width:56px;height:11px;background:#161618"></i><span style="flex:1"></span><i style="width:10px;height:6px;background:#121214"></i></div><div class="ls"><div class="row"><i style="width:12px;height:12px;background:#141416"></i><i style="width:84px;height:15px;background:#141416"></i></div></div></div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="kzseam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BFC4CC"/><stop offset=".5" stop-color="#BFC4CC"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="kzseamgold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8902E"/><stop offset=".5" stop-color="#B8902E"/><stop offset=".5" stop-color="#E9C55A"/><stop offset="1" stop-color="#E9C55A"/></linearGradient></defs></svg><style id="kz-nosplash">#kz-splash{display:none!important}</style><div id="kz-splash" aria-hidden="true"><i class="kz-sp-bg"></i><svg viewBox="56 52 88 78"><defs><linearGradient id="kzsp" gradientUnits="userSpaceOnUse" x1="64" y1="0" x2="136" y2="0"><stop offset="0" stop-color="#B8902E"/><stop offset=".5" stop-color="#B8902E"/><stop offset=".5" stop-color="#E9C55A"/><stop offset="1" stop-color="#E9C55A"/></linearGradient></defs><path class="track" d="M64 122 H136 L100 60 L82 91" fill="none" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/><path class="glow" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="#E2B93B" stroke-width="8"/><path class="run" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="#F4D676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path class="full" d="M64 122 H136 L100 60 L82 91" fill="none" stroke="url(#kzsp)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>KAIZEN</span></div><script>(function(){var s=document.getElementById("kz-splash"),seen=0;try{seen=sessionStorage.getItem("kz_splash")}catch(e){}/* Oct 26: no launch animation; Today shows immediately */if(s)s.remove();try{sessionStorage.setItem("kz_splash","1")}catch(e){}return;if(seen){s.remove();return}try{sessionStorage.setItem("kz_splash","1")}catch(e){}s.classList.add("kz-shock");s.dataset.t0=Date.now();setTimeout(function(){if(s.isConnected&&!s.dataset.go){s.classList.add("out");setTimeout(function(){s.remove()},550)}},2500);setTimeout(function(){if(s.isConnected){s.classList.add("out");setTimeout(function(){s.remove()},550)}},8000)})();</script>
 
 
 <link rel="stylesheet" href="/core/kzb-47dc0d1546.css">
@@ -357,8 +357,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
 
 
 
-
-<script src="/core/kzb-12488eb2ed.js"></script>
+<script src="/core/kzb-edc1950635.js"></script>
 
 <div class="kz-sheet49 kz-appsheet" id="kz-install" hidden role="dialog" aria-modal="true" aria-labelledby="kz-install-t">
   <div class="kz-sheet-in">
@@ -635,7 +634,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
     });
   };
   K.share = function () {
-    var url = "https://yzinwv-8v.myshopify.com/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
+    var url = "https://kaizengrow.app/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
     return K.shareCard().then(function (blob) {
       var file = blob && new File([blob], 'kaizen-' + K.key(K.today()) + '.png', { type: 'image/png' });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text: text + ' ' + url }).then(function () { K.track('kz_share', { via: 'sheet' }); }).catch(function () {});
@@ -1528,6 +1527,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
   setTimeout(function () {
     var quiet = false; try { quiet = sessionStorage.getItem('kz_quiet') === '1'; } catch (e) {}
     if (!cur || quiet || K.get('quoteseen', '') === tkq || !K.get('welcomed', 0)) return;
+    return;   // Nov 10 (v1): the quote no longer pops up; it waits on its strip and in the journal
     var busy = document.querySelector('#kz-welcome:not([hidden]), .kz-weekpop:not([hidden]), .kz-reveal:not([hidden]), .kz-sheet49:not([hidden]), .kz-treeview:not([hidden])');
     if (busy) return;
     K.set('quoteseen', tkq); openCard(); K.track('kz_quote_daily_open');
@@ -1536,6 +1536,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
 
   var treeT = 0, lastTree = '';
   function head() {
+    if (LEAN()) return;   // Nov 15: the old progress card / tree under the new Today is hidden, so it isn't redrawn
     var g = K.goals(), n = g.filter(function (x) { return K.isDone(x.id); }).length, m = g.length, nm = K.treeNamed() ? K.treeName() : 'Your tree';
     var fold = !!K.get('pfold', 0);
     $('pcard').hidden = !m || fold; $('pstrip').hidden = !m || !fold; $('empty').hidden = !!m; $('manage').hidden = !m;
@@ -1616,11 +1617,14 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
     var id = t.getAttribute('data-kz-done') || t.getAttribute('data-kz-undo'), dl = $('donelist'), moved = !!(dl && dl.querySelector('.kz-goal[data-goal="' + (window.CSS && CSS.escape ? CSS.escape(id || '') : id) + '"]'));
     if (id && K.isDone(id) && moved && !gliding && !reduceM) { undoGlide = id; try { undoPrep = glidePrep([id]); } catch (er) { undoPrep = null; } }
   }, true);
+  function LEAN() { return document.documentElement.classList.contains('kzt2-on') && !window.__kzKeepOld; }
   function render() {
     if (undoGlide && undoPrep && !reduceM && !gliding) { var id = undoGlide, pp = undoPrep; undoGlide = null; undoPrep = null; glide([id], renderNow, pp); return; }
     undoGlide = null; undoPrep = null; renderNow();
   }
   function renderNow() {
+    // Nov 15 (smoother): with the new Today on screen, the old hidden list isn't drawn any more (it doubled the cost of every check-off)
+    if (LEAN()) { var gw0 = $('goals'); gw0.querySelectorAll(':scope > .kz-gsec').forEach(function (x) { x.remove(); }); $('donelist').innerHTML = ''; K.updateStreak(); return; }
     var g = K.goals();
     // Long-term goals (each with its daily habit nested underneath) and standalone daily habits.
     var gw = $('goals'); gw.querySelectorAll(':scope > .kz-gsec').forEach(function (x) { x.remove(); });
@@ -1656,7 +1660,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
     sinkT = 0;
     if (gliding && curFin) curFin();   // Oct 27: a new check while the last glide is still moving: land it first, then glide this one
     var rows = [].filter.call($('goals').querySelectorAll('.kz-gsec .kz-goal[data-goal]'), function (r) { return K.isDone(r.dataset.goal); }); if (!rows.length) return;
-    if (reduceM || !rows[0].animate || gliding) { placeDone(); head(); return; }
+    if (reduceM || !rows[0].animate || gliding || document.documentElement.classList.contains('kzt2-on')) { placeDone(); head(); return; }   // Nov 15: the old list is hidden under the new Today, so it doesn't animate
     glide(rows.map(function (r) { return r.dataset.goal; }), function () { placeDone(); head(); });
   }
   // glide(ids, apply): measure, apply() (which may move rows or redraw the lists), then move everything from where it was.
@@ -1723,7 +1727,11 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
         { transform: 'translate3d(0,' + (g.d * 0.06).toFixed(1) + 'px,0)', boxShadow: '0 10px 26px rgba(0,0,0,.45)', offset: 0.12 },
         { transform: 'translate3d(0,' + (g.d * 0.94).toFixed(1) + 'px,0)', boxShadow: '0 10px 26px rgba(0,0,0,.45)', offset: 0.88 },
         { transform: 'translate3d(0,' + g.d.toFixed(1) + 'px,0)', boxShadow: '0 0 0 rgba(0,0,0,0)' }], o); anims.push(g.an);
-      anims.push(g.r.animate([{ opacity: 0 }, { opacity: 0, offset: 0.97 }, { opacity: 1 }], o));
+      // Nov 12 (James: "make everything smoother"): the row in Done today is laid out differently (photo, DAILY tag), so the copy
+      // and the real row were both fully shown for a frame on landing (doubled text). Now the copy fades out as it arrives and the
+      // real row fades in just behind it: a clean hand-off.
+      anims.push(g.w.animate([{ opacity: 1 }, { opacity: 1, offset: 0.74 }, { opacity: 0, offset: 0.93 }, { opacity: 0 }], { duration: dur, easing: 'linear', id: 'kzsk', fill: 'forwards' }));
+      anims.push(g.r.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: dur, easing: 'ease-out', id: 'kzsk', fill: 'backwards' }));
     });
     // Other scripts may still move things after this frame (a redraw finishing, the LATER line hopping). Whenever the page
     // changes during the glide, each block whose place moved continues from exactly where it is on screen to its new place,
@@ -1830,6 +1838,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
       '<div class="kz-tbody"><b>' + K.esc(t.txt) + '</b>' + (w ? '<small>' + K.esc(w) + '</small>' : '') + '</div><button type="button" class="kz-tdel" data-tdel="' + t.id + '" aria-label="Remove ' + K.esc(t.txt) + '">' + XS + '</button></li>';
   }
   function paintTodos() {
+    if (LEAN()) { if ($('todos').firstChild) $('todos').innerHTML = ''; return; }   // Nov 15: the new Today shows to-dos
     var list = K.todosFor(), up = K.todosUpcoming(), p = K.plan(K.key(K.today())), dn = list.filter(function (t) { return t.done; }).length;
     $('todos').innerHTML = list.map(function (t) { return todoLI(t); }).join('');
     $('todo-empty').hidden = !!(list.length || p);
@@ -1859,6 +1868,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
   var fmtT = function (it) { return it.part && it.part !== 'any' ? K.partName(it.part) : 'Anytime'; };
   var CHK = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function paintPlan() {
+    if (LEAN()) { if ($('plan-list').firstChild) $('plan-list').innerHTML = ''; return; }   // Nov 15: the new Today shows the plan
     var st = K.planStats(tdK), p = K.plan(tdK), tm = K.planStats(tmK);
     $('plancard').hidden = !p;
     if (p) {
@@ -2129,6 +2139,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
   });
   // Once a day it opens by itself, right after the quote (or on its own if the quote was already seen)
   var auto = function () {
+    return;   // Nov 10 (v1): today's question no longer opens by itself; it waits on its strip and in the journal
     if (K.get('qseen', '') === tk || answer() || !K.get('welcomed', 0) || new Date().getHours() < 18) return;
     var quiet = false; try { quiet = sessionStorage.getItem('kz_quiet') === '1'; } catch (e) {} if (quiet) return;
     if (document.querySelector('#kz-welcome:not([hidden]), .kz-qmodal:not([hidden]), .kz-reveal:not([hidden]), .kz-sheet49:not([hidden]), .kz-treeview:not([hidden]), .kz-weekpop:not([hidden])')) return;
@@ -2184,26 +2195,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script src="/core/kzb-fcd389850c.js"></script>
+<script src="/core/kzb-59456dcb5c.js"></script>
 <style id="kz-oct22-picks">
 .kz-picks49{gap:10px;margin:0 -20px;padding:4px 0 6px;scroll-padding-inline:0;position:relative;scroll-snap-type:x mandatory}
 .kz-picks49::before,.kz-picks49::after{content:"";flex:0 0 calc(7% - 10px)}
@@ -2425,9 +2417,7 @@ html body #kz-main #kz-today-s1#kz-today-s1 :is(.kz-tc-sh,.kz-tc-shn,.kz-tc-fl s
 html body #kz-main #kz-today-s1#kz-today-s1 .kz-tc-fl b{color:var(--p-t1)!important}
 html body #kz-main #kz-today-s1#kz-today-s1 :is(.kz-tc-fl,.kz-tc-sh) svg{color:var(--p-t2)!important}
 </style><script id="kzp-title-js">(function(){var t=document.querySelector('.kzp-title');if(t||document.querySelector('#kz-main .kz-serif-title'))document.documentElement.classList.add('kzp-lt');if(!t)return;var e=t.querySelector('[data-kzp-date]'),K=window.KZ;if(e){var d=K&&K.today?K.today():new Date();e.textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});}var m=t.querySelector('[data-kzp-month]');if(m){var d2=K&&K.today?K.today():new Date();m.textContent=d2.toLocaleDateString(undefined,{month:'long',year:'numeric'});}})();</script><script id="kzp-press-js">(function(){if(window.__kzpPress)return;window.__kzpPress=1;var OLD='button, .kz-btn, a.kz-pcard-tree, a.kz-pathchip, .kz-chip49, summary, .kz-tabbar a, .kz-rowsw, .kz-rowfile, .kz-menu nav a, [role="button"]';var post=function(){try{var h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.kaizen;if(h)h.postMessage({type:'tick'})}catch(e){}};document.addEventListener('touchstart',function(e){var a=e.target.closest&&e.target.closest('a[href], label.kz-set-row');if(!a||a.closest(OLD)||a.matches(OLD))return;post();},{passive:true});})();</script>
-
-<link rel="stylesheet" href="/core/kzb-294be6ccb4.css">
-
+<link rel="stylesheet" href="/core/kzb-46e497b749.css">
 
 
 
@@ -2448,8 +2438,5 @@ html body #kz-main #kz-today-s1#kz-today-s1 :is(.kz-tc-fl,.kz-tc-sh) svg{color:v
 
 
 
-
-
-
-
-<script src="/core/kzb-2096b39148.js"></script></body></html>
+<script src="/core/kzb-3bcf1d1717.js"></script>
+</body></html>

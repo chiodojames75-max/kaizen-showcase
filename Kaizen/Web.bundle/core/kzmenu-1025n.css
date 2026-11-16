@@ -1,7 +1,7 @@
 /* Oct 25 i · Goal actions menu (see kzmenu-1025i.js). Springs come from kzspring-1025f (--kz-spr-*), with plain fallbacks. */
 body .kzm-back { position: fixed; inset: 0; z-index: 9400; background: rgba(0,0,0,.28); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); opacity: 0; transition: opacity .22s ease; }
 body .kzm-back.on { opacity: 1; }
-html body .kz-goal.kzm-on:not(#kz-n1):not(#kz-n2):not(#kz-n3) { position: relative !important; z-index: 9450 !important; transform: scale(1.025) !important; box-shadow: 0 18px 44px rgba(0,0,0,.55) !important; border-radius: 14px !important; transition: transform var(--kz-spr-snappy-d, .3s) var(--kz-spr-snappy, ease); background: #2C2C2E !important; }
+html body .kz-goal.kzm-on:not(#Q#Q#Q) { position: relative !important; z-index: 9450 !important; transform: scale(1.025) !important; box-shadow: 0 18px 44px rgba(0,0,0,.55) !important; border-radius: 14px !important; transition: transform var(--kz-spr-snappy-d, .3s) var(--kz-spr-snappy, ease); background: #2C2C2E !important; }
 body .kzm { position: fixed; z-index: 9500; width: 250px; background: rgba(44,44,46,.97); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 54px rgba(0,0,0,.6); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   opacity: 0; transform: scale(.86); transition: transform var(--kz-spr-snappy-d, .3s) var(--kz-spr-snappy, cubic-bezier(.2,.9,.3,1.1)), opacity .16s ease; }
 body .kzm.on { opacity: 1; transform: none; }

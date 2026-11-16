@@ -28,8 +28,12 @@
     }
   }
   var t = 0; function soon() { if (!t) t = requestAnimationFrame(scan); }   // Oct 28 b: same frame (it landed 120 ms+ late: a flat card turning into a gradient one you could see)
-  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('click', soon, true);
+  // Nov 15 (smoother): changes inside the Today list, the Growth scene and the quit prompt never contain grey cards, so they
+  // don't trigger a full-page scan (it re-read every panel in the middle of each check-off)
+  var QUIET = '#kzt2, #kz-today-s1 > .kz-wrap49, .kzmx-sc, #kzqp, .kz-week7, .kzpc-heat';
+  function quiet(n) { var e = n && (n.nodeType === 1 ? n : n.parentElement); return !!(e && e.closest && e.closest(QUIET)); }
+  new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (!quiet(m[i].target)) { soon(); return; } } }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) { if (!quiet(e.target)) soon(); }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();
   addEventListener('load', soon);
 })();

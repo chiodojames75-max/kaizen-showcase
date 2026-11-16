@@ -1,5 +1,5 @@
 /* Oct 27 · kzav-1027: floating gold pencil on the profile picture + the photo editor (see kzav-1027.js) */
-html body .kzav-cam.kzav-pen:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { right: -6px !important; bottom: -4px !important; width: 30px !important; height: 30px !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+html body .kzav-cam.kzav-pen:not(#Q#Q#Q#Q) { right: -6px !important; bottom: -4px !important; width: 30px !important; height: 30px !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
 html body .kzav-cam.kzav-pen svg { width: 26px !important; height: 26px !important; overflow: visible; filter: drop-shadow(0 3px 5px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(226,185,59,.35)); }
 html body .kzav-cam.kzav-pen svg path { stroke: #5A4310 !important; stroke-width: .9 !important; stroke-linejoin: round; fill: url(#kzav-gold) !important; }
 html body .kzav-cam.kzav-pen svg path.t { fill: #F3D677 !important; }

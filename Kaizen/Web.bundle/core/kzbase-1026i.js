@@ -210,7 +210,7 @@
     });
   };
   K.share = function () {
-    var url = "https://yzinwv-8v.myshopify.com/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
+    var url = "https://kaizengrow.app/?ref=share", text = K.treeName() + ' is ' + K.lifeTree({ mini: true, lite: true }).height + ' tall and I’m on a ' + K.streak() + '-day streak. Can you beat it? Grow your own tree:';
     return K.shareCard().then(function (blob) {
       var file = blob && new File([blob], 'kaizen-' + K.key(K.today()) + '.png', { type: 'image/png' });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text: text + ' ' + url }).then(function () { K.track('kz_share', { via: 'sheet' }); }).catch(function () {});

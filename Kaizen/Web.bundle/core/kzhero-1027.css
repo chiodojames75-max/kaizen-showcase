@@ -1,5 +1,5 @@
 /* Oct 27 · Growth tab "Hero tree" (see kzhero-1027.js) */
-html.kz-hero body .kzgy-grid:not(#kz-n1):not(#kz-n2), html.kz-hero body .kzg-gs:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html.kz-hero body .kzgy-grid:not(#Q#Q), html.kz-hero body .kzg-gs:not(#Q#Q) { display: none !important; }
 html.kz-hero body .kzh { display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: #fff; }
 html.kz-hero body .kzh-hero { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 6px 0 0; padding: 18px 18px 16px; border-radius: 26px; text-decoration: none; color: #fff;
   background: radial-gradient(120% 70% at 50% 78%, rgba(226,185,59,.10), rgba(226,185,59,0) 60%), linear-gradient(rgba(255,255,255,.11), rgba(255,255,255,.043)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.28); }

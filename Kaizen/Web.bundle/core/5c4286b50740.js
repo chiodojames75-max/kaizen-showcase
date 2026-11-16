@@ -30,7 +30,7 @@ window.KZ = (function () {
   var ro = {}, rover = 0;
   function getRO(k, d) { var c = ro[k]; if (c && c.v === rover) return c.x; var x = get(k, d); ro[k] = { v: rover, x: x }; return x; }
   (function () { try { var S = Storage.prototype; if (S.__kzRo) return; S.__kzRo = 1; ['setItem', 'removeItem', 'clear'].forEach(function (m) { var f = S[m]; S[m] = function () { rover++; return f.apply(this, arguments); }; }); } catch (e) {} })();
-  function today() { var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  function today() { var t = new Date(); /* Nov 15 (James): the day runs until 3 AM, so late-night to-dos still count for that day, unless you tap "Start the next day" */ try { if (t.getHours() < 3) { var rk = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); if (localStorage.getItem('kz_dayroll') !== rk) t.setDate(t.getDate() - 1); } } catch (e) {} t.setHours(0, 0, 0, 0); return t; }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

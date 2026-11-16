@@ -182,7 +182,7 @@ html body #kz-main #kz-cal#kz-cal .kz-calmonth .kz-cald.none b { color: #48484A 
 /* ==== kzfx-1023j.css ==== */
 /* Oct 23 fix pass */
 /* 1. Nothing rides up under the status bar or the Dynamic Island: every sheet stops 12 pt below the safe area */
-html body .kz-sheet49 .kz-sheet-in:not(#kz-none):not(#kz-fx) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
+html body .kz-sheet49 .kz-sheet-in:not(#Q#Q) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
 html body .kz-p4 .kz-p4-in { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 12px) !important; }
 /* 2. Today's tree picture: one rounded edge (the box's), art edge to edge, soil-colored behind so no dark corners show */
 html body .kz-pcard-tree svg, html body .kz-pcard-tree svg.kz-lifetree { border-radius: 0 !important; display: block; width: 100% !important; height: 100% !important; }
@@ -217,15 +217,15 @@ html body #kz-main .kz-fx-stats .kz-p4-sb.kz-fx-share svg { width: 20px; height:
 /* Oct 24 · Today option A "Grove on top" (see kztoday-1024e.js). Old parts hide only once the new ones are built (html.kz-tA). */
 
 /* header, every page: the streak replaces water; the visitor feed button is gone (the Grove replaced visitors) */
-html.kz-hA .kz-hright [data-kz-water]:not(#kz-n1):not(#kz-n2) { display: none !important; }
-html.kz-hA .kz-hright [data-kz-feed]:not(#kz-n1):not(#kz-n2) { display: none !important; }
-html.kz-hA .kz-hright [data-kz-streak-pill]:not(#kz-n1):not(#kz-n2) { display: inline-flex !important; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px !important; border-radius: 18px; background: #1C1C1E !important; color: #FF9F0A !important; }
+html.kz-hA .kz-hright [data-kz-water]:not(#Q#Q) { display: none !important; }
+html.kz-hA .kz-hright [data-kz-feed]:not(#Q#Q) { display: none !important; }
+html.kz-hA .kz-hright [data-kz-streak-pill]:not(#Q#Q) { display: inline-flex !important; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px !important; border-radius: 18px; background: #1C1C1E !important; color: #FF9F0A !important; }
 html.kz-hA .kz-hright [data-kz-streak-pill] svg { width: 15px; height: 15px; }
 html.kz-hA .kz-hright [data-kz-streak-pill] b { color: #FFFFFF; font-size: 15px; font-weight: 700; }
 
 /* Today: the old single-tree card, its folded strip, the visitors and the "Your trees" strip */
-html.kz-tA #kz-today-s1 :is(.kz-pcard, .kz-pstrip, .kz-visitor):not(#kz-n1):not(#kz-n2),
-html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html.kz-tA #kz-today-s1 :is(.kz-pcard, .kz-pstrip, .kz-visitor):not(#Q#Q),
+html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#Q#Q) { display: none !important; }
 
 .kzt-hero { position: relative; display: block; height: 236px; margin: 12px 0 0; border-radius: 22px; background: #0E120E; overflow: hidden; color: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; font-family: var(--kz-sans, -apple-system, system-ui, sans-serif); }
 .kzt-hero[hidden] { display: none; }
@@ -257,7 +257,7 @@ html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#k
 .kzt-prog.all .kzt-bar i { background: #34C759; }
 
 /* goal rows: the goal's own tree on the left (taken out of the row's grid so its columns stay as they are) */
-#kz-today-s1 .kz-goal.kzt-has:not(#kz-n1):not(#kz-n2) { padding-left: 70px !important; }
+#kz-today-s1 .kz-goal.kzt-has:not(#Q#Q) { padding-left: 70px !important; }
 #kz-today-s1 .kz-goal > .kzt-th { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 12px; background: #0E120E; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; pointer-events: none; z-index: 1; }
 #kz-today-s1 .kz-goal > .kzt-th img { width: auto; max-width: 40px; object-fit: contain; object-position: 50% 100%; }
 
@@ -383,3 +383,23 @@ html.kz-tA #kz-today-s1 ~ * .kzg-today:not(#kz-n1), html.kz-tA .kzg-today:not(#k
 /* Oct 29 · Kaizen 66 card strip: a missed day (kz66-1029 log "m") shows as an empty ring, not a fill. */
 html body .kz66-strip i.m:not(#kz-n1) { background: transparent !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22) !important; }
 
+
+/* Nov 15 · James: Progress day card checks match Today - white circle, black tick, no gold glow */
+html body .kzd2-sec li:not(.kzdy-x) i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){background:#fff!important;background-image:none!important;box-shadow:none!important}
+html body .kzd2-sec li:not(.kzdy-x) i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{border-color:#000!important}
+/* Nov 15 · James: Reset to starter branches gets round corners */
+html body .kz-bst-foot button:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),html body .kz-bst2 .kz-bst-foot button:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){border-radius:999px!important;padding:10px 20px!important}
+
+/* Nov 15 b · James: day card - every check is white with a centred black tick (goals and to-dos); not-done ones are an empty ring */
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;position:relative!important;flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:''!important;position:absolute!important;left:50%!important;top:50%!important;width:5px!important;height:10px!important;margin:0!important;border:solid #000!important;border-width:0 2.4px 2.4px 0!important;transform:translate(-50%,-62%) rotate(45deg)!important;background:none!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:none!important}
+html body .kzd2-sec li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:flex!important;align-items:center!important;gap:14px!important;list-style:none!important}
+html body .kzd2 li.kzdy-x:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) span{color:rgba(235,235,245,.6)!important}
+
+/* Nov 15 c · day card Quit section: clean = white check, slipped = red ring + 'Slipped', no check-in = empty ring */
+html body .kzd2 li.kzdy-slip i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){box-shadow:inset 0 0 0 2px rgba(255,105,97,.8)!important}
+html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{margin-left:auto!important;font-size:14px!important;color:#8E8E93!important;white-space:nowrap}
+html body .kzd2 li.kzdy-slip:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{color:rgba(255,105,97,.9)!important}
+html body .kzd2 .kzdy-q > em:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;font-style:normal!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#8E8E93!important}

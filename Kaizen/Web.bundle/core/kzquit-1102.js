@@ -17,7 +17,7 @@
   var OPEN_H = 21; // 9 PM
   function tk() { return K.key(K.today()); }
   function plus(k, n) { return K.key(K.addDays(new Date(k + 'T12:00:00'), n)); }
-  function nowH() { var d = new Date(); try { if (K.now) d = K.now(); } catch (e) {} return d.getHours(); }
+  function nowH() { var d = new Date(); try { if (K.now) d = K.now(); } catch (e) {} d = new Date(d); var h = d.getHours(), rk = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return h < 3 && rk !== K.key(K.today()) ? h + 24 : h; }   // Nov 15: the day runs to 3 AM
   function goals() { try { return K.goals() || []; } catch (e) { return []; } }
   function quits() { return goals().filter(function (g) { return g.quit; }); }
   function goal(id) { return goals().filter(function (g) { return g.id === id; })[0] || null; }

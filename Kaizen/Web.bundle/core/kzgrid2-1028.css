@@ -20,4 +20,4 @@ html.kz-grid2 body .kzg2-plus:not(#kz-n1) { width: 52px; height: 52px; border-ra
   background: radial-gradient(130% 100% at 30% 0%, rgba(255,255,255,.5) 0%, rgba(233,197,90,.95) 42%, rgba(184,144,46,.96) 100%); box-shadow: 0 0 18px rgba(233,197,90,.3); }
 html.kz-grid2 body .kzg2-plant b:not(#kz-n1) { color: #E9C55A; }
 /* the old grid is only a data source here: hidden from the first paint (it used to show for a frame before the layout replaced it) */
-html body .kzgy-grid:not(#kz-n1):not(#kz-n2), html body .kzg-gs:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body .kzgy-grid:not(#Q#Q), html body .kzg-gs:not(#Q#Q) { display: none !important; }

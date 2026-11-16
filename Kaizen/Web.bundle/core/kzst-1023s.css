@@ -1,5 +1,5 @@
 /* Oct 23 · Stat cards, option B (see kzst-1023s.js) */
-html body .kz-st-src:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4):not(#kz-n5) { display: none !important; }
+html body .kz-st-src:not(#Q#Q#Q#Q#Q) { display: none !important; }
 .kz-st { font-family: var(--kz-sans, -apple-system, system-ui, sans-serif); color: #fff; }
 .kz-st-tree { display: flex; flex-direction: column; gap: 14px; background: #1C1C1E; border-radius: 14px; padding: 16px; }
 .kz-st-row { display: flex; flex-direction: column; gap: 6px; }

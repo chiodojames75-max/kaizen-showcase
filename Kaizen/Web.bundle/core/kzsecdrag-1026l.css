@@ -1,6 +1,6 @@
 /* Oct 26 l · Reorder Today's sections (kzsecdrag-1026l.js). One even gap between sections in any order; the title row can be
    held (no text selection or iOS callout); the lifted section gets a raised card behind it. */
-html.kz-fA body #kz-today-s1 .kz-tgroups > :is(.kz-gsec, .kzq-sec, .kz-todosec):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { margin-top: 0 !important; }
+html.kz-fA body #kz-today-s1 .kz-tgroups > :is(.kz-gsec, .kzq-sec, .kz-todosec):not(#Q#Q#Q#Q) { margin-top: 0 !important; }
 html body #kz-today-s1 .kz-tgroups > section > .kz-tsec-h { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 html body #kz-today-s1 .kz-tgroups > section { position: relative; }
 html body #kz-today-s1 .kz-tgroups > section.kzsd-lift { z-index: 60; transition: none !important; will-change: transform; }

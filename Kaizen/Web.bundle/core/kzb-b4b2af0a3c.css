@@ -1,0 +1,205 @@
+/* ==== kzme-1029.css ==== */
+/* Oct 29 · James: remove "Saved on this phone. Nothing leaves it." under Your name. Hidden, not deleted: 098b073b268b.js
+   sets .hidden on [data-kz-nosync], so removing the element would throw. The privacy policy still says it. */
+html body [data-kz-nosync]:not(#kz-n1) { display: none !important; }
+
+/* ==== kzday-1102.css ==== */
+/* Nov 2 · Progress day card C "The day's climb" (kzday-1102.js) */
+.kzdy .kzdy-n { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.kzdy .kzdy-n b { font-size: 30px; font-weight: 800; letter-spacing: -.5px; color: #fff; font-variant-numeric: tabular-nums; }
+.kzdy .kzdy-n em { font-style: normal; font-size: 16px; font-weight: 700; color: #FF8A3D; }
+.kzdy .kzdy-bar { display: block; height: 6px; margin: 8px 0 2px; border-radius: 3px; background: #2A2A2E; overflow: hidden; }
+.kzdy .kzdy-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #F2CF5B, #FF6A1A); }
+html body .kzdy .kzdy-g > em:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: block !important; font-style: normal !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: #8E8E93 !important; }
+html body .kzdy li.kzdy-x:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #8E8E93 !important; }
+html body .kzdy li.kzdy-x > i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: transparent !important; box-shadow: inset 0 0 0 1.5px #3A3A3E !important; }
+html body .kzdy li.kzdy-x > i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after { content: none !important; }
+.kzdy details.kzdy-more { border-top: .5px solid #26262A; }
+.kzdy details.kzdy-more > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 50px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kzdy details.kzdy-more > summary::-webkit-details-marker { display: none; }
+.kzdy details.kzdy-more > summary b { font-size: 16px; font-weight: 600; color: #fff; }
+.kzdy details.kzdy-more > summary em { font-style: normal; font-size: 15px; font-weight: 600; color: #A1A1A6; display: flex; align-items: center; gap: 8px; }
+.kzdy details.kzdy-more > summary em::after { content: "›"; font-size: 20px; line-height: 1; color: #5A5A5E; transition: transform .2s; }
+.kzdy details.kzdy-more[open] > summary em::after { transform: rotate(90deg); }
+.kzdy details.kzdy-more > :not(summary) { margin: 0 0 12px; }
+.kzdy details.kzdy-more ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.kzdy details.kzdy-more ul li { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.kzdy details.kzdy-more ul li > i { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 10px; background: #E9C55A; }
+.kzdy .kzdy-p { font-size: 14px; color: #A1A1A6; }
+html body .kzdy .kzd2-link:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q) { margin-top: 12px !important; }
+
+/* ==== kzcal-1102.css ==== */
+/* Nov 3 · Progress calendar A "Month pager" (kzcal-1102.js) */
+html body #kz-cal .kzcal-gone:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth:not(.kzcal-on):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth > h3:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+.kzcal-nav { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 4px; }
+.kzcal-nav b { font-size: 21px; font-weight: 800; color: #fff; }
+.kzcal-nav button { width: 44px; height: 44px; border: 0; background: none; color: #D1D1D6; font-size: 26px; line-height: 1; font-family: inherit; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.kzcal-nav button:disabled { color: #3A3A3E; }
+html body #kz-cal .kz-calmonth .kz-cald:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; outline: 0 !important; border-radius: 50% !important; aspect-ratio: 1 !important; width: auto !important; max-width: 42px !important; height: auto !important; margin: 0 auto !important; color: #48484A !important; }
+html body #kz-cal .kz-calmonth .kz-cald > i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+html body #kz-cal .kz-calmonth .kz-cald > b:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: inherit !important; font-weight: 600 !important; }
+html body #kz-cal .kz-calmonth .kz-cald.full:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #E2B93B !important; color: #16120A !important; }
+html body #kz-cal .kz-calmonth .kz-cald.grew:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { box-shadow: inset 0 0 0 2px #34C759 !important; color: #fff !important; }
+html body #kz-cal .kz-calmonth .kz-cald.setback:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { box-shadow: inset 0 0 0 2px #FF5A4F !important; color: #fff !important; }
+html body #kz-cal .kz-calmonth .kz-cald:is(.today, .none):not(.full):not(.grew):not(.setback):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #8E8E93 !important; }
+html body #kz-cal .kz-calmonth .kz-cald.sel:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { outline: 2px solid #fff !important; outline-offset: 2px !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth .kz-calgrid:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; row-gap: 8px !important; column-gap: 0 !important; justify-items: center !important; align-items: center !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth .kz-calgrid .kz-cald:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; max-width: none !important; aspect-ratio: auto !important; padding: 0 !important; display: grid !important; place-items: center !important; font-size: 16px !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth .kz-calgrid .kz-cald > b:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { font-size: 16px !important; position: static !important; }
+html body #kz-cal .kz-calmonths > .kz-calmonth .kz-calwd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { font-size: 12px !important; font-weight: 700 !important; color: #6C6C70 !important; padding-bottom: 4px !important; }
+
+/* ==== kzflat-1106.css ==== */
+/* Nov 6 · James: "take away the grey pill backgrounds" on Progress: the Balance card, the Milestones strip, the Next up
+   card and the medal case. Content and spacing stay; only the box (fill, border, shadow) goes. Beats kzsurf's chains. */
+html body .kzpc-card.kzwl-on:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzpc-card.kzpc-mcard:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kza .kzm-next:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kza .kzm-grid:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: none !important; background-color: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html body .kzpc-card.kzwl-on:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kzpc-card.kzwl-on:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after,
+html body .kzpc-card.kzpc-mcard:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kzpc-card.kzpc-mcard:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after { display: none !important; }
+html body .kza .kzm-next:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { padding: 6px 0 !important; }
+html body .kza .kzm-grid:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { padding: 10px 0 6px !important; }
+/* Nov 6 · James: take the gold "Add a … goal" button and the "Least effort" line off the Balance card (the + on the
+   chart still adds a goal in the missing area). */
+html body .kzwl .kzwl-add:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q), html body .kzwl .kzwl-low:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+
+/* ==== kzbg-1106.css ==== */
+/* Nov 6 · James: "maybe it should be a little off black". Every screen sits on #151515 instead of pure black. */
+html:not(#Q#Q), html:not(#Q#Q) body:not(#Q#Q) { background-color: #151515 !important; }
+/* the header + is neutral on every tab (gold is kept for the one next thing) */
+html body #kz-header .kz-hadd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #111113 !important; color: #F5F5F7 !important; box-shadow: inset 0 0 0 1.5px #3A3A3F !important; }
+html body #kz-header .kz-hadd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg, html body #kz-header .kz-hadd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg path { color: #F5F5F7 !important; stroke: #F5F5F7 !important; }
+html body #kz-header:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before { background-color: rgba(21,21,21,.9) !important; }
+/* pre-launch clutter pass: the Growth (Your growth) page's filler paragraph goes; "Reset to starter areas" is a quiet gray link, not gold */
+html body .kz-soft[style*="max-width: 340px"]:not([data-c]):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
+html body [data-breset]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #8E8E93 !important; }
+html body [data-g="preset"]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #8E8E93 !important; }
+/* Nov 6 (James: "flatten them"): every gold main button is flat #E8C25A, no gradient, no glow */
+html body .kz-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzmx-cta:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzsw-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kztm-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #E8C25A !important; background-image: none !important; box-shadow: none !important; color: #17140A !important; border: 0 !important; text-shadow: none !important; }
+html body .kz-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kz-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after,
+html body .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after,
+html body .kzmx-cta:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kzmx-cta:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after,
+html body .kzsw-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kzsw-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after,
+html body .kztm-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kztm-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after { background: none !important; box-shadow: none !important; }
+html body .kz-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg,
+html body .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg,
+html body .kzmx-cta:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg,
+html body .kzsw-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg,
+html body .kztm-btn.gold:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg { color: #17140A !important; stroke: #17140A !important; }
+
+/* ==== kzv1-1110.css ==== */
+/* Nov 10 (v1 simplification) */
+/* 1. One mountain: a habit that isn't the Kaizen 66 is a plain row */
+html.kzv1 .kzv1-plain .kzc-line,
+html.kzv1 .kzv1-plain .kz-gstage,
+html.kzv1 .kzv1-plain .kzmgc-sub,
+html.kzv1 .kzv1-plain .kzmgc-bar,
+html.kzv1 .kzv1-plain .kz-gdots { display: none !important; }
+html.kzv1 .kzv1-step { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: #8E8E93; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.kzv1 .kzv1-hide { display: none !important; }
+html.kzv1 .kzv1-one .kzmx-swipe, html.kzv1 #kzmx-g .kzmx-tot { display: none !important; }
+html.kzv1 .kzv1-empty { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: #1C1C1E; margin: 4px 0 8px; }
+html.kzv1 .kzv1-empty b { font-size: 17px; color: #F5F5F7; }
+html.kzv1 .kzv1-empty span { font-size: 15px; color: #A1A1A6; line-height: 1.35; }
+html.kzv1 .kzv1-empty a { align-self: flex-start; margin-top: 8px; padding: 10px 16px; border-radius: 22px; background: #E8C25A; color: #17140A; font-weight: 700; font-size: 15px; text-decoration: none; }
+
+/* 4. Today: nothing between you and the list */
+html.kzv1 #kz-today-s1 .kz-nmt { display: none !important; }
+
+/* 5. One visual system: pillar colors stop competing; gold is for the main action, orange is the mountain trail */
+html.kzv1 .kz-gpill { color: #A1A1A6 !important; background: transparent !important; }
+html.kzv1 .kz-gpill i { background: #636366 !important; }
+html.kzv1 .kz-goal { --pc: #8E8E93 !important; }
+html.kzv1 .kz-label.gold { color: #8E8E93 !important; }
+html.kzv1 .kz66-go, html.kzv1 .kzsw-make { background: #E8C25A !important; background-image: none !important; box-shadow: none !important; color: #17140A !important; }
+/* Nov 11: Growth hero - the Kaizen 66 is the one big, centered mountain */
+html.kzv1 .kzv1-hero { display: block; position: relative; margin: 6px auto 14px; width: 100%; max-width: 358px; border-radius: 24px; overflow: hidden; background: #1F1F1F; text-decoration: none; color: #F5F5F5; box-shadow: 0 0 0 1px rgba(232,194,90,.35); }
+html.kzv1 .kzv1-hsc { display: block; position: relative; width: 100%; overflow: hidden; }
+html.kzv1 .kzv1-hsc::after { content: "" ; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: linear-gradient(rgba(31,31,31,0), #1F1F1F); pointer-events: none; }
+html.kzv1 .kzv1-hx { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 4px 20px 18px; }
+html.kzv1 .kzv1-hx i { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #E8C25A; }
+html.kzv1 .kzv1-hx b { font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+html.kzv1 .kzv1-hx em { font-style: normal; font-size: 15px; color: #FF7A2E; font-weight: 600; }
+html.kzv1 .kzv1-others { margin: 4px 0 10px; border-radius: 16px; background: #1F1F1F; }
+html.kzv1 .kzv1-others > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px; font-size: 15px; font-weight: 600; color: #A1A1A6; cursor: pointer; }
+html.kzv1 .kzv1-others > summary::-webkit-details-marker { display: none; }
+html.kzv1 .kzv1-others > summary i { font-style: normal; font-size: 13px; color: #8E8E93; background: #303030; border-radius: 10px; padding: 1px 8px; }
+html.kzv1 .kzv1-others > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid #8E8E93; border-bottom: 2px solid #8E8E93; transform: rotate(45deg); transition: transform .2s; }
+html.kzv1 .kzv1-others[open] > summary::after { transform: rotate(225deg); }
+html.kzv1 .kzv1-others > .kzmx-list { padding: 0 8px 8px; }
+html.kzv1 .kzv1-hsc > .kzmx-sc { display: block !important; position: relative !important; overflow: hidden !important; margin: 0 auto !important; }
+html.kzv1 .kzv1-hsc > .kzmx-sc > img.kzmx-ph { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+html.kzv1 .kzv1-hsc > .kzmx-sc > svg.kzmx-rt { position: absolute !important; left: 0 !important; top: 0 !important; }
+/* Nov 11: live 3D Kaizen 66 */
+html.kzv1 .kz3d-host { position: absolute; inset: 0; display: block; z-index: 1; }
+html.kzv1 .kz3d-host canvas { display: block; width: 100% !important; height: 100% !important; }
+html.kzv1 .kzv1-hsc.kz3d-on > .kzmx-sc { visibility: hidden !important; }
+html.kzv1 .kzv1-hsc.kz3d-on::after { z-index: 2; }
+html.kzv1 .kz3d-hint { position: absolute; top: 12px; right: 12px; z-index: 3; font-size: 12px; font-weight: 600; color: rgba(245,245,245,.8); background: rgba(21,21,21,.55); padding: 5px 10px; border-radius: 12px; pointer-events: none; animation: kz3dHint 4s ease 1.5s forwards; }
+@keyframes kz3dHint { to { opacity: 0; } }
+/* Nov 11: photo-real Kaizen 66 - one still Blender render per time of day + the route drawn on top; same image on Growth and on the K66 goal page */
+html.kzv1 .kzph-host { position: absolute; inset: 0; display: block; z-index: 1; overflow: hidden; pointer-events: none; border-radius: inherit; -webkit-user-select: none; user-select: none; }
+html.kzv1 .kzph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+html.kzv1 .kzph-ov { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+html.kzv1 .kzv1-hsc.kzph-on > .kzmx-sc { visibility: hidden !important; }
+html.kzv1 .kzmx-sc.kzph-on { height: auto !important; aspect-ratio: 900 / 1008; overflow: hidden; }
+html.kzv1 .kzmx-sc.kzph-on > :not(.kzph-host):not(.kzmx-hd) { visibility: hidden !important; }
+html.kzv1 .kzmx-sc.kzph-on > .kzmx-hd { z-index: 3; }
+html.kzv1 .kzph-goal::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,0)); pointer-events: none; }
+
+/* ==== kzui-1110.css ==== */
+/* Nov 10 · James: "I like the way Claude has that grey-ish background and the way the text box is built - use that UI".
+   Background #151515; text boxes are soft rounded #1F1F1F fields with a thin #2B2B2B edge; the Plan add bar is a composer:
+   text on top, a gray pill for when, a white round add button. */
+html body .kz-input:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-field49 input:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-field49 textarea:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-cuein input:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzbd-habit:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body textarea.kz-jbox:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-jbox textarea:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzj6 textarea:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzj6 input[type=text]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #1F1F1F !important; border: 1px solid #2B2B2B !important; border-radius: 22px !important; color: #F5F5F5 !important; box-shadow: none !important; font-size: 17px !important; font-weight: 400 !important; padding: 14px 18px !important; outline: none !important; }
+html body .kz-input:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-field49 input:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-field49 textarea:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-cuein input:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzbd-habit:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body textarea.kz-jbox:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kz-jbox textarea:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body .kzj6 textarea:focus:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { border-color: #3D3D3D !important; box-shadow: none !important; background: #1F1F1F !important; }
+html body ::placeholder { color: #8A8A8A !important; opacity: 1 !important; }
+html body form.kz-qadd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important; background: #1F1F1F !important; border: 1px solid #2B2B2B !important; border-radius: 26px !important; padding: 14px 12px 12px 18px !important; box-shadow: none !important; }
+html body form.kz-qadd > input[data-p=qtxt]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { flex: 1 0 100% !important; order: 0 !important; background: transparent !important; border: 0 !important; padding: 2px 4px 6px 0 !important; font-size: 18px !important; font-weight: 400 !important; color: #F5F5F5 !important; box-shadow: none !important; min-height: 28px !important; }
+html body form.kz-qadd > select[data-p=qpart]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { order: 1 !important; height: 36px !important; padding: 0 30px 0 14px !important; border-radius: 18px !important; background-color: #303030 !important; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A1A1A6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; -webkit-appearance: none !important; appearance: none !important; border: 0 !important; color: #F5F5F5 !important; font-size: 15px !important; font-weight: 500 !important; box-shadow: none !important; }
+html body form.kz-qadd > .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { order: 2 !important; margin-left: auto !important; width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 50% !important; background: #F5F5F3 !important; background-image: none !important; color: #151515 !important; box-shadow: none !important; border: 0 !important; }
+html body form.kz-qadd > .kz-qadd-go svg:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
+html body form.kz-qadd > .kz-qadd-go svg *:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #151515 !important; stroke: #151515 !important; }
+html body form.kz-qadd > .kz-qadd-time:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { order: 3 !important; flex: 1 0 100% !important; }
+html body .kz66-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q), html body .kzsw-make:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #E8C25A !important; background-image: none !important; box-shadow: none !important; color: #17140A !important; text-shadow: none !important; }
+html body .kz66-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::before, html body .kz66-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after { background: none !important; box-shadow: none !important; }
+html body form.kz-qadd > .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) svg { width: 18px !important; height: 18px !important; min-width: 18px !important; flex: none !important; transform: none !important; }
+html body form.kz-qadd > .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; line-height: 0 !important; }
+html body form.kz-qadd > .kz-qadd-go:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { width: 36px !important; height: 36px !important; min-width: 36px !important; max-width: 36px !important; min-height: 36px !important; max-height: 36px !important; flex: 0 0 36px !important; aspect-ratio: 1 / 1 !important; align-self: center !important; box-sizing: border-box !important; }
+
+
+/* Nov 15 b · James: day card - every check is white with a centred black tick (goals and to-dos); not-done ones are an empty ring */
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;position:relative!important;flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:''!important;position:absolute!important;left:50%!important;top:50%!important;width:5px!important;height:10px!important;margin:0!important;border:solid #000!important;border-width:0 2.4px 2.4px 0!important;transform:translate(-50%,-62%) rotate(45deg)!important;background:none!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:none!important}
+html body .kzd2-sec li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:flex!important;align-items:center!important;gap:14px!important;list-style:none!important}
+html body .kzd2 li.kzdy-x:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) span{color:rgba(235,235,245,.6)!important}
+
+/* Nov 15 c · day card Quit section: clean = white check, slipped = red ring + 'Slipped', no check-in = empty ring */
+html body .kzd2 li.kzdy-slip i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){box-shadow:inset 0 0 0 2px rgba(255,105,97,.8)!important}
+html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{margin-left:auto!important;font-size:14px!important;color:#8E8E93!important;white-space:nowrap}
+html body .kzd2 li.kzdy-slip:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{color:rgba(255,105,97,.9)!important}
+html body .kzd2 .kzdy-q > em:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;font-style:normal!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#8E8E93!important}

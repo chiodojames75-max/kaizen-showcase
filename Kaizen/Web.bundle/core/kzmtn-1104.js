@@ -58,6 +58,8 @@
   K.mtnHero = function (gid, W, H, pad) { var o = K.mtn(gid); if (!o || o.kind !== 'climb') return null; var h = climbSvg(o, W, H, pad == null ? Math.round(H * .2) : pad); return { html: h, py: o.py, pic: o.pic, big: o.big }; };
   K.mtnScene = function (gid, W, H) { var o = K.mtn(gid); if (!o || o.kind !== 'climb') return null; var h = climbSvg(o, W, H, Math.round(H * .16)), m = /<svg[\s\S]*?<\/svg>/.exec(h); if (!m) return null;
     return { svg: m[0].replace(/<circle[^>]*class="kzmx-ft(-sh)?"[^>]*\/>/g, ''), py: o.py, pic: o.pic, big: o.big }; }; K.MTN = { STEP: STEP, TOP: TOP, TOPFT: TOPFT, CPS: CPS };
+  // Nov 11: a full-size climb scene at any size (Growth's Kaizen 66 hero), drawn natively so markers keep their real size
+  K.mtnSceneFull = function (gid, W, H) { var o = K.mtn(gid); if (!o || o.kind !== 'climb') return null; var sv = climbSvg(o, W, H, Math.round(H * .2)); return '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="" decoding="async" style="object-position:50% ' + o.py + '%"><div class="kzmx-bg2"></div>' + sv; };
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function goals() { try { return K.goals() || []; } catch (e) { return []; } }
   function allGoals() { try { return (K.allGoals ? K.allGoals() : goals()) || []; } catch (e) { return goals(); } }
@@ -629,7 +631,7 @@
   function anyDialog() { return [].some.call(document.querySelectorAll(POPS), function (e) { return e.getClientRects().length && !e.closest('.kzmx-sum'); }); }
   var bootAt = Date.now(), waitT = 0;
   function summitCheck() {
-    if (document.querySelector('.kzmx-sum') || anyDialog()) return;
+    if (document.querySelector('.kzmx-sum')) return;   // Nov 15 (smoother): the open-dialog check (it measured every dialog on the page) now runs only when a summit is actually due, in showSummit
     if (Date.now() - bootAt < 1800) { if (!waitT) waitT = setTimeout(function () { waitT = 0; soon(); }, 1900 - (Date.now() - bootAt)); return; }   // let the day's own pop-ups appear first
     var seen = null; try { seen = K.get('summitseen', null); } catch (e) {} seen = seen && typeof seen === 'object' ? seen : {};
     var today = todayKey(), pick = null, since = null;

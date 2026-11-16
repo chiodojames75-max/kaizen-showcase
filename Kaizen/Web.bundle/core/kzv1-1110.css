@@ -1,0 +1,58 @@
+/* Nov 10 (v1 simplification) */
+/* 1. One mountain: a habit that isn't the Kaizen 66 is a plain row */
+html.kzv1 .kzv1-plain .kzc-line,
+html.kzv1 .kzv1-plain .kz-gstage,
+html.kzv1 .kzv1-plain .kzmgc-sub,
+html.kzv1 .kzv1-plain .kzmgc-bar,
+html.kzv1 .kzv1-plain .kz-gdots { display: none !important; }
+html.kzv1 .kzv1-step { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: #8E8E93; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.kzv1 .kzv1-hide { display: none !important; }
+html.kzv1 .kzv1-one .kzmx-swipe, html.kzv1 #kzmx-g .kzmx-tot { display: none !important; }
+html.kzv1 .kzv1-empty { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: #1C1C1E; margin: 4px 0 8px; }
+html.kzv1 .kzv1-empty b { font-size: 17px; color: #F5F5F7; }
+html.kzv1 .kzv1-empty span { font-size: 15px; color: #A1A1A6; line-height: 1.35; }
+html.kzv1 .kzv1-empty a { align-self: flex-start; margin-top: 8px; padding: 10px 16px; border-radius: 22px; background: #E8C25A; color: #17140A; font-weight: 700; font-size: 15px; text-decoration: none; }
+
+/* 4. Today: nothing between you and the list */
+html.kzv1 #kz-today-s1 .kz-nmt { display: none !important; }
+
+/* 5. One visual system: pillar colors stop competing; gold is for the main action, orange is the mountain trail */
+html.kzv1 .kz-gpill { color: #A1A1A6 !important; background: transparent !important; }
+html.kzv1 .kz-gpill i { background: #636366 !important; }
+html.kzv1 .kz-goal { --pc: #8E8E93 !important; }
+html.kzv1 .kz-label.gold { color: #8E8E93 !important; }
+html.kzv1 .kz66-go, html.kzv1 .kzsw-make { background: #E8C25A !important; background-image: none !important; box-shadow: none !important; color: #17140A !important; }
+/* Nov 11: Growth hero - the Kaizen 66 is the one big, centered mountain */
+html.kzv1 .kzv1-hero { display: block; position: relative; margin: 6px auto 14px; width: 100%; max-width: 358px; border-radius: 24px; overflow: hidden; background: #1F1F1F; text-decoration: none; color: #F5F5F5; box-shadow: 0 0 0 1px rgba(232,194,90,.35); }
+html.kzv1 .kzv1-hsc { display: block; position: relative; width: 100%; overflow: hidden; }
+html.kzv1 .kzv1-hsc::after { content: "" ; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: linear-gradient(rgba(31,31,31,0), #1F1F1F); pointer-events: none; }
+html.kzv1 .kzv1-hx { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 4px 20px 18px; }
+html.kzv1 .kzv1-hx i { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #E8C25A; }
+html.kzv1 .kzv1-hx b { font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+html.kzv1 .kzv1-hx em { font-style: normal; font-size: 15px; color: #FF7A2E; font-weight: 600; }
+html.kzv1 .kzv1-others { margin: 4px 0 10px; border-radius: 16px; background: #1F1F1F; }
+html.kzv1 .kzv1-others > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px; font-size: 15px; font-weight: 600; color: #A1A1A6; cursor: pointer; }
+html.kzv1 .kzv1-others > summary::-webkit-details-marker { display: none; }
+html.kzv1 .kzv1-others > summary i { font-style: normal; font-size: 13px; color: #8E8E93; background: #303030; border-radius: 10px; padding: 1px 8px; }
+html.kzv1 .kzv1-others > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid #8E8E93; border-bottom: 2px solid #8E8E93; transform: rotate(45deg); transition: transform .2s; }
+html.kzv1 .kzv1-others[open] > summary::after { transform: rotate(225deg); }
+html.kzv1 .kzv1-others > .kzmx-list { padding: 0 8px 8px; }
+html.kzv1 .kzv1-hsc > .kzmx-sc { display: block !important; position: relative !important; overflow: hidden !important; margin: 0 auto !important; }
+html.kzv1 .kzv1-hsc > .kzmx-sc > img.kzmx-ph { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+html.kzv1 .kzv1-hsc > .kzmx-sc > svg.kzmx-rt { position: absolute !important; left: 0 !important; top: 0 !important; }
+/* Nov 11: live 3D Kaizen 66 */
+html.kzv1 .kz3d-host { position: absolute; inset: 0; display: block; z-index: 1; }
+html.kzv1 .kz3d-host canvas { display: block; width: 100% !important; height: 100% !important; }
+html.kzv1 .kzv1-hsc.kz3d-on > .kzmx-sc { visibility: hidden !important; }
+html.kzv1 .kzv1-hsc.kz3d-on::after { z-index: 2; }
+html.kzv1 .kz3d-hint { position: absolute; top: 12px; right: 12px; z-index: 3; font-size: 12px; font-weight: 600; color: rgba(245,245,245,.8); background: rgba(21,21,21,.55); padding: 5px 10px; border-radius: 12px; pointer-events: none; animation: kz3dHint 4s ease 1.5s forwards; }
+@keyframes kz3dHint { to { opacity: 0; } }
+/* Nov 11: photo-real Kaizen 66 - one still Blender render per time of day + the route drawn on top; same image on Growth and on the K66 goal page */
+html.kzv1 .kzph-host { position: absolute; inset: 0; display: block; z-index: 1; overflow: hidden; pointer-events: none; border-radius: inherit; -webkit-user-select: none; user-select: none; }
+html.kzv1 .kzph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+html.kzv1 .kzph-ov { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+html.kzv1 .kzv1-hsc.kzph-on > .kzmx-sc { visibility: hidden !important; }
+html.kzv1 .kzmx-sc.kzph-on { height: auto !important; aspect-ratio: 900 / 1008; overflow: hidden; }
+html.kzv1 .kzmx-sc.kzph-on > :not(.kzph-host):not(.kzmx-hd) { visibility: hidden !important; }
+html.kzv1 .kzmx-sc.kzph-on > .kzmx-hd { z-index: 3; }
+html.kzv1 .kzph-goal::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,0)); pointer-events: none; }

@@ -2,6 +2,6 @@
    Back to kzplanswipe-1028's look, with James's two fixes:
    1. "the check circle clutches around": while the finger is down nothing inside the row runs its own transition, so the check moves exactly with the text.
    2. "mouthwash is floating to the left": the row clips its own contents with clip-path (WebKit honours it for moving layers), so nothing shows past the card. */
-html body [data-p="day-list"] > li.kz-todo.kzps-on:not(#kz-n1):not(#kz-n2) { -webkit-clip-path: inset(0); clip-path: inset(0); }
-html body [data-p="day-list"] > li.kz-todo.kzps-on:not(.kzps-anim):not(#kz-n1):not(#kz-n2) > *,
-html body [data-p="day-list"] > li.kz-todo.kzps-on:not(.kzps-anim):not(#kz-n1):not(#kz-n2) > * * { transition: none !important; }
+html body [data-p="day-list"] > li.kz-todo.kzps-on:not(#Q#Q) { -webkit-clip-path: inset(0); clip-path: inset(0); }
+html body [data-p="day-list"] > li.kz-todo.kzps-on:not(.kzps-anim):not(#Q#Q) > *,
+html body [data-p="day-list"] > li.kz-todo.kzps-on:not(.kzps-anim):not(#Q#Q) > * * { transition: none !important; }

@@ -170,7 +170,7 @@ body .kzg-today > .kzg-link { padding: 0 2px; }
 
 /* ---------- m: one-line header like Today / Plan / Progress ---------- */
 html.kz-grove2 body #kz-header:not(#kz-n1)::before { opacity: 1 !important; background: rgba(0, 0, 0, .86) !important; -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); }
-html.kz-grove2 body #kz-header .kz-htitle:not(#kz-n1):not(#kz-n2) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+html.kz-grove2 body #kz-header .kz-htitle:not(#Q#Q) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 html.kz-grove2 body #kz-header .kzpb-sub { margin-left: 7px; font-weight: 500; font-size: 15px; color: #8E8E93; }
 html.kz-grove2 body .kzg-gh2:not(#kz-n1) { position: relative; z-index: 3; align-items: center; min-height: 0; height: 0; padding: 0 20px; overflow: visible; }
 html.kz-grove2 body .kzg-gh2 .kzg-plus { position: absolute; right: 16px; top: 8px; }

@@ -6,7 +6,7 @@ html body [data-p="day-list"] > li.kz-todo.kzps-on .kzps-acts:not(#kz-n1) { disp
   transform: translate3d(calc(182px + var(--kzx, 0px)), 0, 0); }
 /* the row ends with rounded corners 8 pt before Edit: black from there to the row's right edge */
 html body [data-p="day-list"] > li.kz-todo.kzps-on .kzps-acts:not(#kz-n1)::before { content: ''; position: absolute; top: -5px; bottom: -5px; left: -22px; right: -6px; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle at 0 100%, transparent 13.5px, #000 14px) 0 0 / 14px 14px no-repeat, radial-gradient(circle at 0 0, transparent 13.5px, #000 14px) 0 100% / 14px 14px no-repeat, linear-gradient(#000, #000) 14px 0 / 100% 100% no-repeat; }
+  background: radial-gradient(circle at 0 100%, transparent 13.5px, #151515 14px) 0 0 / 14px 14px no-repeat, radial-gradient(circle at 0 0, transparent 13.5px, #151515 14px) 0 100% / 14px 14px no-repeat, linear-gradient(#151515, #151515) 14px 0 / 100% 100% no-repeat; }
 html body [data-p="day-list"] > li.kz-todo .kzps-acts { display: none; }
 html body .kzps-acts button:not(#kz-n1) { flex: 1 1 0; min-width: 0; border: 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 600 13px/1 var(--kz-sans, -apple-system, system-ui, sans-serif); color: #fff; -webkit-tap-highlight-color: transparent;
   opacity: calc(0.25 + 0.75 * var(--kzps, 0)); transform: scale(calc(0.85 + 0.15 * var(--kzps, 0))); transition: opacity 120ms linear, transform 120ms linear; }

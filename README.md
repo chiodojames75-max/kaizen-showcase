@@ -6,20 +6,20 @@ An iPhone app for organizing daily habits and long-term goals. Built and publish
 
 <p>
   <img src="docs/screenshots/01_today_1320x2868.png" width="150" alt="Today screen">
-  <img src="docs/screenshots/02_plan_1320x2868.png" width="150" alt="Plan screen">
-  <img src="docs/screenshots/03_mountains_1320x2868.png" width="150" alt="Mountains screen">
+  <img src="docs/screenshots/02_kaizen66_1320x2868.png" width="150" alt="Kaizen 66 screen">
+  <img src="docs/screenshots/03_plan_1320x2868.png" width="150" alt="Plan screen">
   <img src="docs/screenshots/04_progress_1320x2868.png" width="150" alt="Progress screen">
-  <img src="docs/screenshots/05_me_1320x2868.png" width="150" alt="Me screen">
+  <img src="docs/screenshots/05_journal_1320x2868.png" width="150" alt="Journal screen">
 </p>
 
 ## What it does
 
-- **Today:** your daily habits, to-dos, and long-term goals in one list, checked off as you go.
-- **Mountains:** every goal is its own mountain. Each day you check it off, you climb, with checkpoints on the way. At day 66 you reach the top and the habit is yours.
-- **Plan:** plan tomorrow the night before, and schedule to-dos by time of day.
-- **Progress:** a calendar of your days, a balance view across the areas of your life, and milestones.
-- **Shields:** checkpoints on the climb earn shields that protect your progress.
-- **Journal:** write or dictate short notes.
+- **Today:** one simple list for the whole day: the habit you're building, habits, goals, things you're quitting, and to-dos. Type a to-do straight into the list, hold to drag it, swipe to edit or delete.
+- **Kaizen 66:** pick one habit and give it 66 days. Each check-off climbs a mountain, and checkpoints earn shields that protect the run.
+- **Plan:** plan any day of the week, check tasks off in any order, and drag to reorder.
+- **Quit:** track something you're cutting out, with an evening check-in.
+- **Progress:** a balance view across the areas of your life, a calendar where each day shows how it actually went, and milestones.
+- **Journal:** a daily question, notes, and saved quotes. Type or dictate.
 
 ## Privacy
 
@@ -47,6 +47,8 @@ A few things that came out of testing:
 - Reworked keyboard handling several times so typing never shifts the screen.
 - Cut page size from about 900 KB to under 200 KB by moving shared code into one set of files, so screens load faster.
 - Replaced streak resets with shields after deciding a single missed day shouldn't erase weeks of progress.
+- Simplified the whole app in November 2026 after using it daily: one list on Today, one accent color, and only Kaizen 66 kept as a game.
+- Rebuilt drag-to-reorder on iPhone so holding a row never fights the page's scrolling.
 
 ## Project structure
 

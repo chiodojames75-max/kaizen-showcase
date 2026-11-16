@@ -25,7 +25,17 @@
     });
   }
   var q = 0; function soon() { if (!q) q = requestAnimationFrame(run); }
-  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t.closest && t.closest('.kzab-ah')) continue; if (ms[i].type === 'attributes' && t.hasAttribute && t.hasAttribute('data-kzab')) continue; soon(); return; } })
+  // Nov 15 (smoother): only changes in or around the add sheet matter here (it re-measured the sheet's rows on every check-off)
+  function touches(m) {
+    var t = m.target, e = t.nodeType === 1 ? t : t.parentElement;
+    if (!e) return false;
+    if (e === document.body || e === document.documentElement) { if (m.type === 'attributes') return true;
+      for (var j = 0; j < m.addedNodes.length; j++) { var n = m.addedNodes[j]; if (n.nodeType === 1 && (n.matches('.kz-addsheet') || n.querySelector('.kz-addsheet'))) return true; } return false; }
+    if (e.closest('.kz-addsheet')) return true;
+    for (var k = 0; k < m.addedNodes.length; k++) { var a = m.addedNodes[k]; if (a.nodeType === 1 && (a.matches('.kz-addsheet') || a.querySelector('.kz-addsheet'))) return true; }
+    return false;
+  }
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t.closest && t.closest('.kzab-ah')) continue; if (ms[i].type === 'attributes' && t.hasAttribute && t.hasAttribute('data-kzab')) continue; if (!touches(ms[i])) continue; soon(); return; } })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden'] });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.kzab-area [data-p]')) setTimeout(function () { var a = e.target.closest('.kzab-area'); if (a) { a.classList.remove('kzab-open'); } soon(); }, 120); }, true);
   soon();

@@ -5,33 +5,33 @@
    Light mode (core/kzlm) converts these colours like every other rule. */
 
 /* 1 · one accent: secondary and tertiary actions go neutral */
-html body :is(.kz-manage, .kz-br-add, .kz-shc-how > summary, .kz-xprulesbox > summary, .kz-tl-link, .kz-p3-share, .kz-morebtn, .kz-quiet.gold, .kz-gs-row.gold):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) {
+html body :is(.kz-manage, .kz-br-add, .kz-shc-how > summary, .kz-xprulesbox > summary, .kz-tl-link, .kz-p3-share, .kz-morebtn, .kz-quiet.gold, .kz-gs-row.gold):not(#Q#Q#Q#Q) {
   color: rgba(235, 235, 245, .82) !important;
 }
-html body .kz-gs-row.gold:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) svg { color: rgba(235, 235, 245, .82) !important; }
-html body .kz-fx-share:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { color: rgba(235, 235, 245, .6) !important; }
-html body .kz-cuein > b:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { color: rgba(235, 235, 245, .6) !important; }
+html body .kz-gs-row.gold:not(#Q#Q#Q#Q) svg { color: rgba(235, 235, 245, .82) !important; }
+html body .kz-fx-share:not(#Q#Q#Q#Q) { color: rgba(235, 235, 245, .6) !important; }
+html body .kz-cuein > b:not(#Q#Q#Q#Q) { color: rgba(235, 235, 245, .6) !important; }
 /* header status pills: the icon keeps its colour (it is the data), the number reads as text */
-html body .kz-hright .kz-chip:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) > b { color: rgba(235, 235, 245, .92) !important; }
+html body .kz-hright .kz-chip:not(#Q#Q#Q#Q) > b { color: rgba(235, 235, 245, .92) !important; }
 /* Me: the avatar is a person, not a call to action */
-html body .kz-set-av:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { background: #3A3A3C !important; color: #fff !important; }
+html body .kz-set-av:not(#Q#Q#Q#Q) { background: #3A3A3C !important; color: #fff !important; }
 
 /* 2 · metric first, label second (number at least twice the label) */
-html body .kz-tiles3:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) > div > b { font-size: 34px !important; line-height: 1.05 !important; font-weight: 700 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-html body :is(.kz-tstat3 b, .kz-j2-stats b):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { font-size: 28px !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-html body .kz-g1stats:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) > div > b { font-size: clamp(22px, 6.6vw, 28px) !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-html body :is(.kz-tiles3 > div > span, .kz-tstat3 small, .kz-j2-stats span, .kz-g1stats > div > span):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { font-size: 13px !important; }
+html body .kz-tiles3:not(#Q#Q#Q#Q) > div > b { font-size: 34px !important; line-height: 1.05 !important; font-weight: 700 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+html body :is(.kz-tstat3 b, .kz-j2-stats b):not(#Q#Q#Q#Q) { font-size: 28px !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+html body .kz-g1stats:not(#Q#Q#Q#Q) > div > b { font-size: clamp(22px, 6.6vw, 28px) !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+html body :is(.kz-tiles3 > div > span, .kz-tstat3 small, .kz-j2-stats span, .kz-g1stats > div > span):not(#Q#Q#Q#Q) { font-size: 13px !important; }
 
 /* 3 · concentric corners: inner radius = outer radius - gap (only where the inner shape sits inside the outer curve) */
-html body :is(.kz-rows .arch, .kz-rows .del, .kz-grid .arch, .kz-grid .del):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { border-radius: 8px !important; }
-html body .kz-xprules > ul:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { border-radius: 10px !important; }
-html body .kz-jtabs.kz-seg:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) > .kz-chip { border-radius: 8px !important; }
-html body .kz-cuein:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) > input { border-radius: 13px !important; }
-html body form.kz-sheet-in .kz-switchrow:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { border-radius: 8px !important; }
+html body :is(.kz-rows .arch, .kz-rows .del, .kz-grid .arch, .kz-grid .del):not(#Q#Q#Q#Q) { border-radius: 8px !important; }
+html body .kz-xprules > ul:not(#Q#Q#Q#Q) { border-radius: 10px !important; }
+html body .kz-jtabs.kz-seg:not(#Q#Q#Q#Q) > .kz-chip { border-radius: 8px !important; }
+html body .kz-cuein:not(#Q#Q#Q#Q) > input { border-radius: 13px !important; }
+html body form.kz-sheet-in .kz-switchrow:not(#Q#Q#Q#Q) { border-radius: 8px !important; }
 
 /* 4 · Hick's Law: hide what isn't relevant yet */
-html.kz-ux-new body .kz-qstrip.kz-rstrip:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { display: none !important; }                 /* first 3 days: Quote only, no Question row */
-html.kz-ux-day body:has(.kz-today button.kz-check[data-kz-done]:not(.done)) .kz-tomorrow > .kz-tmr:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { display: none !important; }   /* only the Tomorrow card waits until today is done (or 6 PM); Done today always shows */
+html.kz-ux-new body .kz-qstrip.kz-rstrip:not(#Q#Q#Q#Q) { display: none !important; }                 /* first 3 days: Quote only, no Question row */
+html.kz-ux-day body:has(.kz-today button.kz-check[data-kz-done]:not(.done)) .kz-tomorrow > .kz-tmr:not(#Q#Q#Q#Q) { display: none !important; }   /* only the Tomorrow card waits until today is done (or 6 PM); Done today always shows */
 
 /* 5 · day-3 reminder card (Today, once) */
 .kz-ux-rem { margin: 12px 0 0; padding: 16px; border-radius: 14px; background: #1C1C1E; display: flex; flex-direction: column; gap: 6px; }
@@ -43,34 +43,34 @@ html.kz-ux-day body:has(.kz-today button.kz-check[data-kz-done]:not(.done)) .kz-
 
 /* Oct 23 (later) · fixes from James's phone */
 /* Plan week tiles: the day, date and "5 tasks" all fit (the tile was 58 pt tall with ~70 pt of content, so the top and bottom were cut) */
-html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7 button:not(#kz-n1):not(#kz-n2) { height: auto !important; min-height: 64px !important; padding: 8px 0 !important; justify-content: center !important; gap: 3px !important; overflow: visible !important; }
-html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7 button:not(#kz-n1):not(#kz-n2) i.kz-wkn { height: auto !important; font: 600 10.5px/1.2 var(--kz-sans, -apple-system, sans-serif) !important; letter-spacing: -.01em; overflow: visible !important; max-width: none !important; }
+html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7 button:not(#Q#Q) { height: auto !important; min-height: 64px !important; padding: 8px 0 !important; justify-content: center !important; gap: 3px !important; overflow: visible !important; }
+html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7 button:not(#Q#Q) i.kz-wkn { height: auto !important; font: 600 10.5px/1.2 var(--kz-sans, -apple-system, sans-serif) !important; letter-spacing: -.01em; overflow: visible !important; max-width: none !important; }
 /* Plan your tomorrow: the task list first, the XP boost card under it */
-html body #kz-plan-s1 .kz-tsec:has(> .kz-pp-list):not(#kz-n1):not(#kz-n2) { flex-direction: column !important; }
-html body #kz-plan-s1 .kz-tsec:not(#kz-n1):not(#kz-n2) > .kz-tsec-h { order: 0; }
-html body #kz-plan-s1 .kz-tsec:not(#kz-n1):not(#kz-n2) > .kz-pp-list { order: 1; }
-html body #kz-plan-s1 .kz-tsec:not(#kz-n1):not(#kz-n2) > .kz-boost { order: 2; }
+html body #kz-plan-s1 .kz-tsec:has(> .kz-pp-list):not(#Q#Q) { flex-direction: column !important; }
+html body #kz-plan-s1 .kz-tsec:not(#Q#Q) > .kz-tsec-h { order: 0; }
+html body #kz-plan-s1 .kz-tsec:not(#Q#Q) > .kz-pp-list { order: 1; }
+html body #kz-plan-s1 .kz-tsec:not(#Q#Q) > .kz-boost { order: 2; }
 /* Tree page unlock road: a gold ring around each green (unlocked) stop */
-html body .kz-stop.own:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) .kz-stop-n { border-color: #E2B93B !important; background: #5CD27A !important; }
+html body .kz-stop.own:not(#Q#Q#Q#Q) .kz-stop-n { border-color: #E2B93B !important; background: #5CD27A !important; }
 /* Undo toast: just above the tab bar. On the iPhone the page's bottom safe area already includes Apple's tab bar,
    so --tabh (64 + safe area) counted the bar twice and the toast floated ~90 pt too high. */
-html body.kz49 .kz-undo:not(#kz-n1):not(#kz-n2):not(#kz-n3) { bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important; }
+html body.kz49 .kz-undo:not(#Q#Q#Q) { bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important; }
 
 /* ==== kzaud-1023p.css ==== */
 /* Oct 23 · Full audit fixes (P2/P3). Tap targets, readable greys, swipe-action contrast. */
 /* tap targets: 44 pt */
-html body :is(.kz-shc-how > summary, .kz-xprulesbox > summary):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { min-height: 44px !important; display: flex !important; align-items: center !important; box-sizing: border-box; }
-html body .kz-ghost:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { min-height: 44px !important; min-width: 44px !important; }
-html body .kz-brand:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { min-width: 44px !important; }
-@media (max-width: 389px) { html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7:not(#kz-n1):not(#kz-n2) { gap: 3px !important; } }
+html body :is(.kz-shc-how > summary, .kz-xprulesbox > summary):not(#Q#Q#Q#Q) { min-height: 44px !important; display: flex !important; align-items: center !important; box-sizing: border-box; }
+html body .kz-ghost:not(#Q#Q#Q#Q) { min-height: 44px !important; min-width: 44px !important; }
+html body .kz-brand:not(#Q#Q#Q#Q) { min-width: 44px !important; }
+@media (max-width: 389px) { html body #kz-main #kz-plan-s1#kz-plan-s1 .kz-week7:not(#Q#Q) { gap: 3px !important; } }
 /* readable greys (WCAG AA 4.5:1 for small text) */
-html body :is(.kz-bh-bar > span > small, .kz-calwd, .kz-1b-wd, .kz-g1text.empty, .kz-set-legal, .kz-j2 .kz-note):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { color: #8E8E93 !important; }
-html body .kz-set-legal:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) :is(a, button) { color: #8E8E93 !important; }
-html body :is(.kz-gstep.kz-gsub > i, .kz-txp li > a > b, .kz-xp-rows b):not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { color: #AEAEB2 !important; }
-html body .kz-cald.rest:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { background-color: #0071E3 !important; }
+html body :is(.kz-bh-bar > span > small, .kz-calwd, .kz-1b-wd, .kz-g1text.empty, .kz-set-legal, .kz-j2 .kz-note):not(#Q#Q#Q#Q) { color: #8E8E93 !important; }
+html body .kz-set-legal:not(#Q#Q#Q#Q) :is(a, button) { color: #8E8E93 !important; }
+html body :is(.kz-gstep.kz-gsub > i, .kz-txp li > a > b, .kz-xp-rows b):not(#Q#Q#Q#Q) { color: #AEAEB2 !important; }
+html body .kz-cald.rest:not(#Q#Q#Q#Q) { background-color: #0071E3 !important; }
 /* swipe actions: dark text on orange, deeper red behind white */
-html body .kz-gswipe .arch:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { color: #1C1C1E !important; }
-html body .kz-gswipe .del:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { background: #D93025 !important; }
+html body .kz-gswipe .arch:not(#Q#Q#Q#Q) { color: #1C1C1E !important; }
+html body .kz-gswipe .del:not(#Q#Q#Q#Q) { background: #D93025 !important; }
 /* Tree: an unlocked visitor row opens a one-line note (it did nothing before) */
 .kz-stop-more.kz-aud-own { color: #8E8E93; }
 
@@ -78,13 +78,13 @@ html body .kz-gswipe .del:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4) { back
 /* Oct 23 (James's phone): Plan tomorrow sheet.
    1 · the reached multiplier tier was green text on a gold fill (two old rules fighting): dark text on gold, like every gold button.
    2 · "Lock in my plan" was cut off at the bottom of the sheet on the phone: it now stays pinned to the bottom of the sheet, fully visible, while the list scrolls above it. */
-html body .kz-planmodal .kz-tiers > span:is(.on, .hit, .done):not(#kz-n1):not(#kz-n2),
-html body .kz-planmodal .kz-tiers > span:is(.on, .hit, .done):not(#kz-n1):not(#kz-n2) * { color: #1A1404 !important; opacity: 1 !important; }
-html body .kz-planmodal .kz-pm-in:not(#kz-n1):not(#kz-n2) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 24px) !important; }
-html body .kz-planmodal .kz-pm-in:not(#kz-n1):not(#kz-n2) > .kz-btn.gold { position: sticky !important; bottom: 0 !important; z-index: 3; flex-shrink: 0; overflow: visible !important; }
+html body .kz-planmodal .kz-tiers > span:is(.on, .hit, .done):not(#Q#Q),
+html body .kz-planmodal .kz-tiers > span:is(.on, .hit, .done):not(#Q#Q) * { color: #1A1404 !important; opacity: 1 !important; }
+html body .kz-planmodal .kz-pm-in:not(#Q#Q) { max-height: calc(100dvh - env(safe-area-inset-top, 20px) - 24px) !important; }
+html body .kz-planmodal .kz-pm-in:not(#Q#Q) > .kz-btn.gold { position: sticky !important; bottom: 0 !important; z-index: 3; flex-shrink: 0; overflow: visible !important; }
 /* a soft fade above the pinned button and the sheet colour below it, so the list scrolls cleanly underneath */
-html body .kz-planmodal .kz-pm-in:not(#kz-n1):not(#kz-n2) > .kz-btn.gold::before { content: ""; position: absolute; left: -18px; right: -18px; bottom: 100%; height: 28px; pointer-events: none; background: linear-gradient(rgba(28, 28, 30, 0), #1C1C1E); }
-html body .kz-planmodal .kz-pm-in:not(#kz-n1):not(#kz-n2) > .kz-btn.gold::after { content: ""; position: absolute; left: -18px; right: -18px; top: 100%; height: 18px; pointer-events: none; background: #1C1C1E; }
+html body .kz-planmodal .kz-pm-in:not(#Q#Q) > .kz-btn.gold::before { content: ""; position: absolute; left: -18px; right: -18px; bottom: 100%; height: 28px; pointer-events: none; background: linear-gradient(rgba(28, 28, 30, 0), #1C1C1E); }
+html body .kz-planmodal .kz-pm-in:not(#Q#Q) > .kz-btn.gold::after { content: ""; position: absolute; left: -18px; right: -18px; top: 100%; height: 18px; pointer-events: none; background: #1C1C1E; }
 
 /* ==== kzgrove-1025m.css ==== */
 /* Oct 25 m (from 1025d): planted seedlings, soil bed, one row per goal, one-line header. */
@@ -259,7 +259,7 @@ body .kzg-today > .kzg-link { padding: 0 2px; }
 
 /* ---------- m: one-line header like Today / Plan / Progress ---------- */
 html.kz-grove2 body #kz-header:not(#kz-n1)::before { opacity: 1 !important; background: rgba(0, 0, 0, .86) !important; -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); }
-html.kz-grove2 body #kz-header .kz-htitle:not(#kz-n1):not(#kz-n2) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+html.kz-grove2 body #kz-header .kz-htitle:not(#Q#Q) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 html.kz-grove2 body #kz-header .kzpb-sub { margin-left: 7px; font-weight: 500; font-size: 15px; color: #8E8E93; }
 html.kz-grove2 body .kzg-gh2:not(#kz-n1) { position: relative; z-index: 3; align-items: center; min-height: 0; height: 0; padding: 0 20px; overflow: visible; }
 html.kz-grove2 body .kzg-gh2 .kzg-plus { position: absolute; right: 16px; top: 8px; }
@@ -386,7 +386,7 @@ body .kzbd-mt, body .kzbd-mb, body .kzbd-by { min-height: 44px; box-sizing: bord
 body .kzbd-mx { width: 36px; height: 44px; border: 0; background: none; color: #8E8E93; font-size: 22px; cursor: pointer; }
 body .kzbd-add { align-self: flex-start; min-height: 44px; border: 0; background: none; padding: 0 2px; color: #E2B93B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 /* Today: a broken-down goal shows its next milestone and a ring, not a daily check */
-html body #kz-today-s1 .kz-goal.kzbd-row .kz-check:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body #kz-today-s1 .kz-goal.kzbd-row .kz-check:not(#Q#Q) { display: none !important; }
 html body #kz-today-s1 .kz-goal.kzbd-row .kz-gdots, html body #kz-today-s1 .kz-goal.kzbd-row .kz-gstage { display: none !important; }
 body .kzbd-ring { position: relative; flex: 0 0 auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 body .kzbd-ring svg { position: absolute; inset: 4px; width: 36px; height: 36px; transform: rotate(-90deg); }
@@ -423,35 +423,35 @@ body .kzbd-none { margin: 4px 0 12px; font-size: 15px; color: #EBEBF5; line-heig
 body .kzbd-addh { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 body .kzsw-btn.red { background: #FF453A !important; color: #FFFFFF !important; }
 body .kz66-gp.kzbd-long p.kz66-st:not(.kzbd-k66n) { display: none !important; }
-html body #kz-goalpage.kzbd-msgoal :is(.kz-g1step, .kz-g1row, .kz-g1stats):not(#kz-n1):not(#kz-n2) { display: none !important; }
-html body #kz-today-s1 .kz-goal.kzbd-row .kz-gstep:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body #kz-goalpage.kzbd-msgoal :is(.kz-g1step, .kz-g1row, .kz-g1stats):not(#Q#Q) { display: none !important; }
+html body #kz-today-s1 .kz-goal.kzbd-row .kz-gstep:not(#Q#Q) { display: none !important; }
 html body .kz-sheet49 :is(form, .kz-sheet-in):not(#kz-n1) { overflow-x: hidden !important; }
 html body .kz-sheet49 .kzbd :is(input, select):not(#kz-n1) { max-width: 100%; min-width: 0; box-sizing: border-box; }
-html body .kz-sheet49 .kzbd-by:not(#kz-n1):not(#kz-n2) { width: 100% !important; min-height: 50px; font-size: 17px; -webkit-appearance: none; appearance: none; display: block; }
-html body .kz-sheet49 .kzbd-mb:not(#kz-n1):not(#kz-n2) { width: 100% !important; -webkit-appearance: none; appearance: none; text-align: left; }
+html body .kz-sheet49 .kzbd-by:not(#Q#Q) { width: 100% !important; min-height: 50px; font-size: 17px; -webkit-appearance: none; appearance: none; display: block; }
+html body .kz-sheet49 .kzbd-mb:not(#Q#Q) { width: 100% !important; -webkit-appearance: none; appearance: none; text-align: left; }
 
 /* ==== kztap-1025s.css ==== */
 /* Oct 25 p · overlay manager (kztap-1025p.js): toasts stay above every overlay */
 html body .kz-toast:not(#kz-n1) { z-index: 2147483600 !important; }
 /* 44 pt tap targets for the small controls the tap sweep found (Oct 25 p) */
-html body .kz-hadd:not(#kz-n1):not(#kz-n2) { min-width: 44px !important; min-height: 44px !important; }
-html body .kz-secfold:not(#kz-n1):not(#kz-n2) { min-width: 44px !important; min-height: 44px !important; }
-html body .kz-wknav button:not(#kz-n1):not(#kz-n2):not(#kz-n3) { width: 44px !important; height: 44px !important; }
-html body .kz-gmore:not(#kz-n1):not(#kz-n2) { min-width: 44px !important; min-height: 44px !important; }
-html body .kz-ghandle:not(#kz-n1):not(#kz-n2) { min-width: 44px !important; min-height: 44px !important; }
-html body #kz-main .kz-chip:not(#kz-n1):not(#kz-n2) { min-height: 44px !important; }
-html body .kz-gbody:not(#kz-n1):not(#kz-n2) { min-height: 44px !important; }
+html body .kz-hadd:not(#Q#Q) { min-width: 44px !important; min-height: 44px !important; }
+html body .kz-secfold:not(#Q#Q) { min-width: 44px !important; min-height: 44px !important; }
+html body .kz-wknav button:not(#Q#Q#Q) { width: 44px !important; height: 44px !important; }
+html body .kz-gmore:not(#Q#Q) { min-width: 44px !important; min-height: 44px !important; }
+html body .kz-ghandle:not(#Q#Q) { min-width: 44px !important; min-height: 44px !important; }
+html body #kz-main .kz-chip:not(#Q#Q) { min-height: 44px !important; }
+html body .kz-gbody:not(#Q#Q) { min-height: 44px !important; }
 @keyframes kztShake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 html body .kzt-shake { animation: kztShake .32s var(--kz-spr-snappy, ease); }
 @media (prefers-reduced-motion: reduce) { html body .kzt-shake { animation: none; } }
-html.kz-pb-plan body #kz-main #kz-plan-s1#kz-plan-s1#kz-plan-s1 .kz-wknav button:not(#kz-x1):not(#kz-x2):not(#kz-x3) { width: 44px !important; height: 44px !important; }
-html body .kz-wl-skipall:not(#kz-n1):not(#kz-n2) { min-height: 44px !important; display: inline-flex !important; align-items: center !important; }
+html.kz-pb-plan body #kz-main #kz-plan-s1#kz-plan-s1#kz-plan-s1 .kz-wknav button:not(#Q#Q#Q) { width: 44px !important; height: 44px !important; }
+html body .kz-wl-skipall:not(#Q#Q) { min-height: 44px !important; display: inline-flex !important; align-items: center !important; }
 
 /* ==== kzquit-1025s.css ==== */
 /* Oct 25 r · Quit a bad habit (kzquit-1025r.js) */
 html body .kz-kindseg.kzq-seg:not(#kz-n1) { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; display: grid !important; grid-auto-flow: column; }
 html body .kz-kindseg.kzq-seg > button:not(#kz-n1) { min-width: 0; padding-left: 4px !important; padding-right: 4px !important; font-size: 14px !important; white-space: nowrap; }
-html body .kz-sheet49.kzq-on :is([data-t="picks-wrap"], [data-gx="picks-wrap"], .kz-morebtn, .kz-moregrp, .kzbd, [data-t="gstep-w"], [data-gx="gstep-w"], [data-t="more"]):not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body .kz-sheet49.kzq-on :is([data-t="picks-wrap"], [data-gx="picks-wrap"], .kz-morebtn, .kz-moregrp, .kzbd, [data-t="gstep-w"], [data-gx="gstep-w"], [data-t="more"]):not(#Q#Q) { display: none !important; }
 body .kzq-box[hidden] { display: none !important; }
 body .kzq-box { display: flex; flex-direction: column; gap: 12px; }
 body .kzq-picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -459,8 +459,8 @@ body .kzq-picks button { min-height: 36px; padding: 0 14px; border-radius: 18px;
 body .kzq-picks button:active { transform: scale(.96); }
 body .kzq-why { min-height: 48px; }
 /* Today */
-html body #kz-today-s1 .kz-goal.kzq-hide:not(#kz-n1):not(#kz-n2) { display: none !important; }
-html body #kz-today-s1 .kz-gsec.kzq-empty:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body #kz-today-s1 .kz-goal.kzq-hide:not(#Q#Q) { display: none !important; }
+html body #kz-today-s1 .kz-gsec.kzq-empty:not(#Q#Q) { display: none !important; }
 body .kzq-sec { order: 999; }
 body .kzq-list { display: flex; flex-direction: column; border-radius: 16px; background: #1C1C1E; overflow: hidden; }
 body .kzq-row { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px 8px 16px; }
@@ -480,16 +480,16 @@ body .kzq-st.ok { color: #30D158; }
 body .kzq-ask { font-size: 13px; color: #EBEBF5; font-weight: 600; margin-right: 2px; }
 body .kzq-undo { min-height: 40px; min-width: 44px; border: 0; background: none; color: #8E8E93; font: inherit; font-size: 13px; cursor: pointer; }
 /* only on Today */
-html body .kzq-gone:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body .kzq-gone:not(#Q#Q) { display: none !important; }
 /* the goal page */
-html body #kz-goalpage.kzq-page :is(.kz-g1row, .kzg-goal, .kzbd-gp):not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body #kz-goalpage.kzq-page :is(.kz-g1row, .kzg-goal, .kzbd-gp):not(#Q#Q) { display: none !important; }
 body .kzq-gp { margin: 14px 0 0; padding: 16px; border-radius: 16px; background: #1C1C1E; color: #FFFFFF; }
 body .kzq-big { display: flex; align-items: baseline; gap: 8px; }
 body .kzq-big b { font-size: 44px; font-weight: 900; color: #30D158; letter-spacing: -.02em; }
 body .kzq-big span { font-size: 16px; color: #8E8E93; }
 body .kzq-gl, body .kzq-why2 { margin: 8px 0 0; font-size: 15px; color: #AEAEB2; }
 body .kzq-help { display: block; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #2C2C2E; color: #EBEBF5 !important; font-size: 14px; text-decoration: none; line-height: 1.35; }
-html.kzq-66lock body .kzf-ck:not(#kz-n1):not(#kz-n2) { pointer-events: none !important; opacity: .35 !important; }
+html.kzq-66lock body .kzf-ck:not(#Q#Q) { pointer-events: none !important; opacity: .35 !important; }
 
 /* ==== kznotify-1025r.css ==== */
 /* Oct 25 r · Reminders sheet (kznotify-1025r.js); uses the kzsw sheet frame */
@@ -537,13 +537,13 @@ html body .kzn-sheet .kzn2-master:not(#kz-n1) { margin-top: 14px; }
 html body .kzn-sheet .kzn2-hint:not(#kz-n1) { margin: 10px 4px 2px; font-size: 14px; line-height: 1.35; color: #AEAEB2; }
 html body .kzn-sheet .kzn2-every:not(#kz-n1) { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
 html body .kzn-sheet .kzn2-el:not(#kz-n1) { font-size: 16px; font-weight: 600; color: #FFFFFF; }
-html body .kzn-sheet .kzn2-int:not(#kz-n1):not(#kz-n2) { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; margin: 0 !important; }
-html body .kzn-sheet .kzn2-int .kzn-chip:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4):not(#kz-n5):not(#kz-n6):not(#kz-n7) { width: 100%; min-width: 0; padding: 0 !important; justify-content: center; text-align: center; font-size: 14px; }
+html body .kzn-sheet .kzn2-int:not(#Q#Q) { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; margin: 0 !important; }
+html body .kzn-sheet .kzn2-int .kzn-chip:not(#Q#Q#Q#Q#Q#Q#Q) { width: 100%; min-width: 0; padding: 0 !important; justify-content: center; text-align: center; font-size: 14px; }
 html body .kzn-sheet .kzn2-every + .kzn-row:not(#kz-n1) { border-top: 0.5px solid rgba(255,255,255,.1); }
 html body .kzn-sheet .kzn2-labrow:not(#kz-n1) { display: flex; align-items: baseline; justify-content: space-between; }
 html body .kzn-sheet .kzn2-labrow .kzn-lab:not(#kz-n1) { margin-bottom: 8px; }
 html body .kzn-sheet .kzn2-dl:not(#kz-n1) { margin-right: 4px; font-size: 14px; font-weight: 600; color: #E9C55A; }
-html body .kzn-sheet .kzn-days:not(#kz-n1):not(#kz-n2) { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px !important; justify-items: center; }
+html body .kzn-sheet .kzn-days:not(#Q#Q) { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px !important; justify-items: center; }
 html body .kzn-sheet .kzn-lab:not(#kz-n1) { margin-top: 24px; }
 
 /* ==== kzpick-1025zd.css ==== */
@@ -564,9 +564,9 @@ body .kzp-66:has(input:checked) { box-shadow: inset 0 0 0 1.5px #E2B93B; }
 body .kzp-box > .kzp-picks::before, body .kzq-box > .kzq-picks::before { content: "Suggestions"; flex: 0 0 100%; font-size: 13px; font-weight: 400; color: #8E8E93; line-height: 1.2; }
 body .kzq-box > .kzq-picks { display: flex; flex-wrap: wrap; }
 /* zc: the Add / Start quitting button stays pinned to the bottom of the sheet, so a tall sheet (Quit) can't push it off screen */
-html body .kz-addsheet form > button.kz-btn[type="submit"]:not(#kz-none):not(#kzq1):not(#kzq2) { position: sticky; bottom: 0; z-index: 3; box-shadow: 0 70px 0 70px #1C1C1E, 0 -14px 16px 2px #1C1C1E !important; }
+html body .kz-addsheet form > button.kz-btn[type="submit"]:not(#Q#Q#Q) { position: sticky; bottom: 0; z-index: 3; box-shadow: 0 70px 0 70px #1C1C1E, 0 -14px 16px 2px #1C1C1E !important; }
 /* zd (Oct 25): while typing (keyboard up) the button goes back in line, so it doesn't jump up over the suggestions; the keyboard's ✓ adds it */
-html body .kz-addsheet form:has(input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus) > button.kz-btn[type="submit"]:not(#kz-none):not(#kzq1):not(#kzq2) { position: static; box-shadow: none !important; }
+html body .kz-addsheet form:has(input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus) > button.kz-btn[type="submit"]:not(#Q#Q#Q) { position: static; box-shadow: none !important; }
 
 /* ==== kzpolish-1025ze.css ==== */
 /* Oct 25 (ze): toasts ("Clean today. Keep going.", "That's okay. Today counts.") sit just above the tab bar, like iOS,
@@ -574,8 +574,8 @@ html body .kz-addsheet form:has(input:not([type="checkbox"]):not([type="radio"])
 html body .kz-toast:not(#kz-none) { bottom: calc(env(safe-area-inset-bottom) + 12px); }
 /* ze: the Add / Start quitting button never changes position. While you type it fades out where it is (the keyboard's ✓
    closes the keyboard, then it fades back in); zd had put it back in line on focus, which flashed it high for a frame. */
-html body .kz-addsheet form > button.kz-btn[type="submit"]:not(#kz-none):not(#kzq1):not(#kzq2) { transition: opacity .16s ease; }
-html body .kz-addsheet form:has(input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus) > button.kz-btn[type="submit"]:not(#kz-none):not(#kzq1):not(#kzq2):not(#kzq3) { position: sticky; opacity: 0; pointer-events: none; box-shadow: none !important; }
+html body .kz-addsheet form > button.kz-btn[type="submit"]:not(#Q#Q#Q) { transition: opacity .16s ease; }
+html body .kz-addsheet form:has(input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus) > button.kz-btn[type="submit"]:not(#Q#Q#Q#Q) { position: sticky; opacity: 0; pointer-events: none; box-shadow: none !important; }
 /* ze: if the "Completed · Undo" bar is up at the same time, the toast sits just above it instead of on top of it */
 html body:has(.kz-undo.show) .kz-toast:not(#kz-none) { bottom: calc(env(safe-area-inset-bottom) + 72px); }
 
@@ -707,17 +707,17 @@ body .kzm-cell.got.r-epic .kzm-s { color: #F2A991; } body .kzm-cell.got.r-legend
 
 /* ==== kzdays-1030b.css ==== */
 /* Oct 30 · kzdays-1030b.js: "Which days" in the habit sheet; habits on their off day are hidden on Today. */
-html body #kz-today-s1 .kz-goal.kzwd-off:not(#kz-n1):not(#kz-n2) { display: none !important; }
+html body #kz-today-s1 .kz-goal.kzwd-off:not(#Q#Q) { display: none !important; }
 html body .kzwd[hidden]:not(#kz-n1) { display: none !important; }
 html body .kzwd-seg:not(#kz-n1) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; margin-top: 8px; border-radius: 999px; background: rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
-html body .kzwd-seg button:not(#kz-n1):not(#kz-n2):not(#kz-n3) { height: 40px; min-width: 0; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #AEAEB2; font-family: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-html body .kzwd-seg button.on:not(#kz-n1):not(#kz-n2):not(#kz-n3) { color: #1C1C1E; background: radial-gradient(130% 100% at 30% 0%, rgba(255,255,255,.5) 0%, rgba(233,197,90,.95) 42%, rgba(184,144,46,.96) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+html body .kzwd-seg button:not(#Q#Q#Q) { height: 40px; min-width: 0; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #AEAEB2; font-family: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html body .kzwd-seg button.on:not(#Q#Q#Q) { color: #1C1C1E; background: radial-gradient(130% 100% at 30% 0%, rgba(255,255,255,.5) 0%, rgba(233,197,90,.95) 42%, rgba(184,144,46,.96) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
 html body .kzwd-days:not(#kz-n1) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 html body .kzwd-days[hidden]:not(#kz-n1) { display: none; }
-html body .kzwd-days button:not(#kz-n1):not(#kz-n2):not(#kz-n3) { height: 44px; min-width: 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: #AEAEB2;
+html body .kzwd-days button:not(#Q#Q#Q) { height: 44px; min-width: 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: #AEAEB2;
   background: linear-gradient(rgba(255,255,255,.11), rgba(255,255,255,.043)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.28); -webkit-tap-highlight-color: transparent; }
-html body .kzwd-days button.on:not(#kz-n1):not(#kz-n2):not(#kz-n3) { color: #1C1C1E; background: radial-gradient(130% 100% at 30% 0%, rgba(255,255,255,.5) 0%, rgba(233,197,90,.95) 42%, rgba(184,144,46,.96) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
-html body .kz-goal .kzwd-tag:not(#kz-n1):not(#kz-n2) { flex: none; font-family: inherit; font-size: 13px; font-weight: 700; color: #E9C55A; white-space: nowrap; }
+html body .kzwd-days button.on:not(#Q#Q#Q) { color: #1C1C1E; background: radial-gradient(130% 100% at 30% 0%, rgba(255,255,255,.5) 0%, rgba(233,197,90,.95) 42%, rgba(184,144,46,.96) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+html body .kz-goal .kzwd-tag:not(#Q#Q) { flex: none; font-family: inherit; font-size: 13px; font-weight: 700; color: #E9C55A; white-space: nowrap; }
 
 /* ==== 42edad35f0fa.css ==== */
 
@@ -728,3 +728,23 @@ html body .kz-goal .kzwd-tag:not(#kz-n1):not(#kz-n2) { flex: none; font-family: 
   @keyframes kzStrand { 0%, 100% { transform: rotate(-3.2deg); } 50% { transform: rotate(3.6deg); } }
   @media (prefers-reduced-motion: reduce) { .kz-lifetree .kz-rustle, .kz-lifetree .kz-strand { animation: none; } }
 
+
+/* Nov 15 · James: Progress day card checks match Today - white circle, black tick, no gold glow */
+html body .kzd2-sec li:not(.kzdy-x) i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){background:#fff!important;background-image:none!important;box-shadow:none!important}
+html body .kzd2-sec li:not(.kzdy-x) i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{border-color:#000!important}
+/* Nov 15 · James: Reset to starter branches gets round corners */
+html body .kz-bst-foot button:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),html body .kz-bst2 .kz-bst-foot button:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){border-radius:999px!important;padding:10px 20px!important}
+
+/* Nov 15 b · James: day card - every check is white with a centred black tick (goals and to-dos); not-done ones are an empty ring */
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;position:relative!important;flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html body .kzd2 li i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:''!important;position:absolute!important;left:50%!important;top:50%!important;width:5px!important;height:10px!important;margin:0!important;border:solid #000!important;border-width:0 2.4px 2.4px 0!important;transform:translate(-50%,-62%) rotate(45deg)!important;background:none!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)!important}
+html body .kzd2 li.kzdy-x i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)::after{content:none!important}
+html body .kzd2-sec li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:flex!important;align-items:center!important;gap:14px!important;list-style:none!important}
+html body .kzd2 li.kzdy-x:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) span{color:rgba(235,235,245,.6)!important}
+
+/* Nov 15 c · day card Quit section: clean = white check, slipped = red ring + 'Slipped', no check-in = empty ring */
+html body .kzd2 li.kzdy-slip i:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){box-shadow:inset 0 0 0 2px rgba(255,105,97,.8)!important}
+html body .kzd2 li:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{margin-left:auto!important;font-size:14px!important;color:#8E8E93!important;white-space:nowrap}
+html body .kzd2 li.kzdy-slip:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) small{color:rgba(255,105,97,.9)!important}
+html body .kzd2 .kzdy-q > em:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q){display:block!important;font-style:normal!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#8E8E93!important}

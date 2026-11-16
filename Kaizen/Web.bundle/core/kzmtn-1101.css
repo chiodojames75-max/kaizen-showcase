@@ -1,40 +1,40 @@
 /* Nov 1 · Mountains, stage 1 (kzmtn-1101.js). Neon orange #FF6A1A = progress only. Gold = earned and actions only. */
 
 /* ---------- Today · Kaizen 66 card ---------- */
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) { position: relative; overflow: hidden; isolation: isolate; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) > .kzmx-bg {
+section.kzf-66.kzmx:not(#Q#Q) { position: relative; overflow: hidden; isolation: isolate; }
+section.kzf-66.kzmx:not(#Q#Q) > .kzmx-bg {
   position: absolute; right: -8%; top: 0; width: 64%; height: 100%; object-fit: cover; object-position: 50% 30%;
   z-index: -1; opacity: .62; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-th { display: none !important; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-tx b { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-tx > span { color: #D2D4DA; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-barrow { flex-wrap: wrap; row-gap: 8px; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-bar {
+section.kzf-66.kzmx:not(#Q#Q) .kzf-th { display: none !important; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-tx b { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-tx > span { color: #D2D4DA; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-barrow { flex-wrap: wrap; row-gap: 8px; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-bar {
   position: relative; flex: 1 1 100%; width: 100%; height: 4px; overflow: visible; background: rgba(255,255,255,.18); border-radius: 999px;
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-bar > i {
+section.kzf-66.kzmx:not(#Q#Q) .kzf-bar > i {
   background: #FF6A1A !important; border-radius: 999px; box-shadow: 0 0 6px rgba(255,106,26,.95), 0 0 14px rgba(255,106,26,.55);
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-bar > .kzmx-cp {
+section.kzf-66.kzmx:not(#Q#Q) .kzf-bar > .kzmx-cp {
   position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 999px;
   background: #0B0C10; box-shadow: inset 0 0 0 2px #FF6A1A;
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-bar > .kzmx-cp[hidden] { display: none; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-bar > .kzmx-top {
+section.kzf-66.kzmx:not(#Q#Q) .kzf-bar > .kzmx-cp[hidden] { display: none; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-bar > .kzmx-top {
   position: absolute; right: -6px; top: 50%; width: 0; height: 0; margin-top: -9px;
   border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 11px solid #F2CF5B;
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-left {
+section.kzf-66.kzmx:not(#Q#Q) .kzf-left {
   flex: 1 1 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; white-space: nowrap;
   font-size: 13px; font-weight: 700; color: #D2D4DA;
 }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-left > b { color: #FFFFFF; font-weight: 800; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-left > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-tree { background: #0B0C10; border-radius: 18px; overflow: hidden; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-tree > i { display: none; }
-section.kzf-66.kzmx:not(#kz-n1):not(#kz-n2) .kzf-tree > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: none; filter: none; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-left > b { color: #FFFFFF; font-weight: 800; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-left > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-tree { background: #0B0C10; border-radius: 18px; overflow: hidden; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-tree > i { display: none; }
+section.kzf-66.kzmx:not(#Q#Q) .kzf-tree > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: none; filter: none; }
 
 /* ---------- Growth · your mountains ---------- */
 html.kz-mtn #kz-main:not(#kz-n1) > :not(#kzmx-g) { display: none !important; }

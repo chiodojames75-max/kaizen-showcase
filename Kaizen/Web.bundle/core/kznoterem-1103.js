@@ -90,9 +90,7 @@
     if (slot >= 21 * 60 && l.quit) items.push(l.quit === 1 ? 'Quit check-in' : l.quit + ' quit check-ins');
     (l.names || []).forEach(function (x) { items.push(x); });
     if (!items.length) return it;
-    var shown = items.slice(0, 6).map(function (x) { return '• ' + String(x).slice(0, 60); });
-    if (items.length > 6) shown.push('+' + (items.length - 6) + ' more');
-    it.body = shown.join('\n').slice(0, 400);
+    it.body = l.k66 ? 'Including your Kaizen 66.' : 'Open Kaizen to check them off.';   // Nov 10 (v1): counts in the title, never a list
     return it;
   }
   // Nov 3 · one reminder time → separate notifications per kind
@@ -110,8 +108,9 @@
     var list = function (a) { var sh = a.slice(0, 6).map(function (x) { return '• ' + String(x).slice(0, 60); }); if (a.length > 6) sh.push('+' + (a.length - 6) + ' more'); return sh.join('\n').slice(0, 400); };
     var out = [];
     var hl = (l.k66 ? ['Kaizen 66: ' + l.k66.name] : []).concat(hab);
-    if (hl.length) out.push({ id: it.id + '-h', at: it.at, title: (l.k66 && !hab.length ? 'Kaizen 66 · Day ' + l.k66.day + ' still open' : hl.length === 1 ? '1 goal left today' : hl.length + ' goals and habits left'), body: list(hl) });
-    if (tdo.length) out.push({ id: it.id + '-t', at: it.at + 1, title: tdo.length === 1 ? '1 to-do left' : tdo.length + ' to-dos left', body: list(tdo) });
+    // Nov 11 (v1): counts only, never the list
+    if (hl.length) out.push({ id: it.id + '-h', at: it.at, title: (l.k66 && !hab.length ? 'Kaizen 66 · Day ' + l.k66.day + ' still open' : hl.length === 1 ? '1 goal left today' : hl.length + ' goals and habits left'), body: l.k66 && !hab.length ? 'One check-off keeps the climb going.' : l.k66 ? 'Including your Kaizen 66.' : 'Open Kaizen to check them off.' });
+    if (tdo.length) out.push({ id: it.id + '-t', at: it.at + 1, title: tdo.length === 1 ? '1 to-do left' : tdo.length + ' to-dos left', body: 'Open Kaizen to check them off.' });
     if (slot >= 21 * 60 && l.quit) out.push({ id: it.id + '-q', at: it.at + 2, title: l.quit === 1 ? 'Quit check-in' : l.quit + ' quit check-ins', body: 'Clean today, or slipped? Tap to check in.' });
     return out;
   }

@@ -9,11 +9,11 @@ html body .kzn-sheet .kzn2-master:not(#kz-n1) { margin-top: 14px; }
 html body .kzn-sheet .kzn2-hint:not(#kz-n1) { margin: 10px 4px 2px; font-size: 14px; line-height: 1.35; color: #AEAEB2; }
 html body .kzn-sheet .kzn2-every:not(#kz-n1) { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
 html body .kzn-sheet .kzn2-el:not(#kz-n1) { font-size: 16px; font-weight: 600; color: #FFFFFF; }
-html body .kzn-sheet .kzn2-int:not(#kz-n1):not(#kz-n2) { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; margin: 0 !important; }
-html body .kzn-sheet .kzn2-int .kzn-chip:not(#kz-n1):not(#kz-n2):not(#kz-n3):not(#kz-n4):not(#kz-n5):not(#kz-n6):not(#kz-n7) { width: 100%; min-width: 0; padding: 0 !important; justify-content: center; text-align: center; font-size: 14px; }
+html body .kzn-sheet .kzn2-int:not(#Q#Q) { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; margin: 0 !important; }
+html body .kzn-sheet .kzn2-int .kzn-chip:not(#Q#Q#Q#Q#Q#Q#Q) { width: 100%; min-width: 0; padding: 0 !important; justify-content: center; text-align: center; font-size: 14px; }
 html body .kzn-sheet .kzn2-every + .kzn-row:not(#kz-n1) { border-top: 0.5px solid rgba(255,255,255,.1); }
 html body .kzn-sheet .kzn2-labrow:not(#kz-n1) { display: flex; align-items: baseline; justify-content: space-between; }
 html body .kzn-sheet .kzn2-labrow .kzn-lab:not(#kz-n1) { margin-bottom: 8px; }
 html body .kzn-sheet .kzn2-dl:not(#kz-n1) { margin-right: 4px; font-size: 14px; font-weight: 600; color: #E9C55A; }
-html body .kzn-sheet .kzn-days:not(#kz-n1):not(#kz-n2) { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px !important; justify-items: center; }
+html body .kzn-sheet .kzn-days:not(#Q#Q) { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px !important; justify-items: center; }
 html body .kzn-sheet .kzn-lab:not(#kz-n1) { margin-top: 24px; }

@@ -33,7 +33,7 @@
 .kznt-entry em { font-style: normal; font-size: 14px; color: rgba(235,235,245,.55); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kznt-entry:active { background: rgba(226,185,59,.18); }
 /* Journal → Notes */
-html body .kz-j2 .kz-jtabs.kz-seg:not(#kz-n1):not(#kz-n2):not(#kz-n3) { grid-template-columns: repeat(3, 1fr) !important; }
+html body .kz-j2 .kz-jtabs.kz-seg:not(#Q#Q#Q) { grid-template-columns: repeat(3, 1fr) !important; }
 .kznt-pane:not([hidden]) { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .kznt-new { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 14px; background: rgba(226,185,59,.12); color: #E2B93B; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
 .kznt-new svg { width: 18px; height: 18px; }

@@ -1,5 +1,5 @@
 /* Nov 3 b · timer ruler (kztmd-1103.js) */
-html body .kztm-ps.kztmd-on .kztmd:not(#kz-c1):not(#kz-c2):not(#kz-c3):not(#kz-c4):not(#kz-c5):not(#kz-c6):not(#kz-c7):not(#kz-c8):not(#kz-c9):not(#kz-c10):not(#kz-c11):not(#kz-c12) { display: block !important; width: auto !important; margin: 10px -20px 0 !important; }
+html body .kztm-ps.kztmd-on .kztmd:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: block !important; width: auto !important; margin: 10px -20px 0 !important; }
 .kztmd-big { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
 .kztmd-n { font-size: 64px; font-weight: 800; letter-spacing: -1.5px; color: #fff; font-variant-numeric: tabular-nums; }
 .kztmd-u { font-size: 20px; font-weight: 600; color: #8E8E93; }

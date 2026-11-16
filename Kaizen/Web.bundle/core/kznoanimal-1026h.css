@@ -2,5 +2,5 @@
 .kz-treeart, .kz-pcard-tree { isolation: isolate; overflow: hidden; }
 .kz-visitor, .kz-cr { display: none !important; }
 /* Journal now has two tabs (Animal chats removed): split the bar evenly */
-html body .kz-jtabs.kz-seg > .kz-chip:not(#kz-n1):not(#kz-n2) { flex: 1 1 0 !important; min-width: 0 !important; justify-content: center; text-align: center; }
-html body .kz-j2 .kz-jtabs.kz-seg:not(#kz-n1):not(#kz-n2) { grid-template-columns: repeat(2, 1fr) !important; }
+html body .kz-jtabs.kz-seg > .kz-chip:not(#Q#Q) { flex: 1 1 0 !important; min-width: 0 !important; justify-content: center; text-align: center; }
+html body .kz-j2 .kz-jtabs.kz-seg:not(#Q#Q) { grid-template-columns: repeat(2, 1fr) !important; }

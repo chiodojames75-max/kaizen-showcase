@@ -66,6 +66,7 @@
     return { from: K.key(mon), to: K.key(sun), shown: wk.shown, steps: wk.steps, rest: restN, grew: grew, days: days };
   };
   function recapDue() {
+    return false;   // Nov 10 (v1): no weekly recap pop-up; last week lives in Progress
     if (!document.querySelector('#kz-today-s1')) return false;   // Today only
     var t = K.today(), dow = (t.getDay() + 6) % 7; if (dow > 2) return false;   // Monday to Wednesday
     var wkKey = K.key(mondayOf(t)); if (K.get('recap', '') === wkKey) return false;
