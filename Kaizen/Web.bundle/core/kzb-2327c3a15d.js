@@ -316,7 +316,7 @@ window.KZ = (function () {
   };
   var fmtShort = function (k) { return new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
   K.goalFt = function (g) { var o = null; try { o = K.mtn && K.mtn(g.id || g); } catch (e) {} return o && o.kind === 'climb' ? (o.total || 0) * 131 : null; };
-  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + (ft != null ? ' · ' + ft.toLocaleString() + ' ft climbed' : '') + ' · since ' + fmtShort(s.since); };
+  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + '' + ' · since ' + fmtShort(s.since); };
   K.noteBoxHTML = function (g, day) {
     day = day || K.key(K.today()); var v = K.gnotes(g.id)[day] || '';
     return '<div class="kz-gnote" data-gnote="' + g.id + '" data-day="' + day + '"><label class="kz-label" for="kz-gn-' + g.id + '-' + day + '">Today’s note</label>' +
@@ -1699,7 +1699,7 @@ window.KZ = (function () {
       try { (K.goals() || []).forEach(function (g) { try { if (K.grow(g.id).earned) hab++; } catch (e) {} }); } catch (e) {}
       try { days = K.daysShownUp() || 0; } catch (e) {}
       var ft = 0; try { ((K.allGoals ? K.allGoals() : K.goals()) || []).forEach(function (g) { var o = K.mtn && K.mtn(g.id); if (o && o.kind === 'climb') ft += (o.total || 0) * 131; }); } catch (e) {}
-      var h = [[hab, hab === 1 ? 'habit earned' : 'habits earned', ' gold'], [ft.toLocaleString(), 'ft climbed', ''], [days, 'days shown up', '']].map(function (x) { return '<span class="kzpb-st' + x[2] + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('');
+      var h = [[hab, hab === 1 ? 'habit earned' : 'habits earned', ' gold'], [days, 'days shown up', '']].map(function (x) { return '<span class="kzpb-st' + x[2] + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('');
       st.hidden = !days && !hab && !ft;
       if (st.innerHTML !== h) { st.innerHTML = h; st.setAttribute('aria-label', ft.toLocaleString() + ' feet climbed, ' + hab + ' habits earned, ' + days + ' days shown up. Open Progress'); }
     }
@@ -3251,26 +3251,49 @@ window.KZ = (function () {
     post({ type: 'tick' }); try { navigator.vibrate(4); } catch (e) {}
   }
   function step() {
-    var d = drag, a = d.items, m = d.m, i = a.indexOf(m), li = m.li;
-    var T = li.offsetTop, H = li.offsetHeight, c = T + H / 2 + (d.dy || 0), D = Math.max(H * .55, 30);
-    var prev = a[i - 1], next = a[i + 1];
-    var mid = function (x) { return x.li.offsetTop + x.li.offsetHeight / 2; };
-    if (next && next.g === m.g && c > mid(next)) return change(function () { a[i] = next; a[i + 1] = m; });
-    if (prev && prev.g === m.g && c < mid(prev)) return change(function () { a[i] = prev; a[i - 1] = m; });
-    if (!d.cross) return;
-    // past the edge of its part of the day: step into the next part (headings move, nothing swaps)
-    if (c > T + H / 2 + D && m.g < 4 && (!next || next.g > m.g)) return change(function () { m.g++; });
-    if (c < T + H / 2 - D && m.g > 0 && (!prev || prev.g < m.g)) return change(function () { m.g--; });
+    // Dec 3 · James: "the drag still doesn't work fully". Before, a lifted task could only swap with the row right next to it,
+    // and only inside its own part of the day; crossing into Morning / Evening needed an extra stretch past an invisible edge,
+    // so on a long list the slot stalled while the finger moved on. Now the slot goes wherever the finger is: the task lands
+    // between the two rows it is over, and takes the part of the day of the row it lands next to.
+    var d = drag, a = d.items, m = d.m, li = m.li;
+    var c = li.offsetTop + li.offsetHeight / 2 + (d.dy || 0);
+    var others = a.filter(function (x) { return x !== m; });
+    var pool = d.cross ? others : others.filter(function (x) { return x.g === m.g; });
+    if (!pool.length) return;
+    var top = function (x) { return x.li.offsetTop; }, bot = function (x) { return x.li.offsetTop + x.li.offsetHeight; };
+    // Dec 3 b · done rows sink to the bottom by CSS while keeping their place in the list, so the list order and the screen
+    // order differ; the scan stalled at the first done row. Walk the rows in screen order instead.
+    pool = pool.slice().sort(function (x, y) { return top(x) - top(y); });
+    var p = 0; while (p < pool.length && (top(pool[p]) + bot(pool[p])) / 2 < c) p++;
+    var before = pool[p - 1], after = pool[p], g = m.g;
+    if (d.cross) {
+      if (before && after && before.g !== after.g) g = c > (bot(before) + top(after)) / 2 ? after.g : before.g;
+      else g = before ? before.g : after.g;
+    }
+    // where m goes in the full list: right after "before" (or right before "after")
+    var at = before ? others.indexOf(before) + 1 : (after ? others.indexOf(after) : others.length);
+    var cur = a.indexOf(m), now = others.slice(); now.splice(at, 0, m);
+    if (at === cur && g === m.g) return;
+    post({ type: 'log', msg: 'KZDRAG slot ' + cur + '->' + at + ' g=' + g + ' c=' + Math.round(c) });
+    change(function () { for (var j = 0; j < now.length; j++) a[j] = now[j]; m.g = g; });
   }
   function loop() {
     if (!drag) return;
-    var edge = 90, vh = innerHeight, y = curY;
-    if (y < edge) scrollBy(0, -Math.ceil((edge - y) / 5)); else if (y > vh - edge) scrollBy(0, Math.ceil((y - (vh - edge)) / 5));
+    // Dec 3 · James: dragging didn't reach the whole list. The scroll zones sat under the header and under the tab bar,
+    // where a finger never goes. They now start at the visible edges (below the header, above the tab bar) and scroll faster.
+    if (drag.topE == null) {
+      var hd = document.querySelector('.kz-h49, header'), hb = hd ? hd.getBoundingClientRect().bottom : 0;
+      var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;height:var(--tabh,0px)'; document.body.appendChild(pr); var tb = pr.offsetHeight; pr.remove();
+      drag.topE = Math.max(60, Math.min(220, hb)) + 70; drag.botE = innerHeight - Math.max(0, Math.min(160, tb)) - 70;
+    }
+    var y = curY;
+    if (y < drag.topE) scrollBy(0, -Math.min(24, Math.ceil((drag.topE - y) / 3))); else if (y > drag.botE) scrollBy(0, Math.min(24, Math.ceil((y - drag.botE) / 3)));
     follow(); step(); if (drag && drag.li.offsetTop !== drag.gtop) ghostAt(); requestAnimationFrame(loop);   // Oct 28: the ghost re-measures only when the row's slot moved (it re-measured every frame: a layout per frame)
   }
   function move(y) { curY = y; }
   function end(commit) {
     var d = drag; drag = null; if (!d) return;
+    post({ type: 'log', msg: 'KZDRAG end commit=' + commit + ' moved to ' + d.items.indexOf(d.m) + ' g=' + d.m.g + ' dy=' + Math.round(d.dy || 0) });
     post({ type: 'dragLock', on: false });
     var li = d.li, from = d.dy || 0, gh = d.ghost;
     li.classList.remove('kzo-lift'); document.documentElement.classList.remove('kzo-dragging');
@@ -3312,7 +3335,7 @@ window.KZ = (function () {
       if (hold && (Math.abs(t.clientX - startX) > 8 || Math.abs(t.clientY - startY) > 8)) { clearTimeout(hold); hold = null; }
       if (drag) { e.preventDefault(); e.stopPropagation(); move(t.clientY); }
     }, { passive: false, capture: true });
-    function up(e) { clearTimeout(hold); hold = null; if (drag) { eatClick = true; setTimeout(function () { eatClick = false; }, 400); if (e && e.cancelable) e.preventDefault(); end(true); } }   // Nov 15: a cancelled touch keeps where you dragged it (it used to snap back)
+    function up(e) { if (drag) post({ type: 'log', msg: 'KZDRAG ' + (e && e.type) + ' at y=' + Math.round(curY) }); clearTimeout(hold); hold = null; if (drag) { eatClick = true; setTimeout(function () { eatClick = false; }, 400); if (e && e.cancelable) e.preventDefault(); end(true); } }   // Nov 15: a cancelled touch keeps where you dragged it (it used to snap back)
     document.addEventListener('touchend', up, { capture: true });
     document.addEventListener('touchcancel', up, { capture: true });
     window.addEventListener('click', function (e) { if (eatClick) { eatClick = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
@@ -3963,3 +3986,91 @@ window.KZ = (function () {
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzplanfix-1203.js ==== */
+;try {
+(function () {
+  if (window.__kzplf) return; window.__kzplf = 1;
+  var Q = ''; for (var i = 0; i < 40; i++) Q += ':not(#Q)';
+  var s = document.createElement('style');
+  s.textContent = 'html body .kz-pday-h' + Q + '{justify-content:flex-start!important;text-align:left!important;height:auto!important;min-height:0!important;overflow:visible!important;margin-bottom:0!important}' +
+    'html body .kz-pday .kzpa-top' + Q + '{margin-top:22px!important}' +   // Dec 3 · James: "Today" sits on the left
+    'html body .kz-pday-h b' + Q + '{text-align:left!important;margin-left:0!important}' +
+    'html body .kz-wknav' + Q + '{border-radius:14px!important;overflow:hidden!important;outline:0!important}' +   // rounded corners on the < > box
+    'html body .kz-wknav button' + Q + '{border-radius:12px!important;outline:0!important}' +
+    // Dec 3 · James: "why is there just one circle with the glass look". Rows of one kind (a goal's step in the day list) kept an
+    // older glass check; every unchecked circle in the list is the same plain ring now.
+    'html body [data-p="day-list"] li :is(.kz-check:not(.done), .kz-pcheck:not(.on), .kz-tcheck:not(.on))' + Q + '{background:transparent!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:2px solid #48484A!important}';
+  (document.head || document.documentElement).appendChild(s);
+  // Dec 3 · James: a much bigger gap between "Today" and "16 of 24 done" (an inline style, since older rules outrank stylesheets)
+  var gap = function () { var l = document.querySelector('.kz-pday .kzpa-top'); if (l && l.style.getPropertyValue('margin-top') !== '10px') l.style.setProperty('margin-top', '10px', 'important'); };
+  var go = function () { gap(); var p = document.querySelector('.kz-pday'); if (p) new MutationObserver(gap).observe(p, { childList: true, subtree: true }); else setTimeout(go, 300); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+} catch (kzplfErr) {}
+
+/* ==== kzplan2-1203.js ==== */
+;try{(function(){
+/* Dec 3 · James picked Plan mockup 2a: day tiles, "Today" with "Plan tomorrow ›" on the right, a thin bar, then the day split
+   into Morning / Afternoon / Evening / Night / Anytime cards. The big "New task" box is gone; the orange + adds (kzfab). */
+  if (window.__kzplan2) return; window.__kzplan2 = 1;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<200;i++) Q+=':not(#Q)';
+  var P='html body #kz-main'+Q, U=P+' ul.kzpa[data-p="day-list"]';
+  var css=
+   P+' .kz-planpage .kz-tsec>.kz-tsec-h:not(.kz-tsec-stack){display:none!important}'+
+   P+' .kz-planpage .kz-tsec{margin-top:0!important;padding-top:0!important}'+P+' .kz-planpage .kz-top49{padding-top:8px!important}'+P+' .kz-week7wrap{margin:4px 0 0!important;padding:0!important;overflow:visible!important}'+
+   P+' .kz-week7{display:flex!important;gap:6px!important;padding:0!important;margin:0!important;grid-template-columns:none!important}'+
+   P+' .kz-week7>button{flex:1 1 0!important;min-width:0!important;height:66px!important;border-radius:16px!important;background:#111!important;background-image:none!important;border:0!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;color:#EBEBF5!important;outline:0!important}'+
+   P+' .kz-week7>button small{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:inherit!important;opacity:.75!important;margin:0!important}'+
+   P+' .kz-week7>button b{font-size:19px!important;font-weight:700!important;color:inherit!important;width:auto!important;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;line-height:1.1!important;margin:0!important;padding:0!important}'+
+   P+' .kz-week7>button b::before,'+P+' .kz-week7>button b::after,'+P+' .kz-week7>button::before,'+P+' .kz-week7>button::after{display:none!important;content:none!important}'+
+   P+' .kz-week7>button i{display:none!important}'+
+   P+' .kz-week7>button.sel,'+P+' .kz-week7>button[aria-selected="true"]{background:#111!important;color:'+OR+'!important}'+P+' .kz-week7>button[aria-selected="true"] small{opacity:1!important}'+
+   P+' .kz-pday{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:18px!important}'+
+   P+' .kz-pday-h{height:auto!important;max-height:none!important;min-height:28px!important;overflow:visible!important;display:flex!important;align-items:baseline!important;justify-content:space-between!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;position:relative!important}'+
+   P+' .kz-pday-h b[data-p="day-t"]{font-size:22px!important;font-weight:700!important;color:#fff!important;position:static!important;transform:none!important;margin:0!important}'+
+   P+' .kz-pday-h [data-p="day-n"]{display:none!important}'+
+   P+' .kz-pday-h .kzpb-edit{position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 0 auto!important;color:transparent!important;font-size:0!important;font-weight:600!important;height:auto!important;min-height:0!important;transform:none!important}'+
+   P+' .kz-pday-h .kzpb-edit::before{display:none!important}'+
+   'html[data-kzpt="Plan tomorrow"] body #kz-main'+Q+' .kz-pday-h .kzpb-edit::after{content:"Plan tomorrow ›"!important;font-size:15px!important;color:'+OR+'!important}'+
+   'html[data-kzpt="Edit tomorrow"] body #kz-main'+Q+' .kz-pday-h .kzpb-edit::after{content:"Edit tomorrow ›"!important;font-size:15px!important;color:'+OR+'!important}'+
+   P+' .kzpa-top{display:flex!important;flex-direction:column!important;gap:6px!important;background:none!important;border:0!important;padding:0!important}'+
+   P+' .kzpa-bar{order:1!important;height:6px!important;border-radius:3px!important;background:#1f1f22!important;margin:0!important;overflow:hidden!important}'+
+   P+' .kzpa-bar>i{background:'+OR+'!important;background-image:none!important;border-radius:3px!important;height:100%!important;display:block!important}'+
+   P+' .kzpa-line{order:2!important;display:flex!important;gap:5px!important;justify-content:flex-start!important;margin:0!important}'+
+   P+' .kzpa-line span{display:inline!important}'+P+' .kzpa-line b,'+P+' .kzpa-line span{font-size:13px!important;font-weight:500!important;color:#8E8E93!important}'+
+   P+' .kzpa-line span::before{content:"· "}'+
+   P+' .kzpa-chips{order:3!important}'+
+   P+' form.kz-qadd{display:none!important}'+
+   U+'{background:none!important;border:0!important;box-shadow:none!important;padding:0 0 96px!important;margin:0!important;gap:0!important;overflow:visible!important}'+
+   U+'>li.kz-todo{background:#111!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0 14px!important;min-height:54px!important;position:relative!important;overflow:visible!important}'+
+   U+'>li.kz-todo:not(.kzpa-h){border-top:1px solid #1C1C1E!important}'+
+   U+'>li.kz-todo.kzpa-h{border-radius:18px 18px 0 0!important;margin-top:44px!important}'+
+   U+'>li.kz-todo.kzp2-end{border-bottom-left-radius:18px!important;border-bottom-right-radius:18px!important}'+
+   U+'>li.kz-todo.kzpa-h.kzp2-end{border-radius:18px!important}'+
+   U+'>li.kz-todo.kzpa-h::after{content:attr(data-kzpah)!important;display:block!important;position:absolute!important;left:2px!important;top:-30px!important;right:auto!important;bottom:auto!important;font-size:17px!important;font-weight:700!important;color:#fff!important;background:none!important;border:0!important;line-height:20px!important;white-space:nowrap!important;pointer-events:none!important;text-transform:none!important;letter-spacing:0!important;opacity:1!important;transform:none!important;width:auto!important;height:auto!important}'+
+   U+'>li.kz-todo.kzpa-h.kzpa-now::after{color:'+OR+'!important}'+
+   U+'>li.kz-todo .kz-tbody{flex:1 1 auto!important;min-width:0!important}'+
+   /* Dec 4 · swiped row = its own rounded card (same 14 px corners as Edit/Delete), left edge stays put, it narrows */
+   U+'>li.kz-todo.kzps-on{background:#000!important}'+
+   U+'>li.kz-todo.kzps-on::before{content:""!important;position:absolute!important;left:0!important;top:4px!important;bottom:4px!important;right:max(0px,calc(0px - var(--kzx,0px) * 1.0 + min(14px, 0px - var(--kzx,0px) * 0.1)))!important;background:#111!important;border-radius:14px!important;z-index:0!important;display:block!important;pointer-events:none!important}'+
+   U+'>li.kz-todo.kzps-anim::before{transition:right .28s cubic-bezier(.22,.8,.24,1)!important}'+
+   U+'>li.kz-todo.kzps-on>.kz-tbody,'+U+'>li.kz-todo.kzps-on>.kz-tcheck,'+U+'>li.kz-todo.kzps-on>.kzq-chk,'+U+'>li.kz-todo.kzps-on>button:not(.kz-tdel){transform:none!important;position:relative!important;z-index:1!important}'+
+   U+'>li.kz-todo.kzps-on{padding-right:max(14px,calc(14px - var(--kzx,0px)))!important}'+
+   U+'>li.kz-todo.kzps-anim{transition:padding-right .28s cubic-bezier(.22,.8,.24,1)!important}'+
+   U+'>li.kz-todo.kzps-on .kz-tbody b,'+U+'>li.kz-todo.kzps-on .kz-tbody{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}'+
+   U+'>li.kz-todo.kzps-on>.kzps-acts{background:transparent!important;z-index:2!important}'+U+'>li.kz-todo.kzps-on>.kz-tcheck,'+U+'>li.kz-todo.kzps-on>.kzq-chk{opacity:0!important;pointer-events:none!important}'+
+   P+' .kzpa-top+ul.kzpa>li.kzpa-h:first-child,'+U+'>li.kz-todo.kzp2-first{margin-top:44px!important}';
+  var st=document.createElement('style'); st.id='kzplan2-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+  // mark the last shown row of each part so its card gets round bottom corners
+  function ends(){
+    var ul=document.querySelector('ul.kzpa[data-p="day-list"]'); if(!ul) return;
+    var lis=[].slice.call(ul.querySelectorAll(':scope > li.kz-todo')).filter(function(li){return li.offsetParent!==null;});
+    lis.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top;});
+    lis.forEach(function(li,i){var nx=lis[i+1],end=!nx||nx.classList.contains('kzpa-h');if(li.classList.contains('kzp2-end')!==end)li.classList.toggle('kzp2-end',end);});
+    [].forEach.call(ul.querySelectorAll(':scope > li.kzp2-end'),function(li){if(lis.indexOf(li)<0)li.classList.remove('kzp2-end');});
+  }
+  var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){q=0;ends();}); }
+  function go(){ var p=document.querySelector('.kz-pday'); if(!p) return setTimeout(go,300); new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].attributeName==='class'&&ms[i].target.tagName==='LI'&&!/kzpa-|done|kzo-/.test((ms[i].oldValue||'')+' '+ms[i].target.className))continue;soon();return;}}).observe(p,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','style','data-kzpah']}); soon(); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();}catch(kzp2Err){setTimeout(function(){throw kzp2Err},0)}

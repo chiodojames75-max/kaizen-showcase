@@ -575,7 +575,7 @@
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.', sound: s.alert !== 'buzz' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);
@@ -2158,11 +2158,11 @@
     if (o.kind === 'climb') {
       var eb = o.mountain > 1 ? (o.mountain === SEVEN ? 'EVEREST · MOUNTAIN 7 OF 7' : 'SEVEN SUMMITS · MOUNTAIN ' + o.mountain + ' OF 7') : (o.run ? (o.day ? 'KAIZEN 66 · DAY ' + o.day + ' OF 66' : 'KAIZEN 66 · STARTS SOON') : o.within ? 'DAY ' + o.within + ' OF 66' : 'AT THE BASE · THE TOP IS DAY 66');
       if (o.earned && !o.climbing) eb = 'HABIT EARNED' + (o.summitAt ? ' · ' + fmtDay(o.summitAt).toUpperCase() : '');
-      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + (o.mountain > 1 ? esc(o.totalFt) : esc(o.ft)) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
+      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + esc((o.within || 0) + ((o.within || 0) === 1 ? ' day' : ' days')) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
       var svgc = climbSvg(o, W, H); h = '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="' + esc('The mountain for ' + o.name) + '" style="object-position:50% ' + o.py + '%"><div class="kzmx-tg"></div><div class="kzmx-bg2"></div>' + svgc;
       var lm = lastMiss(o);
       foot = stats(o.atTop ? [[num(o.total), 'CHECK-OFFS'], [ft(o.total).replace(' ft', ''), 'FEET IN TOTAL'], [o.mountain > 1 ? o.mountain + ' of 7' : '1st', 'MOUNTAIN', 'gold']]
-        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], ['+131 ft', 'EACH CHECK-OFF']]);
+        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], [plural(o.within || 0, 'day'), 'DONE']]);
       if (lm && !o.atTop) foot += '<div class="kzmx-miss" role="note"><img src="' + ART + 'fog_sm.webp" alt=""><span><b>You missed ' + esc(lm.label === 'yesterday' ? 'yesterday' : lm.label) + '. You lost nothing.</b><em>Missing a day never sends you back down.</em></span></div>';
       if (o.earned && !o.climbing && o.choice !== 'stop') foot += '<button type="button" class="kzmx-cta" data-kzmx-summit="' + esc(o.id) + '">Choose: keep climbing or stop here</button>';
       if (o.seven) foot += '<p class="kzmx-note gold">All Seven Summits. 462 check-offs.</p>';
@@ -2494,7 +2494,7 @@
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],
@@ -3037,7 +3037,7 @@
       var m = /Day\s+(\d+)/i.exec(sub), ft = /([\d,]+)\s*ft/i.exec(sub);
       if (!h) { h = D.createElement('a'); h.className = 'kzv1-hero'; car.insertAdjacentElement('beforebegin', h); }
       h.setAttribute('href', '/pages/goal?id=' + encodeURIComponent(L)); h.setAttribute('aria-label', name + ', your Kaizen 66. ' + sub);
-      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + (ft ? '<em>' + ft[1] + ' ft climbed</em>' : '') + '</span>';
+      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + '' + '</span>';
       h.setAttribute('data-sig', sig);
     }
     hide(car, true);
@@ -3112,3 +3112,56 @@
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzjtodayor-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: today's question, while unanswered, gets orange so it pulls your eye: orange label with a dot, a thin
+   orange edge, orange arrow. Once answered it goes back to the plain card. */
+  if (document.getElementById('kzjto-css')) return;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<80;i++) Q+=':not(#Q)';
+  var T='html body #kz-jtoday'+Q+':not(.kzjb-done)';
+  var css=T+'{box-shadow:inset 0 0 0 1.5px rgba(255,122,46,.55)!important;background-image:linear-gradient(135deg,rgba(255,122,46,.14),rgba(255,122,46,0) 60%)!important}'+
+    T+' .kz-j2-k{color:'+OR+'!important;font-weight:600!important}'+
+    T+' .kz-j2-k::before{content:""!important;display:inline-block!important;width:7px!important;height:7px!important;border-radius:50%!important;background:'+OR+'!important;margin:0 7px 1px 0!important;vertical-align:middle!important}'+
+    T+'::after,'+T+' *::after,'+T+' svg,'+T+' .kz-j2-chev,'+T+' [class*="chev"]{color:'+OR+'!important;stroke:'+OR+'!important}';
+  var st=document.createElement('style'); st.id='kzjto-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+})();}catch(kzjtoErr){setTimeout(function(){throw kzjtoErr},0)}
+
+/* ==== kzquotes2-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James picked Quotes mockup 2: the quote is the big part of each card (warm orange tint, orange quote mark, author
+   under it), and your take sits below under "YOUR TAKE · date" with the stars on the right. Sans-serif throughout. */
+  if (window.__kzq2) return; window.__kzq2 = 1;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<60;i++) Q+=':not(#Q)';
+  var C='html body'+Q+' .kz-qnote.kzq2';
+  var css=C+'{padding:0!important;overflow:hidden!important;background:#111!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:18px!important;display:block!important;margin:0 0 12px!important}'+
+    C+'::before,'+C+'::after{display:none!important;content:none!important}'+
+    C+' .kzq2-top{padding:16px 16px 16px;background:linear-gradient(135deg,#2a160a,#120a06 65%,#111)}'+
+    C+' .kzq2-mk{display:block;width:26px;height:19px;margin:2px 0 10px}'+
+    C+' .kzq2-q{font:700 19px/1.35 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#fff;margin:0}'+
+    C+' .kzq2-a{font:500 14px/1.3 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93;margin-top:6px}'+
+    C+' .kzq2-bt{padding:14px 16px 16px}'+
+    C+' .kzq2-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}'+
+    C+' .kzq2-h>span:first-child{font:700 12px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);letter-spacing:.06em;color:#8E8E93;text-transform:uppercase}'+
+    C+' .kzq2-st{white-space:nowrap;font-size:13px;letter-spacing:1px}'+C+' .kzq2-st span{color:#3A3A3C}'+C+' .kzq2-st span.on{color:'+OR+'}'+
+    C+' .kzq2-p{font:400 16px/1.45 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#EBEBF5;margin:0;white-space:pre-wrap}'+
+    C+'.kzq2-nt .kzq2-h{margin-bottom:0}';
+  var st=document.createElement('style'); st.id='kzq2-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function shortDate(t){ var m=/^(\w+),\s+(\w+)\s+(\d+)/.exec(t||''); return m? m[1].slice(0,3)+', '+m[2].slice(0,3)+' '+m[3] : (t||''); }
+  function one(card){
+    if(card.classList.contains('kzq2')) return;
+    var lab=card.querySelector('.kz-label'), bq=card.querySelector('blockquote'), cite=bq&&bq.querySelector('cite'), stars=card.querySelector('.kz-qstars'), p=card.querySelector(':scope > p');
+    var a=cite?cite.textContent.replace(/^\s*—\s*/,''):''; var qt='';
+    if(bq){ var c2=bq.cloneNode(true); var ci=c2.querySelector('cite'); if(ci) ci.remove(); qt=c2.textContent.trim().replace(/^“|”$/g,''); }
+    var n=stars?stars.querySelectorAll('.on').length:0, sh='';
+    if(n){ for(var i=1;i<=5;i++) sh+='<span class="'+(i<=n?'on':'')+'">★</span>'; }
+    var th=p?p.textContent:'';
+    var h=(qt?'<div class="kzq2-top"><svg class="kzq2-mk" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 22V13C0 5.5 4 1 11 0l1.3 3.2C8.4 4.5 6.6 7 6.4 10H12v12zM17 22V13C17 5.5 21 1 28 0l1.3 3.2C25.4 4.5 23.6 7 23.4 10H29v12z" fill="#FF7A2E"/></svg><p class="kzq2-q">'+esc(qt)+'</p>'+(a?'<div class="kzq2-a">'+esc(a)+'</div>':'')+'</div>':'')+
+      '<div class="kzq2-bt"><div class="kzq2-h"><span>'+(th?'Your take · ':'')+esc(shortDate(lab?lab.textContent:''))+'</span>'+(sh?'<span class="kzq2-st" aria-label="Rated '+n+' of 5">'+sh+'</span>':'')+'</div>'+(th?'<p class="kzq2-p">'+esc(th)+'</p>':'')+'</div>';
+    card.innerHTML=h; card.classList.add('kzq2'); if(!th) card.classList.add('kzq2-nt');
+  }
+  function run(){ [].forEach.call(document.querySelectorAll('.kz-qnote:not(.kzq2)'), function(c){ try{one(c)}catch(e){} }); }
+  run(); document.addEventListener('DOMContentLoaded',run); setTimeout(run,300); setTimeout(run,1200);
+  new MutationObserver(function(){ if(document.querySelector('.kz-qnote:not(.kzq2)')) run(); }).observe(document.documentElement,{childList:true,subtree:true});
+})();}catch(kzq2Err){setTimeout(function(){throw kzq2Err},0)}

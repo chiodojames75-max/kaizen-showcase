@@ -77,7 +77,7 @@
       try { (K.goals() || []).forEach(function (g) { try { if (K.grow(g.id).earned) hab++; } catch (e) {} }); } catch (e) {}
       try { days = K.daysShownUp() || 0; } catch (e) {}
       var ft = 0; try { ((K.allGoals ? K.allGoals() : K.goals()) || []).forEach(function (g) { var o = K.mtn && K.mtn(g.id); if (o && o.kind === 'climb') ft += (o.total || 0) * 131; }); } catch (e) {}
-      var h = [[hab, hab === 1 ? 'habit earned' : 'habits earned', ' gold'], [ft.toLocaleString(), 'ft climbed', ''], [days, 'days shown up', '']].map(function (x) { return '<span class="kzpb-st' + x[2] + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('');
+      var h = [[hab, hab === 1 ? 'habit earned' : 'habits earned', ' gold'], [days, 'days shown up', '']].map(function (x) { return '<span class="kzpb-st' + x[2] + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('');
       st.hidden = !days && !hab && !ft;
       if (st.innerHTML !== h) { st.innerHTML = h; st.setAttribute('aria-label', ft.toLocaleString() + ' feet climbed, ' + hab + ' habits earned, ' + days + ' days shown up. Open Progress'); }
     }

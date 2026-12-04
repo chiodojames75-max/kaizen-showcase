@@ -316,7 +316,7 @@ window.KZ = (function () {
   };
   var fmtShort = function (k) { return new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
   K.goalFt = function (g) { var o = null; try { o = K.mtn && K.mtn(g.id || g); } catch (e) {} return o && o.kind === 'climb' ? (o.total || 0) * 131 : null; };
-  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + (ft != null ? ' · ' + ft.toLocaleString() + ' ft climbed' : '') + ' · since ' + fmtShort(s.since); };
+  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + '' + ' · since ' + fmtShort(s.since); };
   K.noteBoxHTML = function (g, day) {
     day = day || K.key(K.today()); var v = K.gnotes(g.id)[day] || '';
     return '<div class="kz-gnote" data-gnote="' + g.id + '" data-day="' + day + '"><label class="kz-label" for="kz-gn-' + g.id + '-' + day + '">Today’s note</label>' +
@@ -1021,7 +1021,26 @@ window.KZ = (function () {
    Both are one full-screen moment, shown once, closed with one tap. Nothing leaves the phone. */
 (function () {
   var K = window.KZ; if (!K || K.__kzp3) return; K.__kzp3 = 1;
-  var MS = [7, 30, 66, 100];
+  var MS0 = [7, 30, 66, 100];
+  // Dec 3 · James: every medal is a moment now (1, 3, 5, 7, 14, 21, 30, 50, 66, 100, 180, 365), each showing the next one
+  var MORE = [[10, '10 days', 'Double digits. Keep going.'], [45, '45 days', 'Forty-five days. Over halfway to a habit.'], [75, '75 days', 'Seventy-five days. Past the habit line.'],
+    [120, '4 months', 'Four months of showing up.'], [150, '150 days', 'One hundred fifty days. Rare air.'], [200, '200 days', 'Two hundred days. This is just who you are.'],
+    [250, '250 days', 'Two hundred fifty days.'], [300, '300 days', 'Three hundred days. Almost a year.'], [500, '500 days', 'Five hundred days.'], [730, '2 years', 'Two years. Ancient.'], [1000, '1,000 days', 'One thousand days.'], [2, '2 days', 'Two days in a row. That is how it starts.'], [4, '4 days', 'Four days. You keep coming back.'], [6, '6 days', 'Six days. One more and it is a week.'], [15, '15 days', 'Fifteen days. Halfway through the month.'], [25, '25 days', 'Twenty-five days of showing up.'], [35, '5 weeks', 'Five weeks. This is real now.'], [40, '40 days', 'Forty days. Most people never get here.'], [60, '2 months', 'Two months of small steps.'], [80, '80 days', 'Eighty days. Past the habit line.'], [90, '3 months', 'Three months. A whole season.'], [110, '110 days', 'One hundred ten days.'], [130, '130 days', 'One hundred thirty days.'], [140, '20 weeks', 'Twenty weeks.'], [160, '160 days', 'One hundred sixty days.'], [220, '220 days', 'Two hundred twenty days.'], [270, '9 months', 'Nine months of getting better.'], [330, '330 days', 'Almost a year.'], [400, '400 days', 'Four hundred days.'], [450, '450 days', 'Four hundred fifty days.'], [550, '550 days', 'Five hundred fifty days.'], [600, '600 days', 'Six hundred days.'], [650, '650 days', 'Six hundred fifty days.'], [800, '800 days', 'Eight hundred days.'], [900, '900 days', 'Nine hundred days.'], [1095, '3 years', 'Three years.'], [1460, '4 years', 'Four years.'], [1825, '5 years', 'Five years. Legendary.']];   // same list as Achievements
+  var msAll = function () { var M = (K.MILESTONES || []).slice(); MORE.forEach(function (m) { if (!M.some(function (x) { return x[0] === m[0]; })) M.push(m); }); return M.sort(function (a, b) { return a[0] - b[0]; }); };
+  var msList = function () { var L = msAll().map(function (m) { return m[0]; }); return L.length ? L : MS0; };
+  var msInfo = function (m) { var r = null; msAll().forEach(function (x) { if (x[0] === m) r = x; }); return r; };
+  var msTier = function (v) { return v >= 365 ? 'aur' : v >= 100 ? 'emb' : v >= 30 ? 'gld' : v >= 7 ? 'slv' : 'brz'; };
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.kz-p3-medal{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px}' +
+      '.kz-p3-coin{display:flex;align-items:center;justify-content:center;width:128px;height:128px;border-radius:50%;font:800 46px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#2a1a05;font-style:normal;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.25),0 10px 40px rgba(255,160,60,.35);animation:kzCoin .9s cubic-bezier(.2,1.5,.4,1) both}' +
+      '.kz-p3-coin.t-brz{background:radial-gradient(circle at 32% 26%,#F6CFA6,#B8743F 55%,#6E3F1C)}.kz-p3-coin.t-slv{background:radial-gradient(circle at 32% 26%,#fff,#BAC1CB 50%,#5E6670)}' +
+      '.kz-p3-coin.t-gld{background:radial-gradient(circle at 32% 26%,#FFF3BF,#E2B93B 50%,#8A6A10)}.kz-p3-coin.t-emb{background:radial-gradient(circle at 32% 26%,#FFE7A8,#F29A2E 50%,#9A3B0C)}.kz-p3-coin.t-aur{background:conic-gradient(from 200deg,#FFE7A8,#FF7A2E,#FFF3BF,#F29A2E,#FFE7A8)}' +
+      '@keyframes kzCoin{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.12) rotate(6deg);opacity:1}100%{transform:none}}' +
+      '.kz-p3-nx{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:#1C1C1E;font:400 14px/1.3 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}.kz-p3-nx b{color:#fff;font-weight:600}' +
+      '@media (prefers-reduced-motion: reduce){.kz-p3-coin{animation:none}}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
   var COPY = {
     7: ['One week of showing up.', 'Seven days in. This is where most people quit. You didn’t.'],
     30: ['A month of small steps.', '30 days of showing up. It’s starting to be who you are.'],
@@ -1053,15 +1072,42 @@ window.KZ = (function () {
   // ---------- milestones: days you showed up ----------
   function milestoneDue() {
     var n = K.shownDays ? K.shownDays().length : 0, seen = K.get('ms', {}) || {}, top = 0;
-    MS.forEach(function (m) { if (n >= m && !seen[m]) top = m; });
+    if (!K.get('ms3')) {   // Dec 3 · more medals: any new ones already passed count as seen   // first run of the Dec 3 medals: everything already passed counts as seen (no late pop-ups)
+      msList().concat(MS0).forEach(function (m) { if (n >= m && !seen[m]) seen[m] = K.key(K.today()); }); K.set('ms', seen); K.set('ms2', 1); K.set('ms3', 1); return 0;
+    }
+    msList().forEach(function (m) { if (n >= m && !seen[m]) top = m; });
     return top;
   }
+  // Dec 3 · James: the other kinds of medals (Streak, Check-offs, Perfect days, Journal, Goal steps, Clean days) pop up too
+  function catDue() {
+    if (!K.achCats) return null;
+    var cats = []; try { cats = K.achCats(); } catch (e) { return null; }
+    var seen = K.get('ach', {}) || {}, first = !K.get('ach1'), hit = null;
+    cats.forEach(function (c) { c[3].forEach(function (x, i) { var id = c[0] + ':' + x; if (c[2] >= x && !seen[id]) { if (first) seen[id] = K.key(K.today()); else if (!hit || x > hit.x && hit.c === c) hit = { c: c, x: x, i: i }; } }); });
+    if (first) { K.set('ach', seen); K.set('ach1', 1); return null; }   // what you already had counts as seen: no late pop-ups
+    return hit;
+  }
+  function showCat(h) {
+    var c = h.c, seen = K.get('ach', {}) || {};
+    c[3].forEach(function (x) { if (x <= h.x) seen[c[0] + ':' + x] = seen[c[0] + ':' + x] || K.key(K.today()); }); K.set('ach', seen);
+    var L = c[3].length, f = h.i / Math.max(1, L - 1), tr = f >= .85 ? 'aur' : f >= .6 ? 'emb' : f >= .35 ? 'gld' : f >= .15 ? 'slv' : 'brz';
+    var unit = { 'Streak': ' days in a row', 'Check-offs': ' check-offs', 'Perfect days': ' perfect days', 'Journal': ' journal entries', 'Goal steps': ' goal steps done', 'Clean days': ' clean days' }[c[0]] || '';
+    var one = { 'Streak': ' day in a row', 'Check-offs': ' check-off', 'Perfect days': ' perfect day', 'Journal': ' journal entry', 'Goal steps': ' goal step done', 'Clean days': ' clean day' }[c[0]] || '';
+    var nx = c[3][h.i + 1], lab = h.x >= 1000 ? (h.x / 1000) + 'k' : h.x;
+    overlay('kz-p3-ms', '<div class="kz-p3-art kz-p3-medal" aria-hidden="true"><i class="kz-p3-coin t-' + tr + '">' + lab + '</i></div>' +
+      '<span class="kz-p3-k">' + c[0] + ' medal</span><h2 class="kz-p3-t" id="kz-p3-t">' + h.x.toLocaleString() + (h.x === 1 ? one : unit) + '.</h2>' +
+      (nx ? '<p class="kz-p3-nx">Next ' + c[0].toLowerCase() + ' medal: <b>' + nx.toLocaleString() + '</b> · ' + (nx - c[2]).toLocaleString() + ' to go</p>' : '<p class="kz-p3-p">Every ' + c[0].toLowerCase() + ' medal earned.</p>') +
+      '<div class="kz-p3-act"><button type="button" class="kz-btn kz-p3-go" data-p3="close">Keep going</button><a class="kz-p3-share" href="/pages/calendar?only=ms" data-p3="close-link">See all achievements</a></div>', next);
+    if (native()) post({ type: 'haptic', n: 2 }); else try { navigator.vibrate([12, 60, 18]); } catch (e) {}
+    K.track('kz_ach_medal', { kind: c[0], at: h.x });
+  }
   function showMilestone(m) {
-    var seen = K.get('ms', {}) || {}; MS.forEach(function (x) { if (x <= m) seen[x] = seen[x] || K.key(K.today()); }); K.set('ms', seen);   // once each; reaching 66 also retires 7 and 30
-    var art = ''; try { art = K.lifeTree({ mini: true, lite: true }).svg; } catch (e) {}
-    var c = COPY[m];
-    var o = overlay('kz-p3-ms', '<div class="kz-p3-art" aria-hidden="true">' + art + '<span class="kz-p3-big">' + m + '</span></div>' +
-      '<span class="kz-p3-k">Day ' + m + '</span><h2 class="kz-p3-t" id="kz-p3-t">' + c[0] + '</h2><p class="kz-p3-p">' + c[1] + '</p>' +
+    var seen = K.get('ms', {}) || {}; msList().concat(MS0).forEach(function (x) { if (x <= m) seen[x] = seen[x] || K.key(K.today()); }); K.set('ms', seen);   // once each; reaching 66 also retires 7 and 30
+    var inf = msInfo(m), c = COPY[m] || [inf ? inf[1] : m + ' days', inf ? inf[2] : m + ' days of showing up.'];
+    var nx = msList().filter(function (x) { return x > m && x !== 66; })[0], nxi = nx ? msInfo(nx) : null, have = 0; try { have = K.shownDays().length; } catch (e) {}
+    var o = overlay('kz-p3-ms', '<div class="kz-p3-art kz-p3-medal" aria-hidden="true"><i class="kz-p3-coin t-' + msTier(m) + '">' + m + '</i></div>' +
+      '<span class="kz-p3-k">Medal earned · day ' + m + '</span><h2 class="kz-p3-t" id="kz-p3-t">' + c[0] + '</h2><p class="kz-p3-p">' + c[1] + '</p>' +
+      (nx ? '<p class="kz-p3-nx">Next medal: <b>' + (nxi ? nxi[1] : nx + ' days') + '</b> · ' + Math.max(1, nx - have) + (nx - have === 1 ? ' day' : ' days') + ' to go</p>' : '') +
       '<div class="kz-p3-act"><button type="button" class="kz-btn kz-p3-go" data-p3="close">Keep going</button><button type="button" class="kz-p3-share" data-p3="share">Share</button></div>', next);
     o.addEventListener('click', function (e) {
       if (!e.target.closest('[data-p3="share"]')) return;
@@ -1101,16 +1147,17 @@ window.KZ = (function () {
     var line = r.shown >= 7 ? 'Every single day. That’s how habits stick.' : r.shown >= 4 ? 'More days than not. Let\u2019s make this week a full one.' : r.shown ? 'Every day you show up counts. Let’s add one today.' : 'A fresh week. One small step today starts it.';
     overlay('kz-p3-rc', '<span class="kz-p3-k">Last week</span><h2 class="kz-p3-t" id="kz-p3-t">' + fd(r.from) + ' – ' + fd(r.to) + '</h2>' +
       '<div class="kz-p3-dots" role="img" aria-label="' + r.shown + ' of 7 days">' + dots + '</div>' +
-      '<div class="kz-p3-grid">' + stat(r.shown + '<small>/7</small>', 'Days you showed up') + stat(r.steps, r.steps === 1 ? 'Step taken' : 'Steps taken') + stat((r.steps * 131).toLocaleString() + '<small> ft</small>', 'Feet climbed') + (k66 ? stat(k66.sh + '<small>/2</small>', 'Kaizen 66 shields') : stat(r.days.filter(function (d) { return d.s === 'full'; }).length, 'Perfect days')) + '</div>' +
+      '<div class="kz-p3-grid">' + stat(r.shown + '<small>/7</small>', 'Days you showed up') + stat(r.steps, r.steps === 1 ? 'Step taken' : 'Steps taken') + stat(r.days.filter(function (d) { return d.s === 'full'; }).length, 'Perfect days') + (k66 ? stat(k66.sh + '<small>/2</small>', 'Kaizen 66 shields') : '') + '</div>' +
       '<p class="kz-p3-p">' + line + '</p>' +
-      '<div class="kz-p3-act"><button type="button" class="kz-btn kz-p3-go" data-p3="close">Start this week</button><a class="kz-p3-share" href="/pages/calendar#kz-cal" data-p3="close-link">See it in Progress</a></div>', next);
+      '<div class="kz-p3-act"><button type="button" class="kz-btn kz-p3-go" data-p3="close">Start this week</button><a class="kz-p3-share" href="/pages/me" data-p3="close-link">See your progress</a></div>', next);
     K.track('kz_week_recap', { shown: r.shown, steps: r.steps });
   }
   function next() { setTimeout(check, 400); }
   function check() {
     if (quiet() || busy()) return;
     var wk = recapDue(); if (wk) return showRecap(wk);
-    var m = milestoneDue(); if (m) showMilestone(m);
+    var m = milestoneDue(); if (m) return showMilestone(m);
+    var cm = catDue(); if (cm) showCat(cm);
   }
   K.p3check = check;
   // If an unlock reveal opens while a moment is up, the moment steps aside and comes back when the reveal closes
@@ -1737,9 +1784,9 @@ window.KZ = (function () {
     try { if (g && K.goalStats) st = K.goalStats(g); } catch (e) {}
     var n = Math.min(66, st.done);
     var ft = null; try { ft = K.goalFt ? K.goalFt(g || gid) : null; } catch (e) {} if (ft == null) ft = st.done * 131;
-    return '<div class="kzgv" aria-label="' + st.done + ' days done, ' + ft.toLocaleString() + ' feet climbed">' +
+    return '<div class="kzgv" aria-label="' + st.done + ' days done">' +
       '<div class="kzgv-t kzgv-66">' + ring(st.done) + '<span class="kzgv-in"><b>' + n + '</b><small>/66</small></span><em>to a habit</em></div>' +
-      '<div class="kzgv-t kzgv-st' + (ft ? ' hot' : '') + '"><b>' + ft.toLocaleString() + '</b><em>ft climbed</em></div>' +
+      '<div class="kzgv-t kzgv-st' + (st.streak ? ' hot' : '') + '"><b>' + (st.streak || 0) + '</b><em>in a row</em></div>' +
       '<div class="kzgv-t"><b class="big">' + st.done + '</b><em>' + (st.done === 1 ? 'day done' : 'days done') + '</em></div>' +
       '</div><div class="kzgv-14" aria-label="Last 14 days">' + days14(gid) + '</div>';
   }

@@ -20,7 +20,7 @@
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],

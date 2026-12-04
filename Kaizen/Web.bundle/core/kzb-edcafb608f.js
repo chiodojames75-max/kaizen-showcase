@@ -1107,7 +1107,7 @@ window.KZQ = window.KZQ || (function () {
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.', sound: s.alert !== 'buzz' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);
@@ -2735,11 +2735,11 @@ window.KZQ = window.KZQ || (function () {
     if (o.kind === 'climb') {
       var eb = o.mountain > 1 ? (o.mountain === SEVEN ? 'EVEREST · MOUNTAIN 7 OF 7' : 'SEVEN SUMMITS · MOUNTAIN ' + o.mountain + ' OF 7') : (o.run ? (o.day ? 'KAIZEN 66 · DAY ' + o.day + ' OF 66' : 'KAIZEN 66 · STARTS SOON') : o.within ? 'DAY ' + o.within + ' OF 66' : 'AT THE BASE · THE TOP IS DAY 66');
       if (o.earned && !o.climbing) eb = 'HABIT EARNED' + (o.summitAt ? ' · ' + fmtDay(o.summitAt).toUpperCase() : '');
-      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + (o.mountain > 1 ? esc(o.totalFt) : esc(o.ft)) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
+      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + esc((o.within || 0) + ((o.within || 0) === 1 ? ' day' : ' days')) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
       var svgc = climbSvg(o, W, H); h = '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="' + esc('The mountain for ' + o.name) + '" style="object-position:50% ' + o.py + '%"><div class="kzmx-tg"></div><div class="kzmx-bg2"></div>' + svgc;
       var lm = lastMiss(o);
       foot = stats(o.atTop ? [[num(o.total), 'CHECK-OFFS'], [ft(o.total).replace(' ft', ''), 'FEET IN TOTAL'], [o.mountain > 1 ? o.mountain + ' of 7' : '1st', 'MOUNTAIN', 'gold']]
-        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], ['+131 ft', 'EACH CHECK-OFF']]);
+        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], [plural(o.within || 0, 'day'), 'DONE']]);
       if (lm && !o.atTop) foot += '<div class="kzmx-miss" role="note"><img src="' + ART + 'fog_sm.webp" alt=""><span><b>You missed ' + esc(lm.label === 'yesterday' ? 'yesterday' : lm.label) + '. You lost nothing.</b><em>Missing a day never sends you back down.</em></span></div>';
       if (o.earned && !o.climbing && o.choice !== 'stop') foot += '<button type="button" class="kzmx-cta" data-kzmx-summit="' + esc(o.id) + '">Choose: keep climbing or stop here</button>';
       if (o.seven) foot += '<p class="kzmx-note gold">All Seven Summits. 462 check-offs.</p>';
@@ -3071,7 +3071,7 @@ window.KZQ = window.KZQ || (function () {
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],
@@ -3568,7 +3568,7 @@ window.KZQ = window.KZQ || (function () {
       var m = /Day\s+(\d+)/i.exec(sub), ft = /([\d,]+)\s*ft/i.exec(sub);
       if (!h) { h = D.createElement('a'); h.className = 'kzv1-hero'; car.insertAdjacentElement('beforebegin', h); }
       h.setAttribute('href', '/pages/goal?id=' + encodeURIComponent(L)); h.setAttribute('aria-label', name + ', your Kaizen 66. ' + sub);
-      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + (ft ? '<em>' + ft[1] + ' ft climbed</em>' : '') + '</span>';
+      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + '' + '</span>';
       h.setAttribute('data-sig', sig);
     }
     hide(car, true);
@@ -3640,6 +3640,117 @@ window.KZQ = window.KZQ || (function () {
     wasLeft = n;
   });
   setTimeout(function () { wasLeft = leftCount(); }, 800);
+})();
+
+} catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzpulse-1203.js ==== */
+;try {
+/* Dec 3 · James picked "Pulse" for the Growth tab: one look at how every goal is going.
+   Ring = share of due days done in the last 4 weeks; each goal gets a 28-day strip and On track / Steady / Slipping with a trend.
+   Tapping a goal opens it (its Kaizen 66 mountain lives on the goal page). The old Growth view is hidden, not deleted. */
+(function () {
+  var K = window.KZ; if (!K || window.__kzpulse) return; window.__kzpulse = 1;
+  var Q = ':not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)', OR = '#FF7A2E', F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var css = [
+    'html.kzpu #kz-main > :not(.kzpu)' + Q + '{display:none!important}',
+    'html body #kz-main > section.kzpu' + Q + Q + '{display:block!important;visibility:visible!important;opacity:1!important;padding:4px 16px calc(var(--tabh,90px) + 30px);color:#fff;font-family:' + F + '}',
+    '.kzpu-sum' + Q + '{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 0}',
+    '.kzpu-sum div' + Q + '{display:block;background:#111;border-radius:16px;padding:12px;text-decoration:none;color:#fff;text-align:center}',
+    '.kzpu-sum b' + Q + '{display:block;font:400 24px/1.1 ' + F + ';color:#fff;font-variant-numeric:tabular-nums}',
+    '.kzpu-sum span' + Q + '{display:block;margin-top:4px;font:400 12px/1.2 ' + F + ';color:#8E8E93}',
+    '.kzpu-sec' + Q + '{margin-top:26px}',
+    '.kzpu-sh' + Q + '{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}',
+    '.kzpu-sh h2' + Q + '{font:700 20px/1.2 ' + F + ';margin:0;color:#fff}',
+    '.kzpu-sh span' + Q + '{font:400 14px/1 ' + F + ';color:#8E8E93}',
+    '.kzpu-big' + Q + '{height:8px;border-radius:4px;background:#1f1f22;overflow:hidden;margin:0 0 12px}',
+    '.kzpu-big i' + Q + '{display:block;height:100%;border-radius:4px;background:' + OR + '}',
+    '.kzpu-card' + Q + '{background:#111;border-radius:16px;overflow:hidden}',
+    '.kzpu-row' + Q + '{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;color:#fff;border-top:1px solid #1C1C1E}',
+    '.kzpu-row:first-child' + Q + '{border-top:0}',
+    '.kzpu-row:active' + Q + '{background:#1C1C1E}',
+    '.kzpu-row b' + Q + '{flex:1;min-width:0;font:500 16px/1.25 ' + F + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}',
+    '.kzpu-row em' + Q + '{flex:none;font:400 14px/1 ' + F + ';font-style:normal;color:#8E8E93;font-variant-numeric:tabular-nums}',
+    '.kzpu-dots' + Q + '{flex:none;display:flex;gap:4px}',
+    '.kzpu-dots i' + Q + '{width:10px;height:10px;border-radius:50%;background:#2a2a2d}',
+    '.kzpu-dots i.on' + Q + '{background:' + OR + '}',
+    '.kzpu-dots i.no' + Q + '{background:transparent;box-shadow:inset 0 0 0 1px #2a2a2d}',
+    '.kzpu-bar' + Q + '{flex:none;width:90px;height:6px;border-radius:3px;background:#1f1f22;overflow:hidden}',
+    '.kzpu-bar i' + Q + '{display:block;height:100%;background:' + OR + ';border-radius:3px}',
+    '.kzpu-ck' + Q + '{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #48484A}',
+    '.kzpu-ck.on' + Q + '{background:' + OR + ';box-shadow:none}',
+    '.kzpu-row.done b' + Q + '{color:#8E8E93;text-decoration:line-through}',
+    '.kzpu-add' + Q + '{color:' + OR + '!important}',
+    '.kzpu-none' + Q + '{padding:14px;font:400 14px/1.4 ' + F + ';color:#8E8E93}',
+    '.kzpu-empty' + Q + '{margin:40px 0;text-align:center;color:#8E8E93;font:400 15px/1.4 ' + F + '}',
+    '.kzpu-sum div' + Q + '{text-align:left;padding:14px 14px 16px}',
+    '.kzpu-sum b' + Q + '{font:800 30px/1.1 ' + F + '}',
+    '.kzpu-sum .hb b' + Q + '{color:' + OR + '}',
+    '.kzpu-sum span' + Q + '{font:500 13px/1.2 ' + F + '}',
+    '.kzpu-sb' + Q + '{display:block;height:6px;border-radius:3px;background:#1f1f22;overflow:hidden;margin-top:12px}',
+    '.kzpu-sb i' + Q + '{display:block;height:100%;border-radius:3px;background:' + OR + '}',
+    '.kzpu-sh' + Q + '{align-items:center}',
+    '.kzpu-wl' + Q + '{display:flex!important;gap:4px;margin-right:14px}',
+    '.kzpu-wl i' + Q + '{width:16px;text-align:center;font:600 11px/1 ' + F + ';font-style:normal;color:#8E8E93}',
+    '.kzpu-wl i.now' + Q + '{color:' + OR + '}',
+    '.kzpu-dots i' + Q + '{width:16px;height:16px;border-radius:5px;background:#2C2C2E}',
+    '.kzpu-dots i.no' + Q + '{background:transparent;box-shadow:inset 0 0 0 1.5px #2C2C2E}'
+  ].join('');
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var href = function (g) { return '/pages/goal?id=' + encodeURIComponent(g.id); };
+  function data() {
+    var done = K.get('done', {}) || {}, t = K.today(), tk = K.key(t), dow = (t.getDay() + 6) % 7;   // week starts Monday
+    var wk7 = K.key(K.addDays(t, -6)), wk = []; for (var i = 0; i < 7; i++) wk.push(K.key(K.addDays(t, i - dow)));
+    var gs = (K.goals ? K.goals() : []).filter(function (g) { return !g.archived; });
+    var H = { rows: [], due: 0, hit: 0 }, T = { rows: [], n: 0, d: 0 }, G = { rows: [], f: 0, c: 0 };
+    gs.forEach(function (g) {
+      var dm = done[g.id] || {};
+      if (g.kind === 'todo') {
+        var dk = Object.keys(dm).filter(function (k) { return dm[k]; }).sort().pop() || '', isDone = !!dk || !!g.done;
+        if (isDone && (!dk || dk < wk7)) return;   // finished more than a week ago: kept, just not shown here
+        T.n++; if (isDone) T.d++; T.rows.push({ g: g, done: isDone }); return;
+      }
+      if (g.kind === 'long') {
+        var p = { n: 0, t: 0, frac: 0 }; try { p = K.bd.prog(g); } catch (e) {}
+        G.rows.push({ g: g, n: p.n || 0, t: p.t || 0, f: p.frac || 0 }); if (p.t) { G.f += p.frac || 0; G.c++; } return;
+      }
+      var dots = '', due = 0, hit = 0;
+      wk.forEach(function (k) {
+        var on = !!dm[k], isDue = k <= tk;
+        try { if (isDue && K.dueOn) isDue = K.dueOn(g, k) !== false; } catch (e) {}
+        if (g.created && k < g.created) isDue = false;
+        if (k === tk && !on) isDue = false;
+        if (isDue || on) { due++; if (on) hit++; }
+        dots += '<i class="' + (on ? 'on' : k > tk || (k !== tk && !isDue) ? 'no' : '') + '"></i>';
+      });
+      H.due += due; H.hit += hit; H.rows.push({ g: g, dots: dots, hit: hit, due: due });
+    });
+    return { H: H, T: T, G: G };
+  }
+  function paint() {
+    var main = document.getElementById('kz-main'); if (!main) return;
+    document.documentElement.classList.add('kzpu');
+    var hb = document.querySelector('.kz-htitle b'); if (hb && hb.textContent !== 'Progress') hb.textContent = 'Progress';
+    var box = main.querySelector(':scope > .kzpu'); if (!box) { box = document.createElement('section'); box.className = 'kzpu'; main.insertBefore(box, main.firstChild); }
+    var d = data(), H = d.H, T = d.T, G = d.G;
+    var sig = JSON.stringify([H.rows.map(function (x) { return [x.g.id, x.g.name, x.dots]; }), T.rows.map(function (x) { return [x.g.id, x.g.name, x.done]; }), G.rows.map(function (x) { return [x.g.id, x.g.name, x.n, x.t]; })]);
+    if (box.__sig === sig) return; box.__sig = sig;
+    if (!H.rows.length && !G.rows.length) { box.innerHTML = '<p class="kzpu-empty">Add a habit or a goal. Your progress shows up here.</p>'; return; }
+    var hp = H.due ? Math.round(100 * H.hit / H.due) : 0, tp = T.n ? Math.round(100 * T.d / T.n) : 0, gp = G.c ? Math.round(100 * G.f / G.c) : 0;
+    var bar = function (p) { return '<div class="kzpu-big"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div>'; };
+    var sb = function (p) { return '<em class="kzpu-sb"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></em>'; };   // Dec 4 · James picked Progress mockup 3
+    var wl = '', tdw = (K.today().getDay() + 6) % 7; for (var wi = 0; wi < 7; wi++) wl += '<i class="' + (wi === tdw ? 'now' : '') + '">' + 'MTWTFSS'.charAt(wi) + '</i>';
+    var html = '<div class="kzpu-sum"><div class="hb"><b>' + hp + '%</b><span>Habits this week</span>' + sb(hp) + '</div><div><b>' + (G.c ? gp + '%' : '–') + '</b><span>Goals progress</span>' + sb(G.c ? gp : 0) + '</div></div>';
+    html += '<div class="kzpu-sec" id="kzpu-h"><div class="kzpu-sh"><h2>Habits</h2><span class="kzpu-wl" aria-label="' + H.hit + ' of ' + H.due + ' this week">' + wl + '</span></div><div class="kzpu-card">' +
+      (H.rows.length ? H.rows.sort(function (a, b) { return (b.due ? b.hit / b.due : 0) - (a.due ? a.hit / a.due : 0); }).map(function (x) { return '<a class="kzpu-row" href="' + href(x.g) + '"><b>' + esc(x.g.name) + '</b><span class="kzpu-dots" aria-label="' + x.hit + ' of ' + x.due + ' this week">' + x.dots + '</span></a>'; }).join('') : '<p class="kzpu-none">No habits yet.</p>') + '</div></div>';
+    html += '<div class="kzpu-sec" id="kzpu-g"><div class="kzpu-sh"><h2>Goals</h2></div><div class="kzpu-card">' +
+      (G.rows.length ? G.rows.sort(function (a, b) { return b.f - a.f; }).map(function (x) { return '<a class="kzpu-row" href="' + href(x.g) + '"><b>' + esc(x.g.name) + '</b>' + (x.t ? '<em>' + x.n + ' of ' + x.t + ' step' + (x.t === 1 ? '' : 's') + '</em>' : '<em class="kzpu-add">Add steps ›</em>') + '</a>'; }).join('') : '<p class="kzpu-none">No long-term goals yet.</p>') + '</div></div>';
+    box.innerHTML = html;
+  }
+  var pend = 0;
+  new MutationObserver(function () { if (pend) return; pend = 1; requestAnimationFrame(function () { pend = 0; paint(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', paint); document.addEventListener('kz:changed', paint); window.addEventListener('pageshow', paint);
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }

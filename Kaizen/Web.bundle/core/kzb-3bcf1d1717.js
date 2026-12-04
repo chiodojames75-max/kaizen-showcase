@@ -906,7 +906,7 @@
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.', sound: s.alert !== 'buzz' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);
@@ -2670,11 +2670,11 @@
     if (o.kind === 'climb') {
       var eb = o.mountain > 1 ? (o.mountain === SEVEN ? 'EVEREST · MOUNTAIN 7 OF 7' : 'SEVEN SUMMITS · MOUNTAIN ' + o.mountain + ' OF 7') : (o.run ? (o.day ? 'KAIZEN 66 · DAY ' + o.day + ' OF 66' : 'KAIZEN 66 · STARTS SOON') : o.within ? 'DAY ' + o.within + ' OF 66' : 'AT THE BASE · THE TOP IS DAY 66');
       if (o.earned && !o.climbing) eb = 'HABIT EARNED' + (o.summitAt ? ' · ' + fmtDay(o.summitAt).toUpperCase() : '');
-      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + (o.mountain > 1 ? esc(o.totalFt) : esc(o.ft)) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
+      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + esc((o.within || 0) + ((o.within || 0) === 1 ? ' day' : ' days')) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
       var svgc = climbSvg(o, W, H); h = '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="' + esc('The mountain for ' + o.name) + '" style="object-position:50% ' + o.py + '%"><div class="kzmx-tg"></div><div class="kzmx-bg2"></div>' + svgc;
       var lm = lastMiss(o);
       foot = stats(o.atTop ? [[num(o.total), 'CHECK-OFFS'], [ft(o.total).replace(' ft', ''), 'FEET IN TOTAL'], [o.mountain > 1 ? o.mountain + ' of 7' : '1st', 'MOUNTAIN', 'gold']]
-        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], ['+131 ft', 'EACH CHECK-OFF']]);
+        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], [plural(o.within || 0, 'day'), 'DONE']]);
       if (lm && !o.atTop) foot += '<div class="kzmx-miss" role="note"><img src="' + ART + 'fog_sm.webp" alt=""><span><b>You missed ' + esc(lm.label === 'yesterday' ? 'yesterday' : lm.label) + '. You lost nothing.</b><em>Missing a day never sends you back down.</em></span></div>';
       if (o.earned && !o.climbing && o.choice !== 'stop') foot += '<button type="button" class="kzmx-cta" data-kzmx-summit="' + esc(o.id) + '">Choose: keep climbing or stop here</button>';
       if (o.seven) foot += '<p class="kzmx-note gold">All Seven Summits. 462 check-offs.</p>';
@@ -3006,7 +3006,7 @@
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],
@@ -3614,7 +3614,7 @@
       var m = /Day\s+(\d+)/i.exec(sub), ft = /([\d,]+)\s*ft/i.exec(sub);
       if (!h) { h = D.createElement('a'); h.className = 'kzv1-hero'; car.insertAdjacentElement('beforebegin', h); }
       h.setAttribute('href', '/pages/goal?id=' + encodeURIComponent(L)); h.setAttribute('aria-label', name + ', your Kaizen 66. ' + sub);
-      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + (ft ? '<em>' + ft[1] + ' ft climbed</em>' : '') + '</span>';
+      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + '' + '</span>';
       h.setAttribute('data-sig', sig);
     }
     hide(car, true);
@@ -4115,3 +4115,206 @@
   }, true);
 })();
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzmomentum-1203.js ==== */
+;try {
+/* Dec 3 · James: "the today page is just not visually appealing, it's so dry". He went with the Momentum mockup plus the
+   Reminders touches: a progress ring at the top (n of N done today), Kaizen 66 as its own card with a 66-day bar, sections
+   as rounded cards, the check on the LEFT with the goal's area color, and a streak count on each habit. Only looks change;
+   the list, check-offs, Done section and sounds are the same code as before. */
+(function () {
+  var K = window.KZ, de = document.documentElement; if (!K || window.__kzmom) return; window.__kzmom = 1;
+  var Q = ''; for (var i = 0; i < 6; i++) Q += ':not(#Q)';
+  var R = 'html body #kzt2' + Q, F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)', OR = '#FF7A2E';
+  var css = [
+    R + ' .kzm-top{display:flex;align-items:center;gap:16px;margin:4px 0 18px;padding:14px 16px;background:#111;border-radius:20px}',
+    R + ' .kzm-top b{display:block;font:700 20px/1.2 ' + F + ';color:#fff}',
+    R + ' .kzm-top span{display:block;margin-top:3px;font:400 14px/1.3 ' + F + ';color:#8E8E93}',
+    R + ' .kzm-top svg{flex:none}',
+    // section titles: white, bigger
+    R + ' .kzt-sec > h2{margin:0 0 10px!important;font:700 20px/1.2 ' + F + '!important;letter-spacing:0!important;color:#fff!important}',
+    R + ' .kzt-sec > h2 .kzt-fold-t{font:inherit!important;color:inherit!important;letter-spacing:0!important;text-transform:none!important}',
+    // every list is a rounded card
+    R + ' .kzt-sec > ul{background:#111;border-radius:18px;padding:0 14px!important;overflow:visible!important}',
+    R + ' .kzt-sec .kzt-row{flex-direction:row!important;gap:14px!important;border-bottom:1px solid #1C1C1E!important}',
+    R + ' .kzt-sec .kzt-row:last-child{border-bottom:0!important}',
+    R + ' .kzt-row > .kzt-ck,' + R + ' .kzt-row > .kzt-ring,' + R + ' .kzt-row > .kzt-lock,' + R + ' .kzt-row > .kzt-slip{order:-1!important;margin-left:0!important}',
+    R + ' .kzt-row > .kzt-ck[aria-pressed="false"]{border-color:var(--kzc,#48484A)!important}',
+    R + ' .kzt-row > .kzt-ck[aria-pressed="true"]{background:' + OR + '!important;border-color:' + OR + '!important}',
+    R + ' .kzt-row > .kzt-body{order:1!important}',
+    R + ' .kzt-row[data-kzs]::after{content:attr(data-kzs);order:5;flex:none;align-self:center;width:28px;height:35px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;letter-spacing:-.5px;filter:drop-shadow(0 0 5px rgba(255,120,40,.55));background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 40%27%3E%3Cdefs%3E%3ClinearGradient id=%27o%27 x1=%270%27 y1=%271%27 x2=%270%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27%23E0361A%27/%3E%3Cstop offset=%27.55%27 stop-color=%27%23FF7A2E%27/%3E%3Cstop offset=%271%27 stop-color=%27%23FFD24D%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url%28%23o%29%27 d=%27M16 1c2 5.6 5 7.6 6.4 11.6 1-1.6 1.4-3.4 1.4-5.4 3.6 4 5.2 9.6 4.6 15-.8 7.6-6.2 13.8-12.4 13.8S4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6c.2 2.4.8 4 2 5.2C10.6 10 12.8 5 16 1z%27/%3E%3Cpath fill=%27%23FFE59A%27 d=%27M16 18c1.4 2.6 4.6 4.8 4.6 9.2 0 3.6-2.2 6-4.6 6s-4.6-2.4-4.6-5.6c0-3 2.4-5.6 4.6-9.6z%27/%3E%3C/svg%3E") center/contain no-repeat;font:800 13px/1 ' + F + ';color:#000;white-space:nowrap}',   // Dec 3 · James picked flame 4 of 5 (glowing, three tongues): the streak number sits inside it in black
+    // the To-dos "New to-do" line sits inside the card look too
+    R + ' .kzt-sec[data-sec="todo"] .kzt-add{background:#111;border-radius:18px 18px 0 0;padding:0 14px;border-bottom:1px solid #1C1C1E!important;margin:0!important}',
+    R + ' .kzt-sec[data-sec="todo"] .kzt-add + ul{border-radius:0 0 18px 18px}',
+    // Kaizen 66: its own warm card with the 66-day bar
+    R + ' .kzt-sec[data-sec="k66"]{padding:16px 16px 14px;border-radius:22px;background:linear-gradient(135deg,#2a160a,#120a06 60%,#0d0d0f);border:1px solid #2a1a10}',
+    R + ' .kzt-sec[data-sec="k66"] > h2{margin:0 0 2px!important;font:600 12px/1.3 ' + F + '!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:' + OR + '!important}',
+    R + ' .kzt-sec[data-sec="k66"] > ul{background:transparent;padding:0!important;border-radius:0}',
+    R + ' .kzt-sec[data-sec="k66"] .kzt-tx b{font-weight:700!important;font-size:19px!important}',
+    R + ' .kzt-sec[data-sec="k66"] > ul::after{content:"";display:block;height:8px;border-radius:4px;margin:4px 0 0;background:linear-gradient(90deg,' + OR + ' 0 var(--k66p,0%),#2C2C2E var(--k66p,0%) 100%)}',
+    R + ' .kzt-sec[data-sec="k66"]::after{content:var(--k66t,"");display:block;margin-top:7px;font:500 12px/1.2 ' + F + ';color:#8E8E93}',
+    R + ' .kzt-sec[data-sec="k66"] .kzt-row{border-bottom:0!important}'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; (document.head || de).appendChild(st);
+
+  function goal(id) { var r = null; try { (K.goals() || []).forEach(function (g) { if (g.id === id) r = g; }); } catch (e) {} return r; }
+  function color(g) {
+    try { var id = K.pathOf ? K.pathOf(g) : g.path, p = (K.PATHS || []).filter(function (x) { return x.id === id; })[0]; return p && (p.c2 || p.c || p.color) || ''; } catch (e) { return ''; }
+  }
+  function streak(id) {
+    var d = (K.get('done', {}) || {})[id] || {}, t = K.today(), n = 0, i = d[K.key(t)] ? 0 : 1;
+    for (; i < 400; i++) { if (d[K.key(K.addDays(t, -i))]) n++; else break; }
+    return n;
+  }
+  var busy = 0;
+  function deco() {
+    var root = document.getElementById('kzt2'); if (!root) return;
+    var list = root.querySelector('.kzt-list'); if (!list) return;
+    // ring: done / everything on today's list (rows with a milestone ring open their page and don't count)
+    var rows = [].slice.call(list.querySelectorAll('li.kzt-row')).filter(function (li) { return !li.querySelector('.kzt-ring'); });
+    var done = rows.filter(function (li) { return li.closest('.kzt-done') || li.classList.contains('is-done'); }).length, all = rows.length;
+    var top = root.querySelector(':scope > .kzm-top');
+    if (!top) { top = document.createElement('div'); top.className = 'kzm-top'; root.insertBefore(top, list); }
+    var f = all ? done / all : 0, C = 2 * Math.PI * 24;
+    var msg = !all ? 'Add something to start your day.' : done === all ? 'Everything done. That’s a full day.' : done ? (all - done) + ' left. Keep it moving.' : 'One check-off gets it going.';
+    var h = '<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="#1f1f22" stroke-width="7" fill="none"/>' +
+      (done ? '<circle cx="30" cy="30" r="24" stroke="' + OR + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="' + (C * f).toFixed(1) + ' 999" transform="rotate(-90 30 30)"/>' : '') +
+      '</svg>' +   // Dec 3 · James: no number inside the ring (the line beside it says it)
+      '<div><b>' + done + ' of ' + all + ' done today</b><span>' + msg + '</span></div>';
+    if (top.__h !== h) { top.innerHTML = h; top.__h = h; }
+    // Kaizen 66 bar
+    try {
+      var s = K.k66 && K.k66.state && K.k66.state(), r = s && s.run;
+      if (r) { var cov = Math.max(0, Math.min(66, r.covered || r.day || 0)), left = 66 - cov;
+        root.style.setProperty('--k66p', (100 * cov / 66).toFixed(1) + '%');
+        root.style.setProperty('--k66t', JSON.stringify(cov + (cov === 1 ? ' day' : ' days') + ' done · ' + (left ? left + ' to a habit' : 'habit earned'))); }
+    } catch (e) {}
+    // area color on each check + streak on habits
+    rows.forEach(function (li) {
+      var a = li.querySelector('a.kzt-tx[href*="goal?id="]'), id = a ? decodeURIComponent((a.getAttribute('href').split('id=')[1] || '').split('&')[0]) : '', g = id ? goal(id) : null;
+      var c = g ? color(g) : ''; if (c && li.style.getPropertyValue('--kzc') !== c) li.style.setProperty('--kzc', c);
+      var sec = li.closest('.kzt-sec'), want = '';
+      if (g && sec && sec.getAttribute('data-sec') === 'hab') { var n = streak(id); if (n >= 2) want = String(n); }
+      if ((li.getAttribute('data-kzs') || '') !== want) { if (want) li.setAttribute('data-kzs', want); else li.removeAttribute('data-kzs'); }
+    });
+  }
+  function soon() { if (busy) return; busy = 1; requestAnimationFrame(function () { busy = 0; deco(); }); }
+  function start() {
+    var root = document.getElementById('kzt2'); if (!root) { setTimeout(start, 200); return; }
+    deco(); new MutationObserver(soon).observe(root, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+} catch (kzmErr) { setTimeout(function () { throw kzmErr; }, 0); }
+
+/* ==== kzdailyauto-1203.js ==== */
+;try {
+/* Dec 3 · James: "the quote in the morning and the question at 6 p.m." The quote card opens by itself the first time you open
+   Today each day (a new day starts at 3 AM, same as the list); today's question opens by itself the first time you're on
+   Today after 6 PM, unless you've already answered it. Each once a day, never on top of another pop-up. A speech-bubble
+   button in Today's header reopens either one any time. */
+(function () {
+  var K = window.KZ; if (!K || window.__kzdauto) return; window.__kzdauto = 1;
+  var post = function (m) { try { window.webkit.messageHandlers.kaizen.postMessage(m); } catch (e) {} };
+  var tk = function () { return K.key(K.today()); };
+  var answered = function () { return !!(((K.get('journal', {}) || {})[tk()] || '').trim()); };
+  var busy = function () {
+    if (document.hidden || document.documentElement.classList.contains('kz-setup')) return true;
+    return [].some.call(document.querySelectorAll('[role="dialog"], [aria-modal="true"], .kz-p3, .kz-qcard, .kz-qmodal, .kzda-sh'), function (e) {
+      if (e.hidden) return false; var s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getBoundingClientRect().height > 0;
+    });
+  };
+  var quiet = function () { try { return sessionStorage.getItem('kz_quiet') === '1'; } catch (e) { return false; } };
+  function check() {
+    if (quiet() || !K.get('welcomed', 0) || busy()) return;
+    var d = tk();
+    if (K.get('autoQuote', true) !== false && K.get('quoteseen', '') !== d && K.openQuoteCard) { K.set('quoteseen', d); try { K.openQuoteCard(); K.track && K.track('kz_quote_daily_open'); } catch (e) {} return; }
+    if (K.get('autoQuestion', true) !== false && new Date().getHours() >= 18 && K.get('qseen', '') !== d && !answered() && K.openQuestion) { K.set('qseen', d); try { K.openQuestion(); K.track && K.track('kz_question_daily_open'); } catch (e) {} }
+  }
+  var t0 = 0; function later(ms) { clearTimeout(t0); t0 = setTimeout(check, ms || 1200); }
+  // ---- header button (Today didn't have one) ----
+  var BUB = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  function sheet() {
+    if (document.querySelector('.kzda-sh')) return;
+    var q = window.KZQ && window.KZQ.today, s = document.createElement('div'); s.className = 'kzda-sh'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', 'Quote and question');
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    s.innerHTML = '<div class="kzda-in"><i class="kzda-g"></i><button type="button" data-da="q"><b>Quote of the day</b><span>' + esc(q && K.get('qflip', '') === tk() ? '“' + q.q + '”' : 'Tap to turn over today’s card') + '</span></button>' +
+      '<button type="button" data-da="a"><b>Today’s question' + (answered() ? ' ✓' : '') + '</b><span>' + esc(q && q.n || 'A question about your day') + '</span></button></div>';
+    document.body.appendChild(s); post({ type: 'pageScroll', on: false }); requestAnimationFrame(function () { s.classList.add('on'); });
+    var close = function (then) { s.classList.remove('on'); post({ type: 'pageScroll', on: true }); setTimeout(function () { s.remove(); if (then) then(); }, 240); };
+    s.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-da]'); if (!b && e.target !== s) return;
+      var w = b && b.getAttribute('data-da');
+      close(w === 'q' ? function () { K.openQuoteCard && K.openQuoteCard(); } : w === 'a' ? function () { K.openQuestion && K.openQuestion(); } : null);
+    });
+  }
+  function place() {
+    var hr = document.querySelector('#kz-header .kz-hright'); if (!hr || hr.querySelector('.kzda-b')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kzda-b'; b.setAttribute('aria-label', 'Quote of the day and today’s question'); b.innerHTML = BUB;
+    b.addEventListener('click', sheet); hr.insertBefore(b, hr.firstChild);
+  }
+  var css = document.createElement('style'), F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  css.textContent = '.kzda-b{width:40px;height:40px;border:0;background:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}.kzda-b svg{width:22px;height:22px}' +
+    '.kzda-sh{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;opacity:0;transition:opacity .2s}.kzda-sh.on{opacity:1}' +
+    '.kzda-in{width:100%;background:#1C1C1E;border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}.kzda-sh.on .kzda-in{transform:none}' +
+    '.kzda-g{display:block;width:36px;height:5px;border-radius:3px;background:#3A3A3C;margin:0 auto 12px}' +
+    '.kzda-in button{display:block;width:100%;text-align:left;border:0;background:#2C2C2E;border-radius:14px;padding:14px 16px;margin:0 0 10px;color:#fff;font-family:' + F + '}' +
+    '.kzda-in b{display:block;font:600 16px/1.3 ' + F + '}.kzda-in span{display:block;margin-top:4px;font:400 14px/1.35 ' + F + ';color:#8E8E93}';
+  (document.head || document.documentElement).appendChild(css);
+  function start() {
+    place(); setTimeout(place, 800); later(1500);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) later(900); });
+    window.addEventListener('pageshow', function () { later(900); });
+    setInterval(function () { if (!document.hidden) check(); }, 60000);   // 6 PM can arrive while Today is open
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+} catch (kzdaErr) { setTimeout(function () { throw kzdaErr; }, 0); }
+
+/* ==== kzflame-1203.js ==== */
+;try{(function(){
+  if (document.getElementById('kzflame-css')) return;
+  var Q=''; for (var i=0;i<20;i++) Q+=':not(#Q)';
+  var P='html body #kzt2'+Q+' .kzt-row[data-kzs]';
+  var U=["data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 40%27%3E%3Cdefs%3E%3ClinearGradient id=%27o%27 x1=%270%27 y1=%271%27 x2=%270%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27%23E0361A%27/%3E%3Cstop offset=%27.55%27 stop-color=%27%23FF7A2E%27/%3E%3Cstop offset=%271%27 stop-color=%27%23FFD24D%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url(%23o)%27 d=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%270s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z;M14.7 1.7C17.35 6.95 21 8.6 22.4 12.6C23.4 11 24.25 9.5 24.7 7.8C27.85 11.5 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.1 13.15 7.8 10.1C8.3 12.75 9.2 14.6 10.4 15.8C10.6 10 12.15 5.35 14.7 1.7Z;M16.4 0.5C18.2 6.35 21 8.6 22.4 12.6C23.4 11 23.55 8.9 23.3 6.6C27.15 10.9 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.8 13.65 9.2 11.1C9 13.25 9.2 14.6 10.4 15.8C10.6 10 13 4.75 16.4 0.5Z;M17.2 1.6C18.6 6.9 21 8.6 22.4 12.6C23.4 11 24.15 9 24.5 6.8C27.75 11 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.05 13.55 7.7 10.9C8.25 13.15 9.2 14.6 10.4 15.8C10.6 10 13.4 5.3 17.2 1.6Z;M15.5 0.7C17.75 6.45 21 8.6 22.4 12.6C23.4 11 23.4 9.45 23 7.7C27 11.45 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.6 13.2 8.8 10.2C8.8 12.8 9.2 14.6 10.4 15.8C10.6 10 12.55 4.85 15.5 0.7Z;M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27/%3E%3C/path%3E%3Cpath fill=%27%23FFE59A%27 d=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%270s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z;M15.22 18.42C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.41 22 15.22 18.42Z;M16.24 17.70C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.92 22 16.24 17.70Z;M16.72 18.36C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 14.16 22 16.72 18.36Z;M15.70 17.82C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.65 22 15.70 17.82Z;M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27/%3E%3C/path%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 40%27%3E%3Cdefs%3E%3ClinearGradient id=%27o%27 x1=%270%27 y1=%271%27 x2=%270%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27%23E0361A%27/%3E%3Cstop offset=%27.55%27 stop-color=%27%23FF7A2E%27/%3E%3Cstop offset=%271%27 stop-color=%27%23FFD24D%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url(%23o)%27 d=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%27-.7s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z;M14.7 1.7C17.35 6.95 21 8.6 22.4 12.6C23.4 11 24.25 9.5 24.7 7.8C27.85 11.5 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.1 13.15 7.8 10.1C8.3 12.75 9.2 14.6 10.4 15.8C10.6 10 12.15 5.35 14.7 1.7Z;M16.4 0.5C18.2 6.35 21 8.6 22.4 12.6C23.4 11 23.55 8.9 23.3 6.6C27.15 10.9 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.8 13.65 9.2 11.1C9 13.25 9.2 14.6 10.4 15.8C10.6 10 13 4.75 16.4 0.5Z;M17.2 1.6C18.6 6.9 21 8.6 22.4 12.6C23.4 11 24.15 9 24.5 6.8C27.75 11 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.05 13.55 7.7 10.9C8.25 13.15 9.2 14.6 10.4 15.8C10.6 10 13.4 5.3 17.2 1.6Z;M15.5 0.7C17.75 6.45 21 8.6 22.4 12.6C23.4 11 23.4 9.45 23 7.7C27 11.45 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.6 13.2 8.8 10.2C8.8 12.8 9.2 14.6 10.4 15.8C10.6 10 12.55 4.85 15.5 0.7Z;M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27/%3E%3C/path%3E%3Cpath fill=%27%23FFE59A%27 d=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%27-.7s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z;M15.22 18.42C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.41 22 15.22 18.42Z;M16.24 17.70C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.92 22 16.24 17.70Z;M16.72 18.36C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 14.16 22 16.72 18.36Z;M15.70 17.82C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.65 22 15.70 17.82Z;M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27/%3E%3C/path%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 40%27%3E%3Cdefs%3E%3ClinearGradient id=%27o%27 x1=%270%27 y1=%271%27 x2=%270%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27%23E0361A%27/%3E%3Cstop offset=%27.55%27 stop-color=%27%23FF7A2E%27/%3E%3Cstop offset=%271%27 stop-color=%27%23FFD24D%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url(%23o)%27 d=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%27-1.3s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z;M14.7 1.7C17.35 6.95 21 8.6 22.4 12.6C23.4 11 24.25 9.5 24.7 7.8C27.85 11.5 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.1 13.15 7.8 10.1C8.3 12.75 9.2 14.6 10.4 15.8C10.6 10 12.15 5.35 14.7 1.7Z;M16.4 0.5C18.2 6.35 21 8.6 22.4 12.6C23.4 11 23.55 8.9 23.3 6.6C27.15 10.9 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.8 13.65 9.2 11.1C9 13.25 9.2 14.6 10.4 15.8C10.6 10 13 4.75 16.4 0.5Z;M17.2 1.6C18.6 6.9 21 8.6 22.4 12.6C23.4 11 24.15 9 24.5 6.8C27.75 11 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.05 13.55 7.7 10.9C8.25 13.15 9.2 14.6 10.4 15.8C10.6 10 13.4 5.3 17.2 1.6Z;M15.5 0.7C17.75 6.45 21 8.6 22.4 12.6C23.4 11 23.4 9.45 23 7.7C27 11.45 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.6 13.2 8.8 10.2C8.8 12.8 9.2 14.6 10.4 15.8C10.6 10 12.55 4.85 15.5 0.7Z;M16 1C18 6.6 21 8.6 22.4 12.6C23.4 11 23.8 9.2 23.8 7.2C27.4 11.2 29 16.8 28.4 22.2C27.6 29.8 22.2 36 16 36C9.8 36 4 29.8 3.6 22.6C3.2 17.6 5.4 13.4 8.4 10.6C8.6 13 9.2 14.6 10.4 15.8C10.6 10 12.8 5 16 1Z%27/%3E%3C/path%3E%3Cpath fill=%27%23FFE59A%27 d=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27%3E%3Canimate attributeName=%27d%27 dur=%271.9s%27 begin=%27-1.3s%27 repeatCount=%27indefinite%27 calcMode=%27spline%27 keyTimes=%270.00;0.20;0.40;0.60;0.80;1.00%27 keySplines=%27.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1%27 values=%27M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z;M15.22 18.42C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.41 22 15.22 18.42Z;M16.24 17.70C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.92 22 16.24 17.70Z;M16.72 18.36C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 14.16 22 16.72 18.36Z;M15.70 17.82C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.65 22 15.70 17.82Z;M16.00 18.00C17.4 20.6 20.6 22.8 20.6 27.2C20.6 30.8 18.4 33.2 16 33.2S11.4 30.8 11.4 27.6C11.4 24.6 13.80 22 16.00 18.00Z%27/%3E%3C/path%3E%3C/svg%3E"];
+  var css=P+'::after{margin-right:9px!important;background-image:url("'+U[0]+'")!important;will-change:transform;transform:translateZ(0)}'+   // Dec 4: own layer, so each flame frame repaints only the flame, not the whole page
+
+    P+':nth-child(3n+2)::after{background-image:url("'+U[1]+'")!important}'+
+    P+':nth-child(3n)::after{background-image:url("'+U[2]+'")!important}';
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st=document.createElement('style'); st.id='kzflame-css'; st.textContent=rm?P+'::after{margin-right:9px!important}':css;
+  (document.head||document.documentElement).appendChild(st);
+})();}catch(kzflErr){setTimeout(function(){throw kzflErr},0)}
+
+/* ==== kzob-1204 ==== */ ;try{(function(){
+  // Dec 4 · James: onboarding still wore the old gold theme. Same look as the rest of the app now:
+  // black, dark cards, orange accent, warm gradient buttons, white mark (matches the app icon).
+  if (window.__kzob1204) return; window.__kzob1204 = 1;
+  var Q = ':not(#Q' + '#Q'.repeat(15) + ')', W = 'html body #kz-welcome' + Q, OR = '#FF7A2E', F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var WX = 'html body #kz-welcome:not(#Q' + '#Q'.repeat(130) + ')';
+  var GR = 'linear-gradient(135deg,#3a1d0b,#1c0f07 55%,#141414)';
+  var css = [
+    W + '{background:#000!important}',
+    W + ' .kzob-hero{filter:brightness(.42) saturate(0) contrast(1.05)!important}',
+    W + '::before,' + W + '::after{background:radial-gradient(120% 60% at 50% 100%,rgba(255,122,46,.16),transparent 70%)!important}',
+    W + ' .kz-w-dots i{background:#2C2C2E!important}',
+    W + ' .kz-w-dots i.on,' + W + ' .kz-w-dots i.done{background:' + OR + '!important}',
+    W + ' .kz-wl-pchip{background:#1C1C1E!important;background-image:none!important;border:1px solid #2C2C2E!important;color:#8E8E93!important;box-shadow:none!important}',
+    WX + ' .kz-wl-pchip.on{background:rgba(255,122,46,.14)!important;border-color:' + OR + '!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;background-image:none!important}',
+    W + ' .kz-wl-k{color:' + OR + '!important}',
+    W + ' .kz-mark path{stroke:#fff!important}',
+    W + ' .kz-wl-act .kz-btn:not(.sm){background:' + GR + '!important;background-image:' + GR + '!important;border:1px solid rgba(255,122,46,.38)!important;color:' + OR + '!important;box-shadow:none!important;font-weight:700!important}',
+    W + ' .kz-wl-act .kz-btn:not(.sm):active{opacity:.85!important}',
+    W + ' .kz-wl-skip,' + W + ' .kz-wl-skipall{color:#8E8E93!important}',
+    W + ' .kz-chip{background:#1C1C1E!important;border:1px solid #2C2C2E!important;color:#fff!important;box-shadow:none!important;background-image:none!important}',
+    WX + ' .kz-chip.on,' + WX + ' .kz-chip[aria-pressed="true"],' + WX + ' .kz-chip.sel{background:rgba(255,122,46,.14)!important;border-color:' + OR + '!important;color:' + OR + '!important;-webkit-text-fill-color:' + OR + '!important;box-shadow:none!important;background-image:none!important}',
+    W + ' .kz-input{background:#1C1C1E!important;border:1px solid #2C2C2E!important;color:#fff!important;box-shadow:none!important}',
+    W + ' .kz-input:focus{border-color:' + OR + '!important;outline:none!important}',
+    W + ' .kz-w-fmsg{color:' + OR + '!important}',
+    W + ' .kz-w-frow[aria-pressed="true"] .kz-w-fring,' + W + ' .kz-w-frow.on .kz-w-fring{background:' + OR + '!important;border-color:' + OR + '!important;color:#000!important;box-shadow:none!important}',
+    W + ' .kz-w-time button{background:#1C1C1E!important;border:1px solid #2C2C2E!important;color:#fff!important}',
+    W + ' .kz-twerr{color:#FF453A!important}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'kzob-1204'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+})();}catch(e){setTimeout(function(){throw e},0)}

@@ -8,7 +8,7 @@
     [].forEach.call(document.querySelectorAll('.kz-goal[data-goal]:not(.kzbd-row):not(.kzlt)'), function (row) {
       var o = null; try { o = K.mtn(row.getAttribute('data-goal')); } catch (e) {} if (!o || o.kind !== 'climb') return;
       var body = row.querySelector(':scope > .kz-gbody'); if (!body) return; row.classList.add('kzmgc');
-      var sub = o.mountain > 1 ? 'Mountain ' + o.mountain + ' of 7 · day ' + o.within + ' · ' + o.totalFt : o.atTop ? 'At the top · ' + o.ft : 'Day ' + (o.within || 0) + ' of 66 · ' + o.ft;
+      var sub = o.mountain > 1 ? 'Mountain ' + o.mountain + ' of 7 · day ' + o.within + '' : o.atTop ? 'At the top' : 'Day ' + (o.within || 0) + ' of 66';
       var pct = Math.max(o.within ? 3 : 0, Math.round(Math.min(1, o.frac || 0) * 100));
       var s = body.querySelector(':scope > .kzmgc-sub'); if (!s) { s = document.createElement('span'); s.className = 'kzmgc-sub'; var nm = body.querySelector('.kz-gname'); body.insertBefore(s, nm ? nm.nextSibling : body.firstChild); }
       if (s.textContent !== sub) s.textContent = sub;

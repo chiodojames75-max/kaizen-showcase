@@ -61,66 +61,82 @@ extension Notification.Name {
     static let kzFirstPaint = Notification.Name("kzFirstPaint")
 }
 
-/// The launch skeleton: the same shapes and positions as Today (header, Kaizen 66 card, to-do list, goals),
-/// pinned to the top safe area and the 20 pt side margins, so it lines up on every iPhone size.
+/// The launch skeleton: the same shapes and positions as Today (header, progress ring card, Kaizen 66 card, Habits, Goals,
+/// To-dos), pinned to the top safe area and the 20 pt side margins, so it lines up on every iPhone size.
+/// Dec 4 · James: redrawn to match Today as it looks now (checks on the left, orange accents, warm Kaizen 66 card).
 struct KaizenLaunchSkeleton: View {
     private let block = Color(red: 28 / 255, green: 28 / 255, blue: 30 / 255)    // #1C1C1E
-    private let faint = Color(red: 20 / 255, green: 20 / 255, blue: 22 / 255)    // #141416
-    private let card = Color(red: 18 / 255, green: 18 / 255, blue: 20 / 255)     // #121214
-    private let gold = Color(red: 42 / 255, green: 38 / 255, blue: 21 / 255)     // #2A2615 (dim gold)
+    private let faint = Color(red: 22 / 255, green: 22 / 255, blue: 24 / 255)    // #161618
+    private let card = Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)     // #111111
+    private let warm = Color(red: 42 / 255, green: 22 / 255, blue: 10 / 255)     // #2A160A
+    private let warmLine = Color(red: 74 / 255, green: 40 / 255, blue: 20 / 255) // dim orange edge
+    private let orange = Color(red: 96 / 255, green: 46 / 255, blue: 18 / 255)   // dim orange
     private let line = Color(red: 26 / 255, green: 26 / 255, blue: 28 / 255)     // #1A1A1C
-    private let rowWidths: [CGFloat] = [110, 90, 66, 76, 110]
 
     var body: some View {
         ZStack(alignment: .top) {
             Color(kzBackground).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 0) {
-                // header: title, date, two pills, the gold +
+                // header: "Today", date, two icons, the orange +
                 HStack(spacing: 10) {
-                    bar(76, 20, block); bar(46, 14, faint)
+                    bar(62, 20, block); bar(78, 12, faint)
                     Spacer(minLength: 0)
-                    Capsule().fill(faint).frame(width: 42, height: 34)
-                    Capsule().fill(faint).frame(width: 56, height: 34)
-                    Circle().fill(gold).frame(width: 44, height: 44)
+                    Circle().fill(faint).frame(width: 24, height: 24).padding(.trailing, 8)
+                    Circle().fill(faint).frame(width: 24, height: 24).padding(.trailing, 6)
+                    Circle().fill(orange).frame(width: 34, height: 34)
                 }
-                .frame(height: 48).padding(.top, 4)
-                // Kaizen 66 card
-                RoundedRectangle(cornerRadius: 22, style: .continuous).fill(card)
-                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(gold, lineWidth: 1))
+                .frame(height: 48).padding(.top, 2)
+                // progress ring card
+                RoundedRectangle(cornerRadius: 20, style: .continuous).fill(card)
                     .overlay(
-                        HStack(spacing: 14) {
-                            RoundedRectangle(cornerRadius: 14, style: .continuous).fill(block).frame(width: 60, height: 60)
-                            VStack(alignment: .leading, spacing: 9) {
-                                bar(96, 10, gold); bar(190, 16, block); bar(130, 12, faint)
-                            }
+                        HStack(spacing: 16) {
+                            Circle().stroke(block, lineWidth: 8).frame(width: 48, height: 48)
+                            VStack(alignment: .leading, spacing: 8) { bar(168, 18, block); bar(150, 12, faint) }
                             Spacer(minLength: 0)
-                        }.padding(.horizontal, 16)
+                        }.padding(.horizontal, 22)
                     )
-                    .frame(height: 100).padding(.top, 11)
-                // To-dos heading + list
-                HStack(spacing: 10) { bar(86, 22, block); bar(44, 15, faint) }.frame(height: 44).padding(.top, 28)
-                VStack(spacing: 0) {
-                    ForEach(0..<5, id: \.self) { i in
-                        HStack(spacing: 22) {
-                            bar(56, 12, block); bar(rowWidths[i], 15, block)
-                            Spacer(minLength: 0)
-                            Circle().fill(block).frame(width: 40, height: 40)
-                        }
-                        .frame(height: 52)
-                        .overlay(alignment: .bottom) { if i < 4 { line.frame(height: 1) } }
+                    .frame(height: 88).padding(.top, 8)
+                // Kaizen 66 card
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(LinearGradient(colors: [warm, card], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(warmLine, lineWidth: 1))
+                    .overlay(alignment: .topLeading) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            bar(108, 11, orange)
+                            HStack(spacing: 14) { Circle().stroke(block, lineWidth: 2).frame(width: 26, height: 26); bar(60, 16, block) }.padding(.top, 20)
+                            Capsule().fill(block).frame(height: 8).padding(.top, 18)
+                            bar(150, 10, faint).padding(.top, 10)
+                        }.padding(.horizontal, 17).padding(.top, 22)
                     }
-                }
-                .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 6)
-                .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(card))
-                .padding(.top, 18)
-                // Goals heading + card
-                HStack(spacing: 10) { bar(70, 22, block); bar(40, 15, faint) }.frame(height: 44).padding(.top, 22)
-                RoundedRectangle(cornerRadius: 22, style: .continuous).fill(card).frame(height: 137).padding(.top, 18)
+                    .frame(height: 148).padding(.top, 18)
+                section(rows: [110, 92], heading: 70).padding(.top, 26)
+                section(rows: [120], heading: 58).padding(.top, 26)
+                section(rows: [96, 104], heading: 72).padding(.top, 26)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
         }
         .accessibilityHidden(true)
+    }
+
+    private func section(rows: [CGFloat], heading: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            bar(heading, 20, block).frame(height: 30, alignment: .leading)
+            VStack(spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { i, w in
+                    HStack(spacing: 14) {
+                        Circle().stroke(block, lineWidth: 2).frame(width: 26, height: 26)
+                        bar(w, 15, block)
+                        Spacer(minLength: 0)
+                    }
+                    .frame(height: 52)
+                    .overlay(alignment: .bottom) { if i < rows.count - 1 { line.frame(height: 1).padding(.leading, 40) } }
+                }
+            }
+            .padding(.horizontal, 14)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(card))
+            .padding(.top, 10)
+        }
     }
 
     private func bar(_ w: CGFloat, _ h: CGFloat, _ c: Color) -> some View {
@@ -137,6 +153,56 @@ struct KaizenWeb: UIViewControllerRepresentable {
 
 /// One Kaizen screen (one web page) inside a tab's stack.
 @MainActor
+// Dec 3 · James: "make it so every time I open something, it overlays on top of [the tab bar] so it doesn't keep glitching in and out,
+// and so it doesn't have that extra space at the bottom for all of the little cards that pop up."
+// A page can't draw over Apple's tab bar (it's a native view on top of the page), so while a sheet or pop-up is open the
+// page shows a picture of the tab bar in the same spot, under the sheet and its dimming, and the real bar is hidden at once
+// underneath it (no fade). The swap is invisible because the picture is identical. While the picture stands in, the page's
+// bottom safe area is the phone's own (34 pt), not the phone's plus the tab bar's, so sheets lose the empty band at the bottom.
+final class KZWebView: WKWebView {
+    var hasBar = false          // a tab's main screen (the tab bar shows under it)
+    var deviceBottom = false {  // true while the bar picture stands in for the tab bar
+        didSet { if deviceBottom != oldValue { safeAreaInsetsDidChange(); setNeedsLayout() } }
+    }
+    override var safeAreaInsets: UIEdgeInsets {
+        var i = super.safeAreaInsets
+        if deviceBottom, let w = window { i.bottom = min(i.bottom, w.safeAreaInsets.bottom) }
+        return i
+    }
+    static let barShim = #"""
+(function(){
+if(window.__kzBar)return;
+var img=null,state='idle',seen=[],rect=null,frozen=false,tries=0;
+function el(){if(img&&img.isConnected)return img;img=document.createElement('img');img.id='kz-barshot';img.alt='';img.setAttribute('aria-hidden','true');img.style.cssText='position:fixed;display:none;pointer-events:none;margin:0;padding:0;border:0;max-width:none;max-height:none;transform:none;filter:none;opacity:1;box-shadow:none;background:transparent';return img;}
+function px(v){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:'+v;(document.body||document.documentElement).appendChild(d);var h=d.getBoundingClientRect().height;d.remove();return h;}
+function zi(e){var z=parseInt(getComputedStyle(e).zIndex,10);return isNaN(z)?0:z;}
+function hits(r){return rect&&r.width>0&&r.height>0&&r.top<rect.y+rect.h&&r.bottom>rect.y&&r.left<rect.x+rect.w&&r.right>rect.x;}
+function shown(e){if(!e.isConnected)return false;var s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.03;}
+function cands(){var out=[],H=innerHeight,W=innerWidth,b=document.body;if(!b)return out;var list=[].slice.call(b.children);[].forEach.call(b.children,function(c){[].push.apply(list,[].slice.call(c.children));});[].forEach.call(document.querySelectorAll('[role=dialog],[aria-modal=true]'),function(d){if(list.indexOf(d)<0)list.push(d);});
+list.forEach(function(e){if(e===img||e.id==='kz-splash')return;var s=getComputedStyle(e);if(s.position!=='fixed'||s.display==='none'||s.visibility==='hidden')return;var z=zi(e);if(z<1)return;var r=e.getBoundingClientRect();if(r.width<W*0.85)return;if(!(r.bottom>=H-1||hits(r)))return;out.push({e:e,z:z,r:r});});return out;}
+function before(a,b){if(a.z!==b.z)return a.z-b.z;return a.e.compareDocumentPosition(b.e)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;}
+function place(){var c=cands();c.forEach(function(x){if(hits(x.r)&&seen.indexOf(x.e)<0)seen.push(x.e);});var live=c.filter(function(x){return hits(x.r)||x.r.top<innerHeight;});var i=el();
+if(live.length){live.sort(before);var lo=live[0];i.style.zIndex=String(lo.z);if(i.nextSibling!==lo.e||i.parentNode!==lo.e.parentNode)lo.e.parentNode.insertBefore(i,lo.e);return true;}
+i.style.zIndex='59';if(!i.isConnected)(document.body||document.documentElement).appendChild(i);return false;}
+function pos(x,y,w,h){rect={x:x,y:y,w:w,h:h};var i=el();i.style.left=x+'px';i.style.top=y+'px';i.style.width=w+'px';i.style.height=h+'px';}
+function freeze(){if(frozen)return;var v=px('var(--tabh,0px)');document.documentElement.style.setProperty('--tabh',v+'px');frozen=true;}
+function thaw(){if(!frozen)return;document.documentElement.style.removeProperty('--tabh');frozen=false;}
+function raf(){return new Promise(function(r){requestAnimationFrame(function(){r();});});}
+window.__kzBar={
+prime:function(url){var i=el();if(i.getAttribute('src')!==url){i.src=url;try{i.decode().catch(function(){});}catch(e){}}if(!i.isConnected)(document.body||document.documentElement).appendChild(i);},
+envBottom:function(){return px('env(safe-area-inset-bottom,0px)');},
+open:function(x,y,w,h){var i=el();if(!i.getAttribute('src'))return Promise.resolve(false);state='open';seen=[];pos(x,y,w,h);freeze();place();i.style.display='block';tries=0;
+(function again(){if(state!=='open'||tries++>12)return;requestAnimationFrame(function(){if(state==='open'){place();again();}});})();
+var dec;try{dec=i.decode();}catch(e){dec=Promise.resolve();}
+return Promise.race([dec.catch(function(){}),new Promise(function(r){setTimeout(r,120);})]).then(raf).then(function(){return state==='open'&&i.complete&&i.naturalWidth>0;});},
+close:function(){if(state!=='open')return Promise.resolve(state==='closing');state='closing';var t0=Date.now();place();
+return new Promise(function(res){(function chk(){if(state!=='closing')return res(false);var busy=seen.some(function(e){return shown(e)&&hits(e.getBoundingClientRect());});if(!busy||Date.now()-t0>500)return res(true);requestAnimationFrame(chk);})();});},
+done:function(force){if(state!=='closing'&&!force)return false;state='idle';seen=[];if(img){img.style.display='none';}thaw();return true;}
+};
+})();
+"""#
+}
+
 final class KaizenPage: UIViewController {
     let web: WKWebView
     init(web: WKWebView) { self.web = web; super.init(nibName: nil, bundle: nil) }
@@ -162,8 +228,7 @@ final class KaizenPage: UIViewController {
         b.layer.shadowRadius = 6
         b.layer.shadowOffset = .zero
         b.accessibilityLabel = "Back"
-        b.addAction(UIAction { [weak self] _ in
-            UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.7)
+        b.addAction(UIAction { [weak self] _ in   // Dec 3: no haptic here (haptics only on check-offs)
             self?.navigationController?.popViewController(animated: true)
         }, for: .touchUpInside)
         view.addSubview(b)
@@ -190,11 +255,33 @@ final class KaizenPage: UIViewController {
 // real iOS push and the real edge swipe to go back. A new page is fully drawn before it slides in, so it never
 // shows half-built. When you change something, every screen you can't see quietly reloads so it's fresh.
 @MainActor
+/// Dec 4 · James: "add a smoother transition from page to page". Tab switches used to snap; now the new tab fades in
+/// with a small rise (0.22 s). Reduce Motion keeps just the fade.
+final class KaizenTabFade: NSObject, UIViewControllerAnimatedTransitioning {
+    func transitionDuration(using c: UIViewControllerContextTransitioning?) -> TimeInterval { 0.22 }
+    func animateTransition(using c: UIViewControllerContextTransitioning) {
+        guard let toVC = c.viewController(forKey: .to), let to = c.view(forKey: .to) else { c.completeTransition(true); return }
+        let from = c.view(forKey: .from)
+        to.frame = c.finalFrame(for: toVC)
+        to.alpha = 0
+        if !UIAccessibility.isReduceMotionEnabled { to.transform = CGAffineTransform(translationX: 0, y: 10) }
+        c.containerView.addSubview(to)
+        UIView.animate(withDuration: 0.22, delay: 0, options: [.curveEaseOut, .beginFromCurrentState]) {
+            to.alpha = 1; to.transform = .identity; from?.alpha = 0
+        } completion: { _ in
+            from?.alpha = 1; to.alpha = 1; to.transform = .identity
+            c.completeTransition(!c.transitionWasCancelled)
+        }
+    }
+}
+
 final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestureRecognizerDelegate, UINavigationControllerDelegate {
-    static let roots = ["", "pages/plan", "pages/profile", "pages/calendar", "pages/me"]
-    private var navs: [UINavigationController?] = Array(repeating: nil, count: 5)
+    // Dec 3 · James: Progress moved into Me (Hevy-style), so 4 tabs. Progress (pages/calendar) still opens as a pushed page.
+    // Dec 3 (later) · James: 3 tabs. "This week" and Goals moved to the top of Me; the Progress page still exists but has no tab.
+    static let roots = ["", "pages/plan", "pages/me"]
+    private var navs: [UINavigationController?] = Array(repeating: nil, count: KaizenTabs.roots.count)
     var current: Int { selectedIndex }
-    static let items: [(String, String)] = [("Today", "checkmark.circle"), ("Plan", "list.bullet.clipboard"), ("Growth", "mountain.2"), ("Progress", "chart.bar"), ("Me", "person.crop.circle")]
+    static let items: [(String, String)] = [("Today", "checkmark.circle"), ("Plan", "list.bullet.clipboard"), ("Me", "person.crop.circle")]
     private var dirty = Set<ObjectIdentifier>()
     private var refreshTask: Task<Void, Never>?
     private var pending: (page: KaizenPage, nav: UINavigationController)?
@@ -237,7 +324,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
             tabBar.standardAppearance = look
             tabBar.scrollEdgeAppearance = look
         }
-        let list = (0..<5).map { makeNav($0) }
+        let list = (0..<Self.roots.count).map { makeNav($0) }
         navs = list
         setViewControllers(list, animated: false)
         selectedIndex = 0
@@ -245,7 +332,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         // Build the other tabs in the background right after launch, one at a time, so the first tap on each is instant too
         Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 1_200_000_000)
-            for i in 1..<5 {
+            for i in 1..<Self.roots.count {
                 guard let self else { return }
                 if let w = self.rootWeb(i) { self.load(w, Self.rootURL(i)) }
                 self.prewarm(i)
@@ -276,7 +363,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     /// A tab you haven't opened yet draws itself once just off screen, so the first time you tap it there's no blank frame.
     private func prewarm(_ i: Int) {
         guard let n = navs[i], n !== selectedViewController, n.view.superview == nil else { return }
-        n.view.frame = view.bounds.offsetBy(dx: view.bounds.width + 40, dy: 0)
+        n.view.frame = view.bounds   // Dec 1: behind the visible tab, same insets as when it's shown
         view.insertSubview(n.view, at: 0)
         (n.viewControllers.first as? KaizenPage)?.attach()
         n.view.layoutIfNeeded()
@@ -300,10 +387,12 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         let h = tabBar.bounds.height
         let lift = view.bounds.height - tabBar.frame.maxY
         tabBar.transform = CGAffineTransform(translationX: 0, y: (h * (1 - barScale)) / 2 + lift * (1 - barScale) * 0.5).scaledBy(x: barScale, y: barScale)
+        if let n = selectedViewController as? UINavigationController, n.viewControllers.count == 1, n.transitionCoordinator == nil,
+           abs(tabBar.center.x - view.bounds.midX) > 0.5 { tabBar.center.x = view.bounds.midX }   // Dec 4: never left off-centre
     }
 
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
-        UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.7)
+        // Dec 3 · James: no haptic when tapping the tab bar (Today, Plan, Growth, Progress, Me)
         // Tapping the tab you're on: back to its main screen (iOS does that), or scroll to the top if you're already there
         if viewController === selectedViewController, let n = viewController as? UINavigationController, n.viewControllers.count == 1 {
             (n.topViewController as? KaizenPage)?.web.evaluateJavaScript("window.scrollTo({top:0,behavior:'smooth'})", completionHandler: nil)
@@ -355,8 +444,13 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         refreshIfStale(visibleWeb); settleOverlay()
     }
 
+    func tabBarController(_ tabBarController: UITabBarController, animationControllerForTransitionFrom fromVC: UIViewController, to toVC: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+        KaizenTabFade()
+    }
+
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         refreshIfStale(visibleWeb); settleOverlay()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.primeVisibleBar() }   // after the selection animation
     }
 
     private func makeWeb(tab: Int, pushed: Bool) -> WKWebView {
@@ -398,7 +492,9 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         }
         #endif
 
-        let web = WKWebView(frame: view.bounds, configuration: config)
+        if !pushed { config.userContentController.addUserScript(WKUserScript(source: KZWebView.barShim, injectionTime: .atDocumentStart, forMainFrameOnly: true)) }
+        let web = KZWebView(frame: view.bounds, configuration: config)
+        web.hasBar = !pushed
         web.isOpaque = true                       // Oct 22: solid background between pages, so nothing flashes through
         web.backgroundColor = kzBackground
         web.scrollView.backgroundColor = kzBackground
@@ -464,11 +560,13 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     // MARK: Prebuilt deeper pages (Oct 23)
     // Nov 14 (James: Plan/Growth slow or blank): only the goal screen is kept prebuilt; the rest load on demand. Fewer live
     // pages means iOS stops killing them for memory, and a check-off no longer reloads ten pages behind your back.
-    static let warmPaths = ["pages/goal"]
+    // Dec 3 · James: the Me dashboard tiles (Progress, Goals, Journal, Achievements) took "wayyy too long" to open: each one
+    // built its page from scratch on tap and waited for it to draw. They're prebuilt now too, like the goal screen.
+    static let warmPaths = ["pages/goal", "pages/profile", "pages/my-goals", "pages/journal", "pages/calendar?only=ms"]
     private var warm: [String: KaizenPage] = [:]
     private var switching = false   // a prebuilt goal screen is switching goals; ignore extra taps meanwhile
     private lazy var warmHost: UIView = {
-        let v = UIView(frame: view.bounds.offsetBy(dx: view.bounds.width + 40, dy: 0))
+        let v = UIView(frame: view.bounds)   // Dec 1: on screen (behind the tabs) so pages build with the real notch/home-bar insets; off screen they got none and jumped when swapped in
         v.isUserInteractionEnabled = false
         v.backgroundColor = kzBackground
         view.insertSubview(v, at: 0)
@@ -482,7 +580,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         let page = KaizenPage(web: web)
         page.hidesBottomBarWhenPushed = true
         page.showsBack = true
-        warmHost.frame = view.bounds.offsetBy(dx: view.bounds.width + 40, dy: 0)
+        warmHost.frame = view.bounds
         web.frame = warmHost.bounds
         warmHost.addSubview(web)
         warm[path] = page
@@ -498,14 +596,23 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
 
     private func push(_ url: URL, on n: UINavigationController, tab t: Int) {
         guard pending == nil, !switching, n.transitionCoordinator == nil else { return }   // double taps never open a page twice
-        let key = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        let goalID = key == "pages/goal" ? (URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "id" })?.value) : nil
-        let plain = url.fragment == nil && url.query == nil
+        let path0 = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let key = path0 == "pages/goal" || url.query == nil ? path0 : path0 + "?" + (url.query ?? "")
+        let goalID = path0 == "pages/goal" ? (URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "id" })?.value) : nil
+        let plain = url.fragment == nil && (url.query == nil || Self.warmPaths.contains(key))
         if (plain || goalID != nil), let page = warm.removeValue(forKey: key) {
             let w = page.web
             (w.navigationDelegate as? KaizenBridge)?.tab = t
             refill(key)
             let stale = dirty.remove(ObjectIdentifier(w)) != nil
+            if stale && goalID == nil {
+                // Dec 3: a prebuilt page with older data slides in at once and refreshes in place (it used to reload first and wait)
+                reloadQuietly(w)
+                w.evaluateJavaScript("window.scrollTo(0,0)", completionHandler: nil)
+                page.attach()
+                n.pushViewController(page, animated: true)
+                return
+            }
             if stale {
                 // something changed since it was built: reload it first, then slide it in when drawn
                 pending = (page, n)
@@ -565,6 +672,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         }
         // Oct 26: the screen you're looking at has finished drawing: the launch skeleton can fade out
         if let web, web === visibleWeb { NotificationCenter.default.post(name: .kzFirstPaint, object: nil) }
+        if let web, web === visibleWeb { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.primeVisibleBar() } }
         if let web, bufferReady(web) { return }; finishPush(web)
     }
 
@@ -582,7 +690,20 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     }
 
     func navigationController(_ n: UINavigationController, didShow vc: UIViewController, animated: Bool) {
-        if n === navs[current] { refreshIfStale((vc as? KaizenPage)?.web); settleOverlay() }
+        if n === navs[current] { refreshIfStale((vc as? KaizenPage)?.web); settleOverlay(); if n.viewControllers.count == 1 { recenterBar() } }
+    }
+    /// Dec 4 · James: back from a dashboard page (Goals, Journal...) the bar sat shifted left until another tab was tapped.
+    /// The bar slides back in while it's drawn at 88% (the scale transform), and UIKit lands its frame off-centre. Re-centre it.
+    func recenterBar() {
+        let fix = { [weak self] in
+            guard let self, #available(iOS 26.0, *) else { return }
+            let t = self.tabBar.transform
+            self.tabBar.transform = .identity
+            if abs(self.tabBar.center.x - self.view.bounds.midX) > 0.5 { self.tabBar.center.x = self.view.bounds.midX }
+            self.tabBar.transform = t
+            self.view.setNeedsLayout()
+        }
+        fix(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { fix() }
     }
 
     /// Something you did on the screen you're looking at changed your saved data: every other screen reloads quietly.
@@ -601,17 +722,109 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     func settleOverlay() {
         if let o = overlayWeb, o === visibleWeb { return }
         overlayWeb = nil
+        if let kw = barWeb {   // the screen holding the bar picture isn't on screen any more: real bar back now
+            tabBar.isUserInteractionEnabled = true
+            restoreBar(kw)
+            kw.evaluateJavaScript("window.__kzBar&&window.__kzBar.done(true)", completionHandler: nil)
+            return
+        }
         if !tabBar.isUserInteractionEnabled || tabBar.alpha < 1 { applyOverlay(false, web: visibleWeb) }
     }
     private func applyOverlay(_ open: Bool, web: WKWebView?) {
-        tabBar.isUserInteractionEnabled = !open
+        // Dec 4: the bar no longer toggles isUserInteractionEnabled (alpha 0 already blocks taps). Cutting it mid-touch could
+        // leave iOS 26's glass bar stuck part-way through its drag, shifted to the left until another tab was tapped (James).
+        if !tabBar.isUserInteractionEnabled { tabBar.isUserInteractionEnabled = true }
         // Oct 27: the native back arrow sat on top of sheets (over "Edit goal"); it steps aside with the tab bar
         let back = (navs[current]?.viewControllers.compactMap { $0 as? KaizenPage }.first { $0.web === web })?.backBtn
         back?.isUserInteractionEnabled = !open
-        // Oct 28 (James's screen recording): a sheet slides up over the tab bar's spot at once, so the tab bar has to be gone
-        // almost at once too (it sat on top of the notes sheet for the first frames); coming back keeps the gentle fade
-        let opts: UIView.AnimationOptions = open ? [.beginFromCurrentState, .allowUserInteraction, .curveEaseOut] : [.beginFromCurrentState, .allowUserInteraction]
-        UIView.animate(withDuration: open ? 0.08 : 0.22, delay: 0, options: opts) { self.tabBar.alpha = open ? 0 : 1; back?.alpha = open ? 0 : 1 }
+        UIView.animate(withDuration: open ? 0.08 : 0.22, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) { back?.alpha = open ? 0 : 1 }
+        if open {
+            // Dec 3: on a tab's main screen the sheet covers a picture of the bar (see KZWebView); elsewhere the bar isn't showing anyway
+            if let kw = web as? KZWebView, kw.hasBar, barShowing(), let url = barShot() {
+                barWeb = kw
+                let r = tabBar.convert(tabBar.bounds, to: kw)
+                primeBar(kw, url)
+                kw.callAsyncJavaScript("return await (window.__kzBar ? window.__kzBar.open(x, y, w, h) : false);",
+                                       arguments: ["x": Double(r.minX), "y": Double(r.minY), "w": Double(r.width), "h": Double(r.height)],
+                                       in: nil, in: .page) { [weak self, weak kw] res in
+                    guard let self, let kw, self.overlayWeb === kw else { return }
+                    if case .success(let v) = res, (v as? Bool) == true || (v as? NSNumber)?.boolValue == true {
+                        self.tabBar.alpha = 0          // the picture is on screen in the same spot: no fade, no flicker
+                        kw.deviceBottom = true
+                        #if DEBUG
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak kw] in
+                            kw?.evaluateJavaScript("window.__kzBar ? window.__kzBar.envBottom() : -1") { v, _ in print("KZBAR open ok, page bottom safe area now:", v ?? "nil", "web:", kw?.safeAreaInsets.bottom ?? -1) }
+                        }
+                        #endif
+                    } else {
+                        self.barWeb = nil
+                        UIView.animate(withDuration: 0.08) { self.tabBar.alpha = 0 }
+                    }
+                }
+            } else if !(barWeb != nil && barWeb === web) {
+                UIView.animate(withDuration: 0.08, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction, .curveEaseOut]) { self.tabBar.alpha = 0 }
+            }
+        } else if let kw = barWeb {
+            // wait until the sheet has slid away (the page says when), then swap the real bar back in under the identical picture
+            kw.callAsyncJavaScript("return await (window.__kzBar ? window.__kzBar.close() : true);", arguments: [:], in: nil, in: .page) { [weak self, weak kw] _ in
+                guard let self else { return }
+                if let kw, self.overlayWeb === kw { return }   // another sheet opened meanwhile: keep the picture up
+                self.restoreBar(kw)
+            }
+        } else {
+            UIView.animate(withDuration: 0.22, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) { self.tabBar.alpha = 1 }
+            settleBarLayout()
+        }
+    }
+    /// Dec 4: puts the bar back where it belongs after a sheet (James saw it stuck a little to the left until he tapped a tab).
+    private func settleBarLayout() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard let self, self.tabBar.alpha > 0.98 else { return }
+            self.tabBar.setNeedsLayout(); self.tabBar.layoutIfNeeded()
+        }
+    }
+    private weak var barWeb: KZWebView?
+    private func restoreBar(_ kw: KZWebView?) {
+        if barWeb === kw { barWeb = nil }
+        kw?.deviceBottom = false
+        tabBar.alpha = 1
+        settleBarLayout()
+        // the page keeps the tab-bar room it had until its safe area is back, then lets go of the picture
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak kw] in
+            kw?.evaluateJavaScript("window.__kzBar&&window.__kzBar.done()", completionHandler: nil)
+        }
+    }
+    private func barShowing() -> Bool {
+        tabBar.window != nil && !tabBar.isHidden && tabBar.alpha > 0.98 && tabBar.frame.minY < view.bounds.height - 1
+    }
+    private var shotKey = "", shotURL = ""
+    private var primedKey: [ObjectIdentifier: String] = [:]
+    /// A picture of the tab bar as it looks right now (cached until the selected tab or its size changes).
+    private func barShot() -> String? {
+        guard barShowing() else { return shotURL.isEmpty ? nil : shotURL }
+        let key = "\(selectedIndex)|\(tabBar.bounds.size)|\(traitCollection.userInterfaceStyle.rawValue)"
+        if key == shotKey, !shotURL.isEmpty { return shotURL }
+        let fmt = UIGraphicsImageRendererFormat()
+        fmt.opaque = false
+        fmt.scale = view.window?.screen.scale ?? 3
+        let img = UIGraphicsImageRenderer(bounds: tabBar.bounds, format: fmt).image { _ in
+            _ = tabBar.drawHierarchy(in: tabBar.bounds, afterScreenUpdates: false)
+        }
+        guard let data = img.pngData() else { return nil }
+        shotKey = key
+        shotURL = "data:image/png;base64," + data.base64EncodedString()
+        return shotURL
+    }
+    private func primeBar(_ kw: KZWebView, _ url: String) {
+        let id = ObjectIdentifier(kw)
+        guard primedKey[id] != shotKey else { return }
+        primedKey[id] = shotKey
+        kw.callAsyncJavaScript("if (window.__kzBar) window.__kzBar.prime(u);", arguments: ["u": url], in: nil, in: .page, completionHandler: nil)
+    }
+    /// Hands the visible tab screen the bar picture ahead of time, so it's ready the moment a sheet opens.
+    func primeVisibleBar() {
+        guard let kw = visibleWeb as? KZWebView, kw.hasBar, overlayWeb == nil, barWeb == nil, let url = barShot() else { return }
+        primeBar(kw, url)
     }
 
     func changed(from web: WKWebView?) {
@@ -621,14 +834,14 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         refreshTask = Task { @MainActor [weak self] in
             // Oct 27 t11: wait until the check-off animation and haptics have fully finished (and any quick
             // follow-up taps), so rebuilding hidden screens never competes with the one you're using
-            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            try? await Task.sleep(nanoseconds: 2_000_000_000)   // Dec 1: was 1.2 s; rebuilding hidden tabs while you're still tapping made the app feel slow
             guard let self, !Task.isCancelled else { return }
             let seen = self.visibleWeb
             // Nov 14: only the 5 tab screens are refreshed ahead of time (a prebuilt deeper page refreshes when it's opened),
             // spaced out so the screen you're using never stutters
-            for w in (0..<5).compactMap({ self.rootWeb($0) }) where w !== seen && self.dirty.remove(ObjectIdentifier(w)) != nil {
+            for w in (0..<Self.roots.count).compactMap({ self.rootWeb($0) }) where w !== seen && self.dirty.remove(ObjectIdentifier(w)) != nil {
                 self.reloadQuietly(w)
-                try? await Task.sleep(nanoseconds: 450_000_000)   // one screen at a time, so the one you're on stays smooth
+                try? await Task.sleep(nanoseconds: 700_000_000)   // one screen at a time, so the one you're on stays smooth
                 if Task.isCancelled { return }
             }
         }
@@ -644,7 +857,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     private func reloadQuietly(_ w: WKWebView) {
         // Oct 25 v: a tab's main screen is rebuilt off screen and swapped in once it's fully drawn, so switching tabs
         // quickly never lands on a half-loaded page (James: "the add task thing isn't there / didn't load in quick enough")
-        if let i = (0..<5).first(where: { rootWeb($0) === w }), navs[i]?.viewControllers.count == 1 { rebuild(i); return }
+        if let i = (0..<Self.roots.count).first(where: { rootWeb($0) === w }), navs[i]?.viewControllers.count == 1 { rebuild(i); return }
         // no slide-in animation on a quiet reload
         drawn.remove(ObjectIdentifier(w))
         w.evaluateJavaScript("try{sessionStorage.removeItem('kz_vtdir')}catch(e){}") { _, _ in w.reload() }
@@ -658,7 +871,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         if buffers[i] != nil { rebuffer.insert(i); return }   // one fresh copy at a time; again once it lands
         let web = makeWeb(tab: i, pushed: false)
         let page = KaizenPage(web: web)
-        warmHost.frame = view.bounds.offsetBy(dx: view.bounds.width + 40, dy: 0)
+        warmHost.frame = view.bounds
         web.frame = warmHost.bounds
         warmHost.addSubview(web)
         buffers[i] = page
@@ -728,6 +941,7 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
 
 @MainActor
 final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate, UNUserNotificationCenterDelegate {
+    static var lastChk = Date.distantPast   // Dec 3: when a check-off was last pressed
     weak var web: WKWebView?
     weak var tabs: KaizenTabs?
     var tab = 0
@@ -788,6 +1002,10 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
       var def = function (name, value) { try { Object.defineProperty(Navigator.prototype, name, { configurable: true, value: value }); } catch (e) {} };
       try { Object.defineProperty(Navigator.prototype, 'standalone', { configurable: true, get: function () { return true; } }); } catch (e) {}
       def('vibrate', function (p) { post({ type: 'haptic', n: Array.isArray(p) ? p.length : 1 }); return true; });
+      // Dec 3 · James: haptics only on check-offs. Pressing a check-off control lets the next haptic through; nothing else does.
+      var CHK = '.kzt-ck, .kz-tcheck, .kz-check, [data-kz-done], [data-tdo], [data-kzmo-day], [data-q-clean]';
+      var chk = function (e) { try { var t = e.target; if (t && t.closest && t.closest(CHK)) post({ type: 'chk' }); } catch (er) {} };
+      document.addEventListener('pointerdown', chk, true); document.addEventListener('click', chk, true);
       var toB64 = function (blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1] || ''); }; r.onerror = rej; r.readAsDataURL(blob); }); };
       var sendFile = function (blob, name, text) { return toB64(blob).then(function (d) { post({ type: 'file', name: name || 'kaizen-file', data: d, text: text || '' }); }); };
       def('canShare', function (d) { return !!d; });
@@ -818,7 +1036,7 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
       // Oct 22 (live tabs): a real change you made (right after a tap) tells the app, so the other tabs refresh
       var touched = 0, dt = 0; ['touchend', 'click', 'keyup', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { touched = Date.now(); }, true); });
       var dirty = function () { if (dt || Date.now() - touched > 4000) return; dt = setTimeout(function () { dt = 0; post({ type: 'dirty' }); }, 250); };
-      try { var SP = Storage.prototype; ['setItem', 'removeItem', 'clear'].forEach(function (m) { var f = SP[m]; SP[m] = function (k, v) { var ls = false, before = null; try { ls = this === window.localStorage; if (ls && m === 'setItem') before = this.getItem(k); } catch (e) {} var r = f.apply(this, arguments); try { if (ls) { soon(); if (m !== 'setItem' || (/^kz_/.test(String(k)) && before !== String(v))) dirty(); } } catch (e) {} return r; }; }); } catch (e) {}
+      try { var SP = Storage.prototype; ['setItem', 'removeItem', 'clear'].forEach(function (m) { var f = SP[m]; SP[m] = function (k, v) { var ls = false, before = null; try { ls = this === window.localStorage; if (ls && m === 'setItem') before = this.getItem(k); } catch (e) {} var r = f.apply(this, arguments); try { if (ls) { soon(); if (m !== 'setItem' || (/^kz_/.test(String(k)) && !/^kz_(visit|climbseen|summitseen|shieldseen|weekseen|quoteseen|qseen|rateprompt|uxremcard|remasked|lastBackup|installx|installed|terms)$/.test(String(k)) && before !== String(v))) dirty(); } } catch (e) {} return r; }; }); } catch (e) {}
       document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
       window.addEventListener('pagehide', flush);
       var demo = function () { try { return localStorage.getItem('kzdemo_on') === '1'; } catch (e) { return false; } };
@@ -862,11 +1080,14 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme?.lowercased() == "kaizen" else { return }
         guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
         switch type {
-        case "tick":   // every button press: a light tap
-            UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.7)
+        case "tick":   // Dec 3: no more tap on every button press (haptics only on check-offs)
+            break
+        case "chk":    // a check-off control was pressed
+            KaizenBridge.lastChk = Date()
         case "buzz":   // Oct 30: the timer's alarm, "Buzz only" or with sound. The phone's real vibration, stronger than a tap.
             AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
         case "haptic":
+            guard Date().timeIntervalSince(KaizenBridge.lastChk) < 2.5 else { return }   // Dec 3: only check-offs buzz
             if (body["n"] as? Int ?? 1) > 1 {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             } else {
@@ -954,7 +1175,8 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             // To-dos with a set time: the page sends every upcoming reminder; the phone keeps exactly those
             let items = body["items"] as? [[String: Any]] ?? []
             let ask = body["ask"] as? Bool ?? false
-            KaizenTodoReminders.sync(items, ask: ask) { [weak self, weak wv = message.webView] ok in
+            let keepTimer = body["tm"] == nil   // Dec 4: only pages with the timer (they send tm) may change its "Time's up"
+            KaizenTodoReminders.sync(items, ask: ask, keepTimer: keepTimer) { [weak self, weak wv = message.webView] ok in
                 if ask && !ok { self?.notificationsOff() }
                 KaizenNotify.report(to: wv)
             }
@@ -1048,6 +1270,9 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             let name = (result as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "your tree"
             KaizenReminders.enable(hour: hour, minute: minute, evening: evening, treeName: name) { granted in
                 self?.confirmReminders(granted: granted, hour: hour, minute: minute, evening: evening)
+                // Dec 4: hand over to the current reminders (they list what's left and stop once you're done); syncing them
+                // switches the old morning/8 PM pair off, so there are never doubles
+                if granted { self?.web?.evaluateJavaScript("window.KZ&&KZ.notifySync&&KZ.notifySync(true);0", completionHandler: nil) }
             }
         }
         return true
@@ -1157,7 +1382,7 @@ enum KaizenReminders {
         let skip = store.string(forKey: "kz.rem.skip") ?? ""
         Task { @MainActor in
             let pending = await center.pendingNotificationRequests()
-            let old = pending.map(\.identifier).filter { $0.hasPrefix("kz-") }
+            let old = pending.map(\.identifier).filter { $0.hasPrefix("kz-am-") || $0.hasPrefix("kz-eve-") }   // Dec 4: was "kz-", which also deleted the trial reminder ("kz-trial")
             center.removePendingNotificationRequests(withIdentifiers: old)
             let cal = Calendar.current, now = Date()
             // Oct 23 (Phase 3): never more than two a day. These are planned every time Kaizen opens, so "offset" is also
@@ -1174,10 +1399,10 @@ enum KaizenReminders {
                     continue
                 }
                 add(center, id: "kz-am-\(key)", day: day, hour: hour, minute: minute, now: now,
-                    title: "Plan today", body: "Check today's goals. Every check-off climbs 131 ft.")
+                    title: "Plan today", body: "Check today's goals. One small step at a time.")
                 if evening && key != skip {
                     add(center, id: "kz-eve-\(key)", day: day, hour: 20, minute: 0, now: now,
-                        title: "Goals left today", body: "There's still time. One check-off climbs 131 ft.")
+                        title: "Goals left today", body: "There's still time. One small step still counts.")
                 }
             }
         }
@@ -1402,7 +1627,7 @@ extension KaizenNotify {
 }
 
 enum KaizenTodoReminders {
-    static func sync(_ items: [[String: Any]], ask: Bool, done: @escaping (Bool) -> Void) {
+    static func sync(_ items: [[String: Any]], ask: Bool, keepTimer: Bool = false, done: @escaping (Bool) -> Void) {
         Task { @MainActor in
             let center = UNUserNotificationCenter.current()
             var settings = await center.notificationSettings()
@@ -1412,7 +1637,7 @@ enum KaizenTodoReminders {
             }
             let ok = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
             let pending = await center.pendingNotificationRequests()
-            center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix("kzt-") })
+            center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix("kzt-") && !(keepTimer && $0 == "kzt-timer") })
             if ok {
                 let now = Date().timeIntervalSince1970
                 for item in items.prefix(60) {

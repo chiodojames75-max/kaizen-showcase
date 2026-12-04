@@ -1128,7 +1128,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
     b.classList.toggle('on', done); b.setAttribute('aria-pressed', String(done)); b.setAttribute('aria-label', (done ? 'Done. Tap to undo: ' : 'Check off: ') + (g.step || g.name));
     climbPaint(g);
     $('[data-w="fnext"]').hidden = !done; $('[data-w="flater"]').hidden = done;
-    wf('fmsg').textContent = done ? '+' + ((K.MTN && K.MTN.STEP) || 131).toLocaleString('en-US') + ' ft · Day 1. You’re on the mountain.' : '';
+    wf('fmsg').textContent = done ? 'Day 1. You’re on the mountain.' : '';
     wf('fsub').textContent = done ? 'That’s day 1. Small steps like this, every day, are the whole idea.' : (g.name + ' is your first mountain. Check off today’s step and take your first step up.');
   }
   // Nov 3 · the first goal's own mountain: its photo and its real trail (K.mtnScene, the same one Growth draws, flag on the summit)
@@ -1139,7 +1139,7 @@ html.kz-vt #kz-main { animation: kzTabFade 120ms ease-out backwards; }
     var pic = sc ? sc.pic.replace('_sm.webp', '.webp') : (o && o.big) || '/art/mtn/h1.webp';
     var sig = pic + '|' + (o ? o.done : 0) + '|' + W + 'x' + H; if (box.__sig === sig) return; box.__sig = sig;
     box.innerHTML = '<img class="kzob-pic" alt="" src="' + pic + '" style="object-position:50% ' + (sc ? sc.py : 40) + '%">' + (sc ? '<div class="kzob-rt">' + sc.html + '</div>' : '') +
-      '<span class="kzob-ft">' + (o && o.done ? '+' + (o.feet || 131).toLocaleString('en-US') + ' ft' : 'Day 0 of 66 · 0 ft') + '</span>';
+      '<span class="kzob-ft">' + (o && o.done ? 'Day 1' : 'Day 0 of 66') + '</span>';
   }
   function checkFirst() {
     var g = firstGoal; if (!g) return; var tk = K.key(K.today());

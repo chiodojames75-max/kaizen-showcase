@@ -52,9 +52,9 @@
     try { if (g && K.goalStats) st = K.goalStats(g); } catch (e) {}
     var n = Math.min(66, st.done);
     var ft = null; try { ft = K.goalFt ? K.goalFt(g || gid) : null; } catch (e) {} if (ft == null) ft = st.done * 131;
-    return '<div class="kzgv" aria-label="' + st.done + ' days done, ' + ft.toLocaleString() + ' feet climbed">' +
+    return '<div class="kzgv" aria-label="' + st.done + ' days done">' +
       '<div class="kzgv-t kzgv-66">' + ring(st.done) + '<span class="kzgv-in"><b>' + n + '</b><small>/66</small></span><em>to a habit</em></div>' +
-      '<div class="kzgv-t kzgv-st' + (ft ? ' hot' : '') + '"><b>' + ft.toLocaleString() + '</b><em>ft climbed</em></div>' +
+      '<div class="kzgv-t kzgv-st' + (st.streak ? ' hot' : '') + '"><b>' + (st.streak || 0) + '</b><em>in a row</em></div>' +
       '<div class="kzgv-t"><b class="big">' + st.done + '</b><em>' + (st.done === 1 ? 'day done' : 'days done') + '</em></div>' +
       '</div><div class="kzgv-14" aria-label="Last 14 days">' + days14(gid) + '</div>';
   }

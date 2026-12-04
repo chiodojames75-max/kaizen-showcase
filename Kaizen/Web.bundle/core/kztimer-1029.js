@@ -30,7 +30,7 @@
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);

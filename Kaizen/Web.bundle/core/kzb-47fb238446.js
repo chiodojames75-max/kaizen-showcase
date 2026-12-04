@@ -981,7 +981,7 @@
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.', sound: s.alert !== 'buzz' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);
@@ -2842,11 +2842,11 @@
     if (o.kind === 'climb') {
       var eb = o.mountain > 1 ? (o.mountain === SEVEN ? 'EVEREST · MOUNTAIN 7 OF 7' : 'SEVEN SUMMITS · MOUNTAIN ' + o.mountain + ' OF 7') : (o.run ? (o.day ? 'KAIZEN 66 · DAY ' + o.day + ' OF 66' : 'KAIZEN 66 · STARTS SOON') : o.within ? 'DAY ' + o.within + ' OF 66' : 'AT THE BASE · THE TOP IS DAY 66');
       if (o.earned && !o.climbing) eb = 'HABIT EARNED' + (o.summitAt ? ' · ' + fmtDay(o.summitAt).toUpperCase() : '');
-      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + (o.mountain > 1 ? esc(o.totalFt) : esc(o.ft)) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
+      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + esc((o.within || 0) + ((o.within || 0) === 1 ? ' day' : ' days')) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
       var svgc = climbSvg(o, W, H); h = '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="' + esc('The mountain for ' + o.name) + '" style="object-position:50% ' + o.py + '%"><div class="kzmx-tg"></div><div class="kzmx-bg2"></div>' + svgc;
       var lm = lastMiss(o);
       foot = stats(o.atTop ? [[num(o.total), 'CHECK-OFFS'], [ft(o.total).replace(' ft', ''), 'FEET IN TOTAL'], [o.mountain > 1 ? o.mountain + ' of 7' : '1st', 'MOUNTAIN', 'gold']]
-        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], ['+131 ft', 'EACH CHECK-OFF']]);
+        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], [plural(o.within || 0, 'day'), 'DONE']]);
       if (lm && !o.atTop) foot += '<div class="kzmx-miss" role="note"><img src="' + ART + 'fog_sm.webp" alt=""><span><b>You missed ' + esc(lm.label === 'yesterday' ? 'yesterday' : lm.label) + '. You lost nothing.</b><em>Missing a day never sends you back down.</em></span></div>';
       if (o.earned && !o.climbing && o.choice !== 'stop') foot += '<button type="button" class="kzmx-cta" data-kzmx-summit="' + esc(o.id) + '">Choose: keep climbing or stop here</button>';
       if (o.seven) foot += '<p class="kzmx-note gold">All Seven Summits. 462 check-offs.</p>';
@@ -3178,7 +3178,7 @@
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],
@@ -3475,7 +3475,7 @@
     })();
     function go() {
       var s = sc(); s.classList.add('kzfx-run');
-      var ft = document.createElement('span'); ft.className = 'kzfx-ft'; ft.textContent = '+' + STEP + ' ft'; ft.setAttribute('aria-hidden', 'true'); s.appendChild(ft);
+      var ft = document.createElement('span'); ft.className = 'kzfx-ft'; ft.textContent = '+1 day'; ft.setAttribute('aria-hidden', 'true'); s.appendChild(ft);
       var st0 = pathOf().getPointAtLength(L0), Z = 1, zin = now(); cam.ox = st0.x; cam.oy = st0.y;
       [].forEach.call(s.querySelectorAll('.kzmx-puck, .kzmx-lab.you'), function (q) { q.__live = 1; q.__lx = st0.x; q.__ly = st0.y; });
       (function zoomIn() { var u = Math.min(1, (now() - zin) / 550); Z = 1 + (ZK - 1) * ease.inOut(u); cam.k = Z; camApply(); setNum(n0); if (u < 1) requestAnimationFrame(zoomIn); else { t0 = now(); frame(); } })();
@@ -3791,7 +3791,7 @@
       var m = /Day\s+(\d+)/i.exec(sub), ft = /([\d,]+)\s*ft/i.exec(sub);
       if (!h) { h = D.createElement('a'); h.className = 'kzv1-hero'; car.insertAdjacentElement('beforebegin', h); }
       h.setAttribute('href', '/pages/goal?id=' + encodeURIComponent(L)); h.setAttribute('aria-label', name + ', your Kaizen 66. ' + sub);
-      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + (ft ? '<em>' + ft[1] + ' ft climbed</em>' : '') + '</span>';
+      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + '' + '</span>';
       h.setAttribute('data-sig', sig);
     }
     hide(car, true);
@@ -3866,3 +3866,261 @@
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzmonth-1130.js ==== */
+;try {
+/* Nov 30 · James: "make it so you can scroll through the different months" + he forgot to log Nov 25-28 and wants to fix it.
+   Goal page "Every day": one month at a time (‹ › and swipe), and tapping a past day marks it done or not done, with Undo.
+   Uses the same done data as Today (kz done[goalId][day] = 1), so streaks, Kaizen 66 and Progress all follow. */
+(function () {
+  var K = window.KZ; if (!K || K.__kzmo) return; K.__kzmo = 1;
+  var Q = ':not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)';
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var css = '.kzmo-head' + Q + '{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:360px;margin:2px auto 6px}' +
+    '.kzmo-head b' + Q + '{font:600 17px/1.2 var(--kz-sans);color:#fff;letter-spacing:-.2px}' +
+    '.kzmo-nav' + Q + '{width:44px;height:44px;border-radius:22px;border:0;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}' +
+    '.kzmo-nav svg' + Q + '{width:18px;height:18px}' +
+    '.kzmo-nav:disabled' + Q + '{opacity:.25}' +
+    '.kzmo-nav:active' + Q + '{background:#2C2C2E}' +
+    '.kzmo .kz-g1dot.kzmo-out i' + Q + '{background:transparent!important;box-shadow:none!important}' +
+    '.kzmo .kz-g1dot.kzmo-fut i' + Q + '{background:transparent!important;box-shadow:inset 0 0 0 1.5px #2C2C2E!important}' +
+    '.kzmo .kz-g1dot.kzmo-out,.kzmo .kz-g1dot.kzmo-fut' + Q + '{pointer-events:none}' +
+    '.kzmo-hint' + Q + '{font:400 13px/1.3 var(--kz-sans);color:#8E8E93;text-align:center;margin:6px 0 0}' +
+    '.kzmo-toast' + Q + '{position:fixed;left:16px;right:16px;bottom:calc(var(--tabh, env(safe-area-inset-bottom, 0px)) + 12px);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:#1C1C1E;color:#fff;font:400 15px/1.3 var(--kz-sans);box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .2s}' +
+    '.kzmo-toast button' + Q + '{border:0;background:none;color:#FF9F0A;font:600 15px/1 var(--kz-sans);padding:6px 2px}';
+  var st0 = document.createElement('style'); st0.textContent = css; (document.head || document.documentElement).appendChild(st0);
+  var gid = function () { var m = location.search.match(/[?&]id=([^&#]+)/); return m ? decodeURIComponent(m[1]) : ''; };
+  var tk = function () { return K.key(K.today()); };
+  var view = {}; // goal id -> 'YYYY-MM'
+  var ym = function (k) { return k.slice(0, 7); };
+  var shift = function (m, n) { var d = new Date(m + '-15T12:00:00'); d.setMonth(d.getMonth() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); };
+  var post = function (m) { try { window.webkit.messageHandlers.kaizen.postMessage(m); } catch (e) {} };
+  function goal(id) { var a = K.goals().filter(function (g) { return g.id === id; })[0]; if (a) return a; return (K.archived ? K.archived() : []).filter(function (g) { return g.id === id; })[0]; }
+  function from(st) { return st.first && st.first < st.since ? st.first : st.since; }
+  function status(k, st, t) { return st.set[k] ? 'full' : (st.rest && st.rest[k]) ? 'rest' : (k < t && st.first && k > st.first) ? 'setback' : k === t ? 'today' : 'none'; }
+  var CH = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; };
+  function build() {
+    var box = document.querySelector('.kz-g1hist .kz-g1dots'); if (!box || box.__kzmo) return;
+    var id = gid(), g = id && goal(id); if (!g) return;
+    var st = K.goalStats(g), t = tk(), f = from(st) || t, first = ym(f), last = ym(t);
+    var m = view[id] || last; if (m > last) m = last; if (m < first) m = first; view[id] = m;
+    var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1, n = new Date(y, mo + 1, 0).getDate(), lead = new Date(y, mo, 1).getDay();
+    var h = ['S','M','T','W','T','F','S'].map(function (w) { return '<span class="kz-1b-wd" aria-hidden="true">' + w + '</span>'; }).join('');
+    for (var i = 0; i < lead; i++) h += '<span class="kz-1b-pad" aria-hidden="true"></span>';
+    for (var d = 1; d <= n; d++) {
+      var k = m + '-' + ('0' + d).slice(-2), dt = new Date(y, mo, d), lab = DAY[dt.getDay()] + ', ' + MS[mo] + ' ' + d;
+      if (k > t) { h += '<span class="kz-g1dot kzmo-fut" aria-hidden="true"><i></i></span>'; continue; }
+      if (k < f) { h += '<span class="kz-g1dot kzmo-out" aria-hidden="true"><i></i></span>'; continue; }
+      var s = status(k, st, t);
+      h += '<button type="button" class="kz-g1dot ' + s + '" data-kzmo-day="' + k + '" aria-label="' + lab + ': ' + (st.set[k] ? 'done. Tap to mark not done' : 'not done. Tap to mark done') + '"><i></i></button>';
+    }
+    box.innerHTML = h; box.__kzmo = 1; box.classList.add('kz-1b-weeks', 'kzmo');
+    var hist = box.closest('.kz-g1hist'), head = hist.querySelector('.kzmo-head');
+    if (!head) { head = document.createElement('div'); head.className = 'kzmo-head'; box.parentNode.insertBefore(head, box); }
+    head.innerHTML = '<button type="button" class="kzmo-nav" data-kzmo-nav="-1" aria-label="Previous month"' + (m <= first ? ' disabled' : '') + '>' + CH(-1) + '</button><b>' + MON[mo] + ' ' + y + '</b><button type="button" class="kzmo-nav" data-kzmo-nav="1" aria-label="Next month"' + (m >= last ? ' disabled' : '') + '>' + CH(1) + '</button>';
+    if (!hist.querySelector('.kzmo-hint')) { var p = document.createElement('p'); p.className = 'kzmo-hint'; p.textContent = 'Tap a past day to mark it done or not done.'; box.parentNode.insertBefore(p, box.nextSibling); }
+  }
+  function redraw() { var box = document.querySelector('.kz-g1hist .kz-g1dots'); if (box) box.__kzmo = 0; build(); }
+  function go(n) { var id = gid(); if (!id) return; var cur = view[id] || ym(tk()); view[id] = shift(cur, n); redraw(); post({ type: 'haptic', n: 1 }); }
+  var toastT;
+  function toast(msg, undo) {
+    var el = document.querySelector('.kzmo-toast'); if (el) el.remove();
+    el = document.createElement('div'); el.className = 'kzmo-toast'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span></span><button type="button">Undo</button>'; el.firstChild.textContent = msg;
+    el.lastChild.onclick = function () { el.remove(); undo(); };
+    document.body.appendChild(el); clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 250); }, 4000);
+  }
+  function setDay(id, k, on) {
+    if (k === tk()) { if (!!(K.isDone && K.isDone(id)) !== on) K.toggleDone(id); }
+    else { var d = K.get('done', {}) || {}; d[id] = d[id] || {}; if (on) d[id][k] = 1; else delete d[id][k]; K.set('done', d); if (K.updateStreak) K.updateStreak(); }
+    try { document.dispatchEvent(new CustomEvent('kz:changed')); } catch (e) {}
+    redraw();
+  }
+  document.addEventListener('click', function (e) {
+    var nb = e.target.closest('[data-kzmo-nav]'); if (nb) { e.preventDefault(); if (!nb.disabled) go(+nb.getAttribute('data-kzmo-nav')); return; }
+    var b = e.target.closest('[data-kzmo-day]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    var id = gid(), k = b.getAttribute('data-kzmo-day'), was = !!(((K.get('done', {}) || {})[id] || {})[k]);
+    setDay(id, k, !was); post({ type: 'haptic', n: was ? 1 : 2 });
+    var dt = new Date(k + 'T12:00:00'), lab = DAY[dt.getDay()] + ', ' + MS[dt.getMonth()] + ' ' + dt.getDate();
+    toast(lab + (was ? ' marked not done' : ' marked done'), function () { setDay(id, k, was); });
+  }, true);
+  var sx = null, sy = 0;
+  document.addEventListener('touchstart', function (e) { var b = e.target.closest('.kzmo'); sx = b ? e.touches[0].clientX : null; sy = b ? e.touches[0].clientY : 0; }, { passive: true });
+  document.addEventListener('touchend', function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { var nb = document.querySelector('[data-kzmo-nav="' + (dx < 0 ? 1 : -1) + '"]'); if (nb && !nb.disabled) go(dx < 0 ? 1 : -1); } }, { passive: true });
+  new MutationObserver(function () { build(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', build);
+})();
+
+} catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzgoalclean-1203.js ==== */
+;try {
+/* Dec 3 · James: "fix these pages to match the current app". The goal page drops the mountain scene and its uppercase
+   gold labels. In its place: one progress card like the Me tab (days done, a 66-day bar, current and best streak,
+   this week's dots). Section titles are plain white headings, done days are orange. Nothing about the data changed. */
+(function () {
+  var K = window.KZ; if (!K || window.__kzgc) return; window.__kzgc = 1;
+  var Q = ''; for (var i = 0; i < 40; i++) Q += ':not(#Q)';
+  var P = 'html body #kz-goalpage' + Q, F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)', OR = '#FF7A2E';
+  var css = [
+    P + ' #kzmx-scene{display:none!important}',
+    P + ' .kz-g1stats{display:none!important}',
+    P + ' section.kzgq{display:none!important}',   // the quit page's second "Days clean" block repeats the card
+    P + ' .kzbd-gh h3{font:700 20px/1.2 ' + F + '!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important}',
+    P + ' .kz-g1hist > .kz-label,' + P + ' .kz-label:not(:first-child),' + 'html body #kz-goaljournal' + Q + ' .kz-label{font:700 20px/1.2 ' + F + '!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important}',
+    P + ' > .kz-wrap > .kz-stack > .kz-label:first-child{font:500 14px/1.2 ' + F + '!important;letter-spacing:0!important;text-transform:none!important;color:#8E8E93!important}',
+    P + Q + Q + Q + ' .kz66-gp h3{font:700 20px/1.2 ' + F + '!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important}',
+    P + Q + Q + Q + ' .kz-g1dot.full i{background:' + OR + '!important}',
+    P + ' .kzgc{background:#111;border-radius:18px;padding:16px;margin:4px 0 0;color:#fff;font-family:' + F + '}',
+    P + ' .kzgc-top{display:flex;align-items:baseline;justify-content:space-between}',
+    P + ' .kzgc-top b{font:700 30px/1.1 ' + F + ';color:#fff}',
+    P + ' .kzgc-top b small{font:500 16px/1 ' + F + ';color:#8E8E93;margin-left:6px}',
+    P + ' .kzgc-top span{font:600 14px/1 ' + F + ';color:' + OR + '}',
+    P + ' .kzgc-bar{height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden;margin:12px 0 8px}',
+    P + ' .kzgc-bar i{display:block;height:100%;border-radius:4px;background:' + OR + '}',
+    P + ' .kzgc-sub{font:400 13px/1.3 ' + F + ';color:#8E8E93}',
+    P + ' .kzgc-row{display:flex;gap:10px;margin-top:14px}',
+    P + ' .kzgc-row div{flex:1;background:#1C1C1E;border-radius:12px;padding:10px 12px}',
+    P + ' .kzgc-row b{display:block;font:600 18px/1.2 ' + F + ';color:#fff}',
+    P + ' .kzgc-row span{display:block;margin-top:2px;font:400 12px/1.2 ' + F + ';color:#8E8E93}',
+    P + ' .kzgc-next{margin-top:14px;background:#1C1C1E;border-radius:12px;padding:12px 14px}',
+    P + ' .kzgc-next span{display:block;font:500 12px/1.2 ' + F + ';color:#8E8E93}',
+    P + ' .kzgc-next b{display:block;margin-top:3px;font:600 16px/1.3 ' + F + ';color:#fff}',
+    P + ' .kzgc-next em{display:block;margin-top:2px;font:400 13px/1.2 ' + F + ';font-style:normal;color:#8E8E93}',
+    P + ' .kzgc-wk{display:flex;justify-content:space-between;margin-top:14px}',
+    P + ' .kzgc-wk span{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px/1 ' + F + ';color:#8E8E93}',
+    P + ' .kzgc-wk i{width:26px;height:26px;border-radius:50%;background:#1f1f22}',
+    P + ' .kzgc-wk i.on{background:' + OR + '}',
+    P + ' .kzgc-wk i.no{background:transparent;box-shadow:inset 0 0 0 1.5px #2C2C2E}',
+    P + ' .kzgc-wk i.td{box-shadow:inset 0 0 0 2px #fff}'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  function gid() { try { return new URLSearchParams(location.search).get('id') || ''; } catch (e) { return ''; } }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtD(s) { s = String(s || ''); if (s.length >= 10) return new Date(s.slice(0, 10) + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); if (s.length === 7) return MON[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4); return s; }
+  function short(k) { return k ? new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '–'; }
+  function row3(a) { return '<div class="kzgc-row">' + a.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }
+  function week(isOn) {
+    var t = K.today(), tk = K.key(t), dow = (t.getDay() + 6) % 7, L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], wk = '';
+    for (var j = 0; j < 7; j++) { var k = K.key(K.addDays(t, j - dow)); wk += '<span><i class="' + (isOn(k) ? 'on' : k > tk ? 'no' : '') + (k === tk ? ' td' : '') + '"></i>' + L[j] + '</span>'; }
+    return '<div class="kzgc-wk">' + wk + '</div>';
+  }
+  function dailyCard(g, id) {
+    var d = (K.get('done', {}) || {})[id] || {}, keys = Object.keys(d).filter(function (k) { return d[k]; }).sort(), total = keys.length;
+    var t = K.today(), tk = K.key(t), cur = 0, i = d[tk] ? 0 : 1;
+    for (; i < 2000; i++) { if (d[K.key(K.addDays(t, -i))]) cur++; else break; }
+    var best = 0, run = 0, prev = null;
+    keys.forEach(function (k) { var dt = new Date(k + 'T12:00:00'); run = prev && Math.round((dt - prev) / 864e5) === 1 ? run + 1 : 1; prev = dt; if (run > best) best = run; });
+    var top = Math.min(66, total), left = 66 - top;
+    return '<div class="kzgc-top"><b>' + total + '<small>' + (total === 1 ? 'day done' : 'days done') + '</small></b>' + (cur >= 2 ? '<span>🔥 ' + cur + ' in a row</span>' : '') + '</div>' +
+      '<div class="kzgc-bar"><i style="width:' + (100 * top / 66).toFixed(1) + '%"></i></div>' +
+      '<div class="kzgc-sub">' + (left ? left + ' more ' + (left === 1 ? 'day' : 'days') + ' to make it a habit (66)' : 'Habit earned. 66 days and counting.') + '</div>' +
+      row3([[cur, 'Current streak'], [best, 'Best streak'], [short(g.created), 'Started']]) + week(function (k) { return !!d[k]; });
+  }
+  function longCard(g) {
+    var p = { n: 0, t: 0, frac: 0 }; try { p = K.bd.prog(g); } catch (e) {}
+    var left = ''; try { left = K.bd.leftText ? K.bd.leftText(g) : ''; } catch (e) {}
+    var nx = (g.ms || []).filter(function (m) { return !m.d; })[0], pct = Math.round((p.frac || 0) * 100);
+    var nxBy = ''; if (nx && nx.by) { try { nxBy = K.bd && K.bd.fmtYM ? K.bd.fmtYM(nx.by) : fmtD(nx.by); } catch (e) { nxBy = fmtD(nx.by); } }
+    return '<div class="kzgc-top"><b>' + (p.n || 0) + '<small>of ' + (p.t || 0) + ' steps done</small></b><span>' + pct + '%</span></div>' +
+      '<div class="kzgc-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="kzgc-sub">' + (p.t && p.n >= p.t ? 'Every step done.' : (g.by ? 'Finish by ' + fmtD(g.by) : 'No finish date') + (left ? ' · ' + left : '')) + '</div>' +
+      (nx ? '<div class="kzgc-next"><span>Next step</span><b>' + esc(nx.t || 'Next step') + '</b>' + (nxBy ? '<em>By ' + esc(nxBy) + '</em>' : '') + '</div>' : '');
+  }
+  function quitCard(g) {
+    var slips = g.slips || [], d = (K.get('done', {}) || {})[g.id] || {}, st = null;
+    try { st = K.quitStats ? K.quitStats(g.id) : null; } catch (e) {}
+    if (!st) {   // same rule as the Quit list: count back clean days; a slip doesn't reset (soft mode)
+      var t = K.today(), k = K.key(t), n = 0; if (!d[k]) k = K.key(K.addDays(t, -1));
+      for (var i = 0; i < 4000; i++) { var kk = K.key(K.addDays(new Date(k + 'T12:00:00'), -i)); if (d[kk] && slips.indexOf(kk) < 0) n++; else if (slips.indexOf(kk) < 0) break; }
+      st = { clean: n, best: n, slips: slips.length };
+    }
+    var clean = st.clean || 0, left = Math.max(0, 66 - clean), last = slips.slice().sort().pop();
+    return '<div class="kzgc-top"><b>' + clean + '<small>' + (clean === 1 ? 'clean day' : 'clean days') + '</small></b>' + (left ? '<span>' + left + ' to go</span>' : '<span>66+</span>') + '</div>' +
+      '<div class="kzgc-bar"><i style="width:' + (100 * Math.min(66, clean) / 66).toFixed(1) + '%"></i></div>' +
+      '<div class="kzgc-sub">' + (left ? left + ' more clean ' + (left === 1 ? 'day' : 'days') + ' to 66' : '66 clean days. It’s part of you now.') + (st.slips ? ' · a slip never resets you' : '') + '</div>' +
+      row3([[st.best || clean, 'Best run'], [st.slips || 0, st.slips === 1 ? 'Slip' : 'Slips'], [last ? short(last) : '–', 'Last slip']]) +
+      week(function (k) { return !!d[k] && slips.indexOf(k) < 0; });
+  }
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function card() {
+    var id = gid(), page = document.getElementById('kz-goalpage'); if (!id || !page) return;
+    var g = null; try { (K.goals() || []).forEach(function (x) { if (x.id === id) g = x; }); } catch (e) {}
+    var scene = document.getElementById('kzmx-scene'); if (!g || !scene) return;
+    var h;
+    var hasSteps = false; try { hasSteps = g.kind === 'long' && (K.bd.prog(g).t || 0) > 0; } catch (e) {}
+    // a long-term goal without a breakdown is worked through its daily step, so it gets the days-done card
+    try { h = hasSteps ? longCard(g) : (g.quit || g.kind === 'quit') ? quitCard(g) : dailyCard(g, id); } catch (e) { h = null; }
+    if (!h) { scene.style.setProperty('display', 'block', 'important'); return; }   // if anything is off, the old view stays rather than a blank
+    var box = page.querySelector('.kzgc');
+    if (!box) { box = document.createElement('section'); box.className = 'kzgc'; scene.parentNode.insertBefore(box, scene); }
+    var od = getComputedStyle(scene).order; if (box.style.order !== od) box.style.order = od;   // the page orders its blocks with CSS order
+    if (box.__h !== h) { box.innerHTML = h; box.__h = h; }
+  }
+  var p = 0; function soon() { if (p) return; p = 1; requestAnimationFrame(function () { p = 0; card(); }); }
+  function start() { card(); var pg = document.getElementById('kz-goalpage'); if (pg) new MutationObserver(soon).observe(pg, { childList: true, subtree: true }); ['kz:step', 'kz:changed'].forEach(function (e) { document.addEventListener(e, soon); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+} catch (kzgcErr) { setTimeout(function () { throw kzgcErr; }, 0); }
+
+/* ==== kzgreen-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: the month calendar on a goal page is green (done) or red (missed / slipped), not orange or red. */
+  if (document.getElementById('kzgreen-css')) return;
+  var Q=''; for (var i=0;i<400;i++) Q+=':not(#Q)';
+  var css='html body .kz-g1dot.full i'+Q+'{background:#30D158!important;background-image:none!important}';
+  var st=document.createElement('style'); st.id='kzgreen-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+})();}catch(kzgrErr){setTimeout(function(){throw kzgrErr},0)}
+
+/* ==== kzgporder-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: on a habit's page the week dots in the stats card are gone, the stats card sits right above "Every day"
+   (the month calendar), and the Kaizen 66 section shows at the very bottom of the page (below the goal journal).
+   The page redraws its own Kaizen 66 box, so it stays where it is (hidden) and a live copy at the bottom passes taps to it. */
+  if (window.__kzgpo) return; window.__kzgpo = 1;
+  var Q=''; for (var i=0;i<200;i++) Q+=':not(#Q)';
+  var st=document.createElement('style'); st.textContent='html body #kz-goalpage .kzmx-pager'+Q+',html body #kz-goalpage .kz-stack > .kz-label.gold'+Q+'{display:none!important}html body #kz-goalpage .kz-g1name'+Q+'{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:100%!important;font-size:30px!important;line-height:1.2!important;margin-top:2px!important;-webkit-line-clamp:unset!important}html body #kz-goalpage section.kz66-gp'+Q+'{display:none!important}html body .kzgp-k66'+Q+'{margin-top:28px}'; (document.head||document.documentElement).appendChild(st);
+  // Dec 4 c · James: the day's check sits on the title line (right side); the "Today's step" row is gone.
+  var C='html.kzgp-chk body'+Q+' #kz-goalpage';
+  var st2=document.createElement('style'); st2.textContent=
+    C+' .kz-stack .kz-stack{position:relative!important}'+
+    C+' .kz-g1row{position:absolute!important;right:0!important;top:var(--kzct,0px)!important;left:auto!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;z-index:3!important;order:0!important}'+
+    C+' .kz-g1row::before,'+C+' .kz-g1row::after{display:none!important}'+
+    C+' .kz-g1row .kz-goal{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;display:flex!important;align-items:center!important}'+
+    C+' .kz-g1row .kz-goal::before,'+C+' .kz-g1row .kz-goal::after{display:none!important}'+
+    C+' .kz-g1row .kz-ghandle,'+C+' .kz-g1row .kz-gbody,'+C+' .kz-g1row .kz-gmore{display:none!important}'+
+    C+' .kz-g1name{padding-right:58px!important}'+
+    'html body'+Q+' .kzgc-row > *{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}'+'html body'+Q+' .kzgc-row > * *{text-align:center!important}';   // Dec 4 · James: stats centred
+  (document.head||document.documentElement).appendChild(st2);
+  function check(){
+    var row=document.querySelector('#kz-goalpage .kz-g1row'), t=document.querySelector('#kz-goalpage .kz-g1name'), de=document.documentElement;
+    var g=row&&row.querySelector('[data-goal]'), gid=g&&g.getAttribute('data-goal'), goal=null;
+    try{ goal=gid&&window.KZ&&KZ.goals().filter(function(x){return x.id===gid;})[0]; }catch(e){}
+    var on=!!(row&&t&&goal&&goal.kind!=='long'&&goal.kind!=='todo');
+    if(de.classList.contains('kzgp-chk')!==on) de.classList.toggle('kzgp-chk',on);
+    if(!on) return;
+    var top=Math.round(t.offsetTop+t.offsetHeight/2-row.offsetHeight/2)+'px';
+    if(row.style.getPropertyValue('--kzct')!==top) row.style.setProperty('--kzct',top);
+  }
+  function order(){
+    try{ check(); }catch(e){}
+    [].forEach.call(document.querySelectorAll('.kzgc-wk'),function(w){ w.remove(); });
+    var gc=document.querySelector('section.kzgc'), hist=document.querySelector('.kz-g1hist');
+    if(gc&&hist&&hist.parentNode&&hist.previousElementSibling!==gc) hist.parentNode.insertBefore(gc,hist);
+    if(gc&&hist){ var ho=parseInt(getComputedStyle(hist).order,10)||0; if(gc.style.getPropertyValue('order')!==String(ho)||gc.style.getPropertyPriority('order')!=='important') gc.style.setProperty('order',String(ho),'important');
+      if(!gc.__kzo){ gc.__kzo=1; new MutationObserver(tick).observe(gc,{attributes:true,attributeFilter:['style']}); } }
+    var k=document.querySelector('#kz-goalpage section.kz66-gp'), j=document.querySelector('#kz-goaljournal .kz-wrap')||document.getElementById('kz-goaljournal')||document.getElementById('kz-main');
+    var cp=document.querySelector('.kzgp-k66');
+    if(!k){ if(cp) cp.remove(); return; }
+    if(!cp){ cp=document.createElement('section'); cp.className='kz66-gp kzgp-k66'; cp.addEventListener('click',function(e){
+      var t=e.target.closest('button,a,[data-k66-switch]'); if(!t) return; e.preventDefault(); e.stopPropagation();
+      var src=document.querySelector('#kz-goalpage section.kz66-gp'); if(!src) return;
+      var all=[].slice.call(cp.querySelectorAll('button,a,[data-k66-switch]')), n=all.indexOf(t), orig=src.querySelectorAll('button,a,[data-k66-switch]')[n]; if(orig) orig.click(); }); }
+    if(j&&(cp.parentNode!==j||j.lastElementChild!==cp)) j.appendChild(cp);
+    if(cp.__h!==k.innerHTML){ cp.__h=k.innerHTML; cp.innerHTML=k.innerHTML; }
+  }
+  var p=0; function tick(){ if(p) return; p=1; requestAnimationFrame(function(){ p=0; try{order()}catch(e){} }); }
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var t=ms[i].target; if(t.closest&&t.closest('.kzgp-k66')) continue; tick(); return; } }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  tick();
+})();}catch(kzgpoErr){setTimeout(function(){throw kzgpoErr},0)}

@@ -1176,7 +1176,7 @@ window.KZQ = window.KZQ || (function () {
           if (m && m.type === 'todoSync') {
             var s = st(), items = (m.items || []).filter(function (x) { return x.id !== 'timer'; });
             if (s && s.mode === 'timer' && !s.paused && !s.done && s.end > Date.now() + 1500) items.unshift({ id: 'timer', at: s.end, title: 'Time’s up', body: 'Your ' + len(s.mins) + ' timer is done.', sound: s.alert !== 'buzz' });
-            m = { type: 'todoSync', items: items, ask: !!m.ask };
+            m = { type: 'todoSync', items: items, ask: !!m.ask, tm: 1 };
           }
         } catch (e) {}
         return raw(m);
@@ -2912,11 +2912,11 @@ window.KZQ = window.KZQ || (function () {
     if (o.kind === 'climb') {
       var eb = o.mountain > 1 ? (o.mountain === SEVEN ? 'EVEREST · MOUNTAIN 7 OF 7' : 'SEVEN SUMMITS · MOUNTAIN ' + o.mountain + ' OF 7') : (o.run ? (o.day ? 'KAIZEN 66 · DAY ' + o.day + ' OF 66' : 'KAIZEN 66 · STARTS SOON') : o.within ? 'DAY ' + o.within + ' OF 66' : 'AT THE BASE · THE TOP IS DAY 66');
       if (o.earned && !o.climbing) eb = 'HABIT EARNED' + (o.summitAt ? ' · ' + fmtDay(o.summitAt).toUpperCase() : '');
-      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + (o.mountain > 1 ? esc(o.totalFt) : esc(o.ft)) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
+      head = '<p class="kzmx-eb">' + esc(eb) + '</p><p class="kzmx-big">' + esc((o.within || 0) + ((o.within || 0) === 1 ? ' day' : ' days')) + '</p>' + (o.mountain > 1 ? '<p class="kzmx-sub">in total · day ' + o.within + ' of 66 on this one</p>' : '');
       var svgc = climbSvg(o, W, H); h = '<img class="kzmx-ph" src="' + esc(o.big) + '" alt="' + esc('The mountain for ' + o.name) + '" style="object-position:50% ' + o.py + '%"><div class="kzmx-tg"></div><div class="kzmx-bg2"></div>' + svgc;
       var lm = lastMiss(o);
       foot = stats(o.atTop ? [[num(o.total), 'CHECK-OFFS'], [ft(o.total).replace(' ft', ''), 'FEET IN TOTAL'], [o.mountain > 1 ? o.mountain + ' of 7' : '1st', 'MOUNTAIN', 'gold']]
-        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], ['+131 ft', 'EACH CHECK-OFF']]);
+        : [[o.cp < TOP ? plural(o.cpIn, 'day') : plural(o.topIn, 'day'), o.cp < TOP ? (o.run ? 'TO A SHIELD' : 'TO CHECKPOINT') : 'TO THE TOP', 'orange'], [plural(o.topIn, 'day'), 'TO THE TOP'], [plural(o.within || 0, 'day'), 'DONE']]);
       if (lm && !o.atTop) foot += '<div class="kzmx-miss" role="note"><img src="' + ART + 'fog_sm.webp" alt=""><span><b>You missed ' + esc(lm.label === 'yesterday' ? 'yesterday' : lm.label) + '. You lost nothing.</b><em>Missing a day never sends you back down.</em></span></div>';
       if (o.earned && !o.climbing && o.choice !== 'stop') foot += '<button type="button" class="kzmx-cta" data-kzmx-summit="' + esc(o.id) + '">Choose: keep climbing or stop here</button>';
       if (o.seven) foot += '<p class="kzmx-note gold">All Seven Summits. 462 check-offs.</p>';
@@ -3248,7 +3248,7 @@ window.KZQ = window.KZQ || (function () {
     [/(\d+) days? grown of 66/g, '$1 of 66 days'],
     [/^days grown of 66$/, 'of 66 days'],
     [/(\d+) days your tree grew/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
-    [/\+\s?1 day grown/g, '+131 ft'],
+    [/\+\s?1 day grown/g, '+1 day'],
     [/(\d+) days? grown/g, function (m, n) { return pl(n, 'day') + ' climbed'; }],
     [/^days? grown$/, 'days climbed'], [/^day grown$/, 'day climbed'],
     [new RegExp('\\b(' + SNAMES + ') in (\\d+) days?', 'gi'), function (m, s, n) { return stage(s) + ' in ' + pl(n, 'day'); }],
@@ -3745,7 +3745,7 @@ window.KZQ = window.KZQ || (function () {
       var m = /Day\s+(\d+)/i.exec(sub), ft = /([\d,]+)\s*ft/i.exec(sub);
       if (!h) { h = D.createElement('a'); h.className = 'kzv1-hero'; car.insertAdjacentElement('beforebegin', h); }
       h.setAttribute('href', '/pages/goal?id=' + encodeURIComponent(L)); h.setAttribute('aria-label', name + ', your Kaizen 66. ' + sub);
-      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + (ft ? '<em>' + ft[1] + ' ft climbed</em>' : '') + '</span>';
+      h.innerHTML = '<span class="kzv1-hsc"><span class="kzmx-sc climb" style="height:' + Hh + 'px;width:' + W + 'px">' + inner + '</span></span><span class="kzv1-hx"><i>KAIZEN 66' + (m ? ' · DAY ' + m[1] + ' OF 66' : '') + '</i><b>' + esc(name) + '</b>' + '' + '</span>';
       h.setAttribute('data-sig', sig);
     }
     hide(car, true);
@@ -3820,3 +3820,522 @@ window.KZQ = window.KZQ || (function () {
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzmehv-1203.js ==== */
+;try {
+/* Dec 3 · James: "Progress should be integrated on the Me tab", laid out like his Hevy profile (mockup approved).
+   Me now shows: photo + name with Days / Streak / Habits earned, the Kaizen 66 day, a weekly bar chart (check-offs, days, Kaizen 66;
+   last 3 months / 6 months / year), Balance by area, and a Dashboard (Statistics, Goals, Journal, Calendar). Settings stay below.
+   The Progress tab is gone from the tab bar (ContentView); its page still opens from Statistics / Calendar. */
+(function () {
+  var K = window.KZ; if (!K || window.__kzhv) return; window.__kzhv = 1;
+  var Q = ':not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q)', OR = '#FF7A2E';
+  var css = [
+    '.kzhv-hide' + Q + '{display:none!important}',
+    '.kzhv' + Q + '{display:block;color:#fff;font-family:var(--kz-sans, -apple-system, system-ui, sans-serif)}',
+    '.kzhv-prof' + Q + '{display:flex;align-items:center;gap:18px;padding:6px 0 4px}',
+    '.kzhv-av' + Q + '{width:84px;height:84px;border-radius:50%;flex:none;overflow:hidden;border:0;padding:0;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#8E8E93;font:600 32px/1 var(--kz-sans,-apple-system,system-ui,sans-serif)}',
+    '.kzhv-av > *' + Q + '{width:100%!important;height:100%!important;margin:0!important}',
+    '.kzhv-nm' + Q + '{font:600 21px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);margin:0 0 8px;color:#fff}',
+    '.kzhv-st' + Q + '{display:flex;gap:22px}',
+    '.kzhv-st span' + Q + '{text-align:center;font:400 13px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-st b' + Q + '{display:block;text-align:center;font:400 19px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#fff;margin-top:3px;font-variant-numeric:tabular-nums}',
+    '.kzhv-k66' + Q + '{font:400 15px/1.3 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#EBEBF5;margin:12px 0 0}',
+    '.kzhv-chh' + Q + '{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 0;gap:10px}',
+    '.kzhv-chh h2' + Q + '{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font:700 18px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);margin:0;color:#fff}',
+    '.kzhv-chh h2 span' + Q + '{font-weight:400;color:#8E8E93}',
+    '.kzhv-rng' + Q + '{border:0;background:none;color:' + OR + ';font:400 15px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);padding:8px 0 8px 8px;white-space:nowrap}',
+    '.kzhv-bars' + Q + '{position:relative;height:150px;margin-top:14px;display:flex;align-items:flex-end;gap:var(--g,8px);padding-left:30px;border-bottom:1px solid #2C2C2E}',
+    '.kzhv-bars i' + Q + '{flex:1;background:' + OR + ';border-radius:4px 4px 0 0;display:block;min-height:0;transition:height .3s}',
+    '.kzhv-bars i.now' + Q + '{background:#B3531E}',
+    '.kzhv-gl' + Q + '{position:absolute;left:30px;right:0;height:0;border-top:1px solid #1C1C1E}',
+    '.kzhv-yl' + Q + '{position:absolute;left:0;font:400 11px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#636366;transform:translateY(50%)}',
+    '.kzhv-xl span' + Q + '{white-space:nowrap}',
+    '.kzhv-xl' + Q + '{display:flex;justify-content:space-between;padding:8px 0 0 30px;font:400 11px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#636366}',
+    '.kzhv-hm' + Q + '{display:flex;align-items:flex-start;gap:12px;margin-top:12px;background:#111;border-radius:16px;padding:12px 14px 10px 12px}',
+    '.kzhv-hw' + Q + '{flex:none}',
+    '.kzhv-hm.wide' + Q + '{flex-direction:column}', '.kzhv-hm.wide .kzhv-lg' + Q + '{flex-direction:row;margin-left:0;gap:14px}',
+    '.kzhv-hg' + Q + '{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--s,12px));grid-auto-columns:var(--s,12px);gap:var(--g,3px)}',
+    '.kzhv-hg i' + Q + '{display:block;width:var(--s,12px);height:var(--s,12px);border-radius:var(--r,3px);background:#1f1f22;pointer-events:none}',
+    '.kzhv-hg i.l1' + Q + '{background:#4a2a1a}', '.kzhv-hg i.l2' + Q + '{background:#9a4f26}', '.kzhv-hg i.l3' + Q + '{background:' + OR + '}',
+    '.kzhv-hm.pick .kzhv-hg i:not(.sel)' + Q + '{opacity:.35}',
+    '.kzhv-hg i.sel' + Q + '{opacity:1}',
+    '.kzhv-sh' + Q + '{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;opacity:0;transition:opacity .2s}',
+    '.kzhv-sh.on' + Q + '{opacity:1}',
+    '.kzhv-sh > div' + Q + '{width:100%;background:#1C1C1E;border-radius:22px 22px 0 0;padding:10px 0 calc(env(safe-area-inset-bottom) + 14px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}',
+    '.kzhv-sh.on > div' + Q + '{transform:none}',
+    '.kzhv-sh i.gr' + Q + '{display:block;width:36px;height:5px;border-radius:3px;background:#3A3A3C;margin:0 auto 8px}',
+    '.kzhv-sh button' + Q + '{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:#fff;font:400 17px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);padding:17px 22px}',
+    '.kzhv-sh button b' + Q + '{color:#FF7A2E;font-weight:600}',
+    '.kzhv-hg i.fut' + Q + '{background:transparent}',
+    '.kzhv-hg.wk' + Q + '{grid-auto-flow:row;grid-template-rows:var(--s,12px);grid-template-columns:repeat(7,var(--s,12px))}',
+    '.kzhv-sc' + Q + '{max-width:100%;min-width:0}',
+    '.kzhv-hm.scroll' + Q + '{padding-right:0}',
+    '.kzhv-hm.scroll .kzhv-sc' + Q + '{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;padding-right:14px;box-sizing:border-box}',
+    '.kzhv-hm.scroll .kzhv-sc::-webkit-scrollbar' + Q + '{display:none}',
+    '.kzhv-hg i.today' + Q + '{box-shadow:inset 0 0 0 1.5px #fff}',
+    '.kzhv-foot' + Q + '{display:flex;align-items:center;gap:10px;margin-top:8px}',
+    '.kzhv-ml' + Q + '{position:relative;margin-top:7px;height:13px;font:400 12px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-ml span' + Q + '{position:absolute;top:0;white-space:nowrap}',
+    '.kzhv-lg' + Q + '{display:flex;flex-direction:column;justify-content:center;gap:8px;flex:none;margin-left:auto;font:400 13px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-lg span' + Q + '{display:flex;align-items:center;gap:4px;font-size:11px}',
+    '.kzhv-lg i' + Q + '{width:9px;height:9px;border-radius:2px;display:inline-block}',
+    '.kzhv-cap' + Q + '{margin:-4px 0 10px;font:400 13px/1.3 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-wh' + Q + '{display:flex;justify-content:space-between;align-items:baseline}',
+    '.kzhv-wh span' + Q + '{font:400 14px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-wbar' + Q + '{height:6px;border-radius:3px;background:#1f1f22;overflow:hidden;margin:2px 0 12px}',
+    '.kzhv-wbar i' + Q + '{display:block;height:100%;border-radius:3px;background:' + OR + '}',
+    '.kzhv-card' + Q + '{background:#111;border-radius:16px;overflow:hidden}',
+    '.kzhv-row' + Q + '{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;color:#fff;border-top:1px solid #1C1C1E}',
+    '.kzhv-row:first-child' + Q + '{border-top:0}',
+    '.kzhv-row:active' + Q + '{background:#1C1C1E}',
+    '.kzhv-row b' + Q + '{flex:1;min-width:0;font:500 16px/1.25 var(--kz-sans,-apple-system,system-ui,sans-serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}',
+    '.kzhv-row em' + Q + '{flex:none;font:400 14px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);font-style:normal;color:#8E8E93}',
+    '.kzhv-row em.kzhv-add' + Q + '{color:' + OR + '}',
+    '.kzhv-dots' + Q + '{flex:none;display:flex;gap:4px}',
+    '.kzhv-dots i' + Q + '{width:10px;height:10px;border-radius:50%;background:#2a2a2d}',
+    '.kzhv-dots i.on' + Q + '{background:' + OR + '}',
+    '.kzhv-dots i.no' + Q + '{background:transparent;box-shadow:inset 0 0 0 1px #2a2a2d}',
+    '.kzhv-gbar' + Q + '{flex:none;width:90px;height:6px;border-radius:3px;background:#1f1f22;overflow:hidden}',
+    '.kzhv-gbar i' + Q + '{display:block;height:100%;border-radius:3px;background:' + OR + '}',
+    '.kzhv-don' + Q + '{display:flex;align-items:center;gap:18px;padding:16px;background:#111;border-radius:16px}',
+    '.kzhv-don svg' + Q + '{flex:none}',
+    '.kzhv-lgr' + Q + '{display:flex;align-items:center;gap:8px;font:400 13px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#EBEBF5;padding:3px 0}',
+    '.kzhv-lgr i' + Q + '{flex:none;width:10px;height:10px;border-radius:3px}',
+    '.kzhv-lgr b' + Q + '{margin-left:auto;font-weight:600;padding-left:10px}',
+    '.kzhv-rng' + Q + '{display:inline-flex!important;align-items:center!important;gap:4px!important}',
+    '.kzhv-rng svg' + Q + '{width:12px;height:12px;flex:none;display:block}',
+    '.kzhv-chips' + Q + '{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}',
+    '.kzhv-chips button' + Q + '{flex:none;border:0;padding:8px 12px;border-radius:20px;background:#1C1C1E;color:#fff;font:500 14px/1 var(--kz-sans,-apple-system,system-ui,sans-serif)}',
+    '.kzhv-chips button.on' + Q + '{background:' + OR + ';color:#000}',
+    '.kzhv-h' + Q + '{font:700 20px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);margin:30px 0 12px;color:#fff}',
+    '.kzhv-bal' + Q + '{background:#111;border-radius:16px;padding:10px 16px}',
+    '.kzhv-br' + Q + '{display:flex;align-items:center;gap:12px;padding:8px 0}',
+    '.kzhv-br em' + Q + '{width:104px;font:400 14px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);font-style:normal;color:#EBEBF5}',
+    '.kzhv-br u' + Q + '{flex:1;height:8px;background:#2C2C2E;border-radius:4px;overflow:hidden;text-decoration:none}',
+    '.kzhv-br u s' + Q + '{display:block;height:100%;background:#fff;border-radius:4px;text-decoration:none}',
+    '.kzhv-br b' + Q + '{width:40px;text-align:right;font:500 13px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}',
+    '.kzhv-grid' + Q + '{display:grid;grid-template-columns:1fr 1fr;gap:12px}',
+    '.kzhv-tile' + Q + '{background:#1C1C1E;border-radius:14px;height:62px;display:flex;align-items:center;gap:12px;padding:0 16px;font:500 16px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#fff;text-decoration:none}',
+    '.kzhv-tile:active' + Q + '{background:#2C2C2E}',
+    '.kzhv-tile svg' + Q + '{width:22px;height:22px;flex:none;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+  ].join('');
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var RANGES = [[1, '1 week'], [5, '1 month'], [13, '3 months'], [26, '6 months'], [52, '1 year'], [0, 'All time']];   // Dec 4 · James
+  var METRICS = [['habit', 'Habits', 'habits done', 'habit done'], ['long', 'Goals', 'goal steps', 'goal step'], ['todo', 'To-dos', 'to-dos done', 'to-do done'], ['k66', 'Kaizen 66', 'Kaizen 66 days', 'Kaizen 66 day'], ['all', 'All', 'check-offs', 'check-off']];
+  function kindOf(g) { return g.kind === 'long' ? 'long' : g.kind === 'todo' ? 'todo' : 'habit'; }
+  var RSHORT = ['1W', '1M', '3M', '6M', '1Y', 'All'];   // Dec 4 g · short, it sits at the end of the filter row
+  var ui = { r: 2, m: 4 }, selW = -1;
+  try { var sv = JSON.parse(localStorage.getItem('kzhv_ui3') || '{}'); if (sv.r != null) ui.r = sv.r; if (sv.m != null) ui.m = sv.m; } catch (e) {}
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function weekStart(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x; }
+  function key(d) { return K.key(d); }
+  function series(n, metric) {
+    var done = K.get('done', {}) || {}, start = weekStart(K.today()), out = [];
+    var log = {}; try { var s = K.k66 && K.k66.state && K.k66.state(); if (s && s.run && s.run.log) log = s.run.log; } catch (e) {}
+    var perDay = {};
+    Object.keys(done).forEach(function (gid) { Object.keys(done[gid] || {}).forEach(function (k) { if (done[gid][k]) perDay[k] = (perDay[k] || 0) + 1; }); });
+    for (var w = n - 1; w >= 0; w--) {
+      var ws = new Date(start); ws.setDate(ws.getDate() - 7 * w); var v = 0;
+      for (var i = 0; i < 7; i++) { var d = new Date(ws); d.setDate(ws.getDate() + i); var k = key(d);
+        if (metric === 'checks') v += perDay[k] || 0; else if (metric === 'days') v += perDay[k] ? 1 : 0; else v += log[k] === 'c' ? 1 : 0; }
+      out.push({ ws: ws, v: v });
+    }
+    return out;
+  }
+  function nice(m) { if (m <= 4) return 4; if (m <= 7) return 7; var s = Math.pow(10, Math.floor(Math.log10(m))), f = m / s; return (f <= 2 ? 2 : f <= 5 ? 5 : 10) * s; }
+  // Dec 3 (later) · James: the Progress tab's "this week" habits and goal bars live at the top of Me now (3 tabs)
+  function week() {
+    var done = K.get('done', {}) || {}, t = K.today(), tk = K.key(t), dow = (t.getDay() + 6) % 7, wk = [];
+    for (var i = 0; i < 7; i++) wk.push(K.key(K.addDays(t, i - dow)));
+    var H = [], G = [], due = 0, hit = 0;
+    (K.goals ? K.goals() : []).filter(function (g) { return !g.archived && g.kind !== 'todo'; }).forEach(function (g) {
+      var dm = done[g.id] || {};
+      if (g.kind === 'long') { var p = { n: 0, t: 0, frac: 0 }; try { p = K.bd.prog(g); } catch (e) {} G.push({ g: g, n: p.n || 0, t: p.t || 0, f: p.frac || 0 }); return; }
+      var dots = '', d = 0, h = 0;
+      wk.forEach(function (k) {
+        var on = !!dm[k], isDue = k <= tk;
+        try { if (isDue && K.dueOn) isDue = K.dueOn(g, k) !== false; } catch (e) {}
+        if (g.created && k < g.created) isDue = false;
+        if (k === tk && !on) isDue = false;
+        if (isDue || on) { d++; if (on) h++; }
+        dots += '<i class="' + (on ? 'on' : k > tk || (k !== tk && !isDue) ? 'no' : '') + '"></i>';
+      });
+      due += d; hit += h; H.push({ g: g, dots: dots, r: d ? h / d : 0 });
+    });
+    var href = function (g) { return '/pages/goal?id=' + encodeURIComponent(g.id); };
+    var html = '';
+    if (H.length) html += '<div class="kzhv-wh"><h2 class="kzhv-h">This week</h2><span>' + hit + ' of ' + due + ' done</span></div><div class="kzhv-wbar"><i style="width:' + (due ? Math.round(100 * hit / due) : 0) + '%"></i></div><div class="kzhv-card">' +
+      H.sort(function (x, y) { return y.r - x.r; }).map(function (x) { return '<a class="kzhv-row" href="' + href(x.g) + '"><b>' + esc(x.g.name) + '</b><span class="kzhv-dots">' + x.dots + '</span></a>'; }).join('') + '</div>';
+    if (G.length) html += '<div class="kzhv-wh"><h2 class="kzhv-h">Goals</h2></div><div class="kzhv-card">' +
+      G.sort(function (x, y) { return y.f - x.f; }).map(function (x) { return '<a class="kzhv-row" href="' + href(x.g) + '"><b>' + esc(x.g.name) + '</b>' + (x.t ? '<em>' + x.n + '/' + x.t + '</em><span class="kzhv-gbar"><i style="width:' + Math.round(x.f * 100) + '%"></i></span>' : '<em class="kzhv-add">Add steps ›</em>') + '</a>'; }).join('') + '</div>';
+    return html;
+  }
+  // Dec 3 (later) · James: "Where your effort goes" replaces the Balance bars on Me
+  function effort() {
+    var now = []; try { now = K.pathRates(28) || []; } catch (e) {}
+    var tot = now.reduce(function (s, p) { return s + (p.done || 0); }, 0); if (!tot) return '';
+    var cols = ['#FF7A2E', '#EBEBF5', '#AEAEB2', '#8E8E93', '#636366', '#48484A', '#3A3A3C'], C = 2 * Math.PI * 52, off = 0, arcs = '', lg = '';
+    now.filter(function (p) { return p.done; }).sort(function (x, y) { return y.done - x.done; }).forEach(function (p, i) {
+      var f = p.done / tot, len = Math.max(0, C * f - 2), c = p.color || cols[Math.min(i, cols.length - 1)];   // Dec 3 · James: each area in its own color, same as the check circles on Today
+      arcs += '<circle cx="70" cy="70" r="52" fill="none" stroke="' + c + '" stroke-width="18" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 70 70)"/>';
+      off += C * f; lg += '<div class="kzhv-lgr"><i style="background:' + c + '"></i>' + esc(p.name) + '<b>' + Math.round(100 * f) + '%</b></div>';
+    });
+    return '<h2 class="kzhv-h">Where your effort goes</h2><p class="kzhv-cap">Share of your check-offs by area, last 4 weeks.</p><div class="kzhv-don"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">' + arcs +
+      '<text x="70" y="74" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-weight="600" font-size="20" fill="#fff">' + tot + '</text><text x="70" y="91" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#8E8E93">check-offs</text></svg><div style="flex:1;min-width:0">' + lg + '</div></div>';
+  }
+  function chart() {
+    var n = RANGES[ui.r][0], met = METRICS[ui.m], done = K.get('done', {}) || {}, today = K.today(), tk = key(today);
+    if (!n) { var first = tk; Object.keys(done).forEach(function (g) { Object.keys(done[g] || {}).forEach(function (k) { if (k < first) first = k; }); }); n = Math.max(2, Math.round((weekStart(today) - weekStart(new Date(first + 'T12:00:00'))) / 864e5 / 7) + 1); }   // Dec 4 · James: All time = from your first check-off
+    var wv = [];
+    var log = {}; try { var s0 = K.k66 && K.k66.state && K.k66.state(); if (s0 && s0.run && s0.run.log) log = s0.run.log; } catch (e) {}
+    var perDay = {};
+    var gl = K.goals ? K.goals() : [], gk = {}; gl.forEach(function (g) { gk[g.id] = kindOf(g); });
+    var want = function (gid) { return met[0] === 'all' || gk[gid] === met[0]; };
+    Object.keys(done).forEach(function (gid) { if (!want(gid)) return; Object.keys(done[gid] || {}).forEach(function (k) { if (done[gid][k]) perDay[k] = (perDay[k] || 0) + 1; }); });
+    // Dec 4 · James: To-dos follow the plan. Each day = that day's planned items + to-dos; all checked off = full orange.
+    var totDay = {};
+    if (met[0] === 'todo') {
+      perDay = {};
+      var span = new Date(today); span.setDate(span.getDate() - 7 * (n + 1));
+      for (var dd = new Date(span); key(dd) <= tk; dd.setDate(dd.getDate() + 1)) {
+        var kk = key(dd), tot = 0, dn = 0;
+        try { var pl = K.plan && K.plan(kk); (pl && pl.items || []).forEach(function (it) { tot++; if (it.done) dn++; }); } catch (e) {}
+        try { (K.todos ? K.todos() : []).forEach(function (t) { var to = t.to || t.from; if (t.done === kk) { tot++; dn++; } else if (t.from <= kk && kk <= to && (!t.done || t.done > kk)) tot++; }); } catch (e) {}
+        if (tot) totDay[kk] = tot; if (dn) perDay[kk] = dn;
+      }
+    }
+    var active = gl.filter(function (g) { return !g.archived && (met[0] === 'all' ? g.kind !== 'long' : kindOf(g) === met[0]); }).length || 1;
+    var start = weekStart(today); start.setDate(start.getDate() - 7 * (n - 1));
+    // Dec 4 · James: "way too small". 1 week = one row of big days; 1 month and 3 months fill the box; 6 months and a year
+    // keep readable squares and scroll sideways, opened at today.
+    var full = Math.max(240, (document.querySelector('#kz-me') || document.body).clientWidth - 32 - 26), wk = n <= 1, scroll = n >= 26;
+    var wide = wk || scroll, gp = wk ? 8 : 3, cw = full - (wide ? 0 : 96), sz, gw;
+    if (wk) { sz = Math.min(40, Math.floor((cw - 6 * gp) / 7)); gw = 7 * sz + 6 * gp; }
+    else if (scroll) { sz = 13; gw = n * sz + (n - 1) * gp; }
+    else { sz = Math.max(8, Math.min(n <= 5 ? 22 : 20, Math.floor((cw - (n - 1) * gp) / n))); gw = n * sz + (n - 1) * gp; }
+    var cells = '', labs = '', lastLabCol = -9, lastMon = -1, now = 0, thisWeek = weekStart(today);
+    for (var c = 0; c < n; c++) {
+      var ws = new Date(start); ws.setDate(start.getDate() + 7 * c);
+      for (var r = 0; r < 7; r++) {
+        var d = new Date(ws); d.setDate(ws.getDate() + r); var k = key(d), lv = 0;
+        if (k > tk) { cells += '<i class="fut" data-w="' + c + '"></i>'; continue; }
+        var v = perDay[k] || 0;
+        if (met[0] === 'k66') lv = log[k] === 'c' ? 3 : 0;
+        else if (v) { var f = v / (met[0] === 'todo' ? (totDay[k] || v) : active); lv = f >= 1 ? 3 : f >= 0.5 ? 2 : 1; }
+        var add = met[0] === 'k66' ? (log[k] === 'c' ? 1 : 0) : v; wv[c] = (wv[c] || 0) + add;
+        if (d >= thisWeek) now += add;
+        cells += '<i data-w="' + c + '" class="' + (lv ? 'l' + lv : '') + (k === tk ? ' today' : '') + (selW === c ? ' sel' : '') + '"></i>';
+      }
+      var md = new Date(ws); md.setDate(ws.getDate() + 6); var m = md.getMonth();   // Dec 4: a month's label sits on the week its 1st falls in
+      if (!wk && m !== lastMon && (c - lastLabCol) * (sz + gp) >= 34 && c * (sz + gp) <= gw - sz) { labs += '<span style="left:' + (c * (sz + gp)) + 'px">' + MS[m].slice(0, 3) + '</span>'; lastLabCol = c; }   // Dec 4 · James: Nov, Dec, Jan   // Dec 3 · James: one letter per month, never touching
+      lastMon = m;
+    }
+    if (wk) { for (var q = 0; q < 7; q++) { var dq = new Date(start); dq.setDate(start.getDate() + q); labs += '<span style="left:' + (q * (sz + gp) + sz / 2) + 'px;transform:translateX(-50%)">' + 'SMTWTFS'.charAt(dq.getDay()) + '</span>'; } }
+    var gap = gp + 'px', rad = (sz >= 24 ? 8 : sz >= 10 ? 3 : 1) + 'px';   // Dec 3 · James: squares, not rectangles
+    var legend = met[0] === 'k66' ? '<span><i style="background:' + OR + '"></i>Done</span><span><i style="background:#1f1f22"></i>Not done</span>'
+      : '<span><i style="background:' + OR + '"></i>All done</span><span><i style="background:#9a4f26"></i>Some</span><span><i style="background:#4a2a1a"></i>Few</span>';
+    if (selW >= n) selW = -1;
+    var shown = selW >= 0 ? (wv[selW] || 0) : now, ago = n - 1 - selW, when = selW < 0 || ago === 0 ? 'this week' : ago === 1 ? 'last week' : ago + ' weeks ago';
+    return { shown: shown, when: when, html: '<div class="kzhv-hm' + (wide ? ' wide' : '') + (scroll ? ' scroll' : '') + '"><div class="kzhv-sc"' + (scroll ? ' data-end="1"' : '') + '><div class="kzhv-hw" style="width:' + gw + 'px"><div class="kzhv-hg' + (wk ? ' wk' : '') + '" style="--g:' + gap + ';--r:' + rad + ';--s:' + sz + 'px">' + cells + '</div><div class="kzhv-ml">' + labs + '</div></div></div><div class="kzhv-lg">' + legend + '</div></div>', now: now, met: met, sig: n + met[0] + cells.length + now + '/' + selW };
+  }
+  var IC = {
+    stats: '<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',
+    goals: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    journal: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
+    ach: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-3 4M7 5H4v2a4 4 0 0 0 3 4"/>'
+  };
+  var tile = function (href, ic, t) { return '<a class="kzhv-tile" href="' + href + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[ic] + '</svg>' + t + '</a>'; };
+  function paint() {
+    var top = document.querySelector('#kz-me .kz-top49'); if (!top) return;
+    var prof = top.querySelector('.kzpb-profcard'), stats = top.querySelector('.kzpb-stats');
+    if (!prof || !stats) return;
+    var box = top.querySelector('.kzhv');
+    if (!box) { box = document.createElement('div'); box.className = 'kzhv'; top.insertBefore(box, prof); }
+    [prof, stats].forEach(function (e) { e.classList.add('kzhv-hide'); });
+    // hide "Your stuff" (its two links are Dashboard tiles now)
+    [].forEach.call(top.querySelectorAll('.kz-set-h'), function (p) { if (/your stuff/i.test(p.textContent)) { p.classList.add('kzhv-hide'); var n = p.nextElementSibling; if (n && n.tagName === 'NAV') n.classList.add('kzhv-hide'); } });
+    var earned = (stats.querySelector('b') || {}).textContent || '0';
+    var name = (prof.querySelector('.kz-set-id b') || {}).textContent || K.get('username', '') || '';
+    var days = K.daysShownUp ? K.daysShownUp() : 0, streak = K.streak ? K.streak() : 0;
+    var k66 = ''; try { var s = K.k66 && K.k66.state && K.k66.state(); if (s && s.run) k66 = 'Kaizen 66 · Day ' + Math.min(66, s.run.covered || 0) + ' of 66'; } catch (e) {}
+    var wkh = '', c = chart(), rates = (K.pathRates ? K.pathRates() : []).filter(function (p) { return p.goals; });
+    var sig = [wkh, name, earned, days, streak, k66, ui.r, ui.m, c.sig, JSON.stringify(rates.map(function (p) { return p.rate; }))].join('|');
+    if (box.__sig === sig) return; box.__sig = sig;
+    var av = prof.querySelector('.kz-set-av');
+    box.innerHTML =
+      '<div class="kzhv-prof"><button type="button" class="kzhv-av" aria-label="Change photo or name"></button><div><p class="kzhv-nm">' + esc(name) + '</p>' +
+      '<div class="kzhv-st"><span>Days<b>' + days + '</b></span><span>Streak<b>' + streak + '</b></span></div></div></div>' +
+      (k66 ? '<p class="kzhv-k66">' + k66 + '</p>' : '') +
+      '<div class="kzhv-chh"><h2>' + c.shown + ' <span>' + esc(c.shown === 1 ? c.met[3] : c.met[2]) + ' ' + c.when + '</span></h2>' + '<div class="kzhv-chips">' + [4, 0, 1, 2, 3].map(function (i) { var m = METRICS[i]; return '<button type="button" data-kzhv-m="' + i + '" class="' + (i === ui.m ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>' + '<button type="button" class="kzhv-rng" data-kzhv-r>' + RSHORT[ui.r] + '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
+      c.html +
+      '<h2 class="kzhv-h">Dashboard</h2><div class="kzhv-grid">' + tile('/pages/profile', 'stats', 'Progress') + tile('/pages/my-goals', 'goals', 'Goals') + tile('/pages/journal', 'journal', 'Journal') + tile('/pages/calendar?only=ms', 'ach', 'Achievements') + '</div>' +
+      effort();   // Dec 3 · James: under the Dashboard
+    var avb = box.querySelector('.kzhv-av');
+    if (av) { var cl = av.cloneNode(true); cl.removeAttribute('id'); avb.appendChild(cl); } else avb.textContent = (name || '?').charAt(0);
+  }
+  function sheet() {
+    var s = document.createElement('div'); s.className = 'kzhv-sh'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'Time range');
+    s.innerHTML = '<div><i class="gr"></i>' + RANGES.map(function (r, i) { return '<button type="button" data-i="' + i + '">' + r[1] + (i === ui.r ? '<b>✓</b>' : '') + '</button>'; }).join('') + '</div>';
+    var pm = function (on) { try { window.webkit.messageHandlers.kaizen.postMessage({ type: 'pageScroll', on: on }); } catch (er) {} };
+    document.body.appendChild(s); pm(false); requestAnimationFrame(function () { s.classList.add('on'); });   // tab bar steps aside like other sheets
+    var close = function () { s.classList.remove('on'); pm(true); setTimeout(function () { s.remove(); }, 260); };
+    s.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { ui.r = +b.getAttribute('data-i'); selW = -1; try { localStorage.setItem('kzhv_ui3', JSON.stringify(ui)); } catch (er) {} paint(); } if (b || e.target === s) close(); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-kzhv-r],[data-kzhv-m],.kzhv-av'); if (!t) return;
+    if (t.classList.contains('kzhv-av')) { var b = document.querySelector('#kz-me .kz-set-prof'); if (b) b.click(); return; }
+    if (t.hasAttribute('data-kzhv-r')) { sheet(); return; } else { ui.m = +t.getAttribute('data-kzhv-m'); selW = -1; }
+    try { localStorage.setItem('kzhv_ui3', JSON.stringify(ui)); } catch (er) {}
+    paint();
+  });
+  var pend = 0;
+  function toEnd() { [].forEach.call(document.querySelectorAll('.kzhv-sc[data-end]'), function (sc) { sc.removeAttribute('data-end'); sc.scrollLeft = sc.scrollWidth; }); }
+  new MutationObserver(function () { if (pend) return; pend = 1; requestAnimationFrame(function () { pend = 0; paint(); toEnd(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', paint); document.addEventListener('kz:changed', paint); window.addEventListener('pageshow', paint);
+})();
+
+} catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzbio-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: the "Kaizen 66 · Day 26 of 66" line under the profile is gone. In its place a bio you write and edit:
+   who you want to be a year from now, your testament. Saved on the phone (K 'bio'). Tap it to edit in a sheet. */
+  if (window.__kzbio) return; window.__kzbio = 1;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<60;i++) Q+=':not(#Q)';
+  function K(){ return window.KZ||window.K; }
+  function get(){ try{ return String(K().get('bio')||''); }catch(e){ return ''; } }
+  function put(v){ try{ K().set('bio', v); }catch(e){} }
+  function post(m){ try{ window.webkit.messageHandlers.kaizen.postMessage(m); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var M='html body'+Q;
+  var css=M+' .kzhv-k66{display:none!important}'+
+    '.kzbio{display:block;width:100%;text-align:left;margin:14px 0 4px;padding:0;background:none;border:0;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}'+
+    '.kzbio-t{font-size:15px;line-height:1.45;color:#EBEBF5;white-space:pre-wrap;word-wrap:break-word;margin:0}'+
+    '.kzbio-e{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#8E8E93}'+
+    '.kzbio.empty{border:1.5px dashed #3A3A3C;border-radius:16px;padding:14px 16px}'+
+    '.kzbio.empty .kzbio-t{color:#8E8E93}.kzbio.empty .kzbio-e{color:'+OR+'}'+
+    '.kzbio-sh{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,0);transition:background .25s ease}'+
+    '.kzbio-sh.on{background:rgba(0,0,0,.55)}'+
+    '.kzbio-pn{background:#1C1C1E;border-radius:24px 24px 0 0;padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}'+
+    '.kzbio-sh.on .kzbio-pn{transform:none}'+
+    '.kzbio-gr{width:36px;height:5px;border-radius:3px;background:#48484A;margin:0 auto 12px}'+
+    '.kzbio-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}'+
+    '.kzbio-hd button{background:none;border:0;padding:6px 0;font-size:16px;color:#8E8E93;font-family:inherit}'+
+    '.kzbio-hd button.sv{color:'+OR+';font-weight:700}'+
+    '.kzbio-hd b{font-size:17px;font-weight:700;color:#fff}'+
+    '.kzbio-hint{font-size:14px;color:#8E8E93;margin:0 0 10px;line-height:1.4}'+
+    '.kzbio-ta{display:block;width:100%;box-sizing:border-box;min-height:220px;max-height:46vh;resize:none;background:#2C2C2E;border:0;border-radius:14px;padding:14px;color:#fff;font:400 16px/1.45 inherit;font-family:inherit;outline:none}'+
+    M+' .kzbio-ta,'+M+' .kzbio-ta:focus{border:0!important;outline:none!important;box-shadow:none!important}'+'.kzbio-n{text-align:right;font-size:12px;color:#636366;margin-top:6px}';
+  var st=document.createElement('style'); st.id='kzbio-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+
+  var MAX=600;
+  function paint(){
+    var hv=document.querySelector('.kzhv'), prof=hv&&hv.querySelector('.kzhv-prof'); if(!prof) return;
+    var b=hv.querySelector('.kzbio');
+    if(!b){ b=document.createElement('button'); b.type='button'; b.className='kzbio'; b.addEventListener('click',open); }
+    if(b.previousElementSibling!==prof) prof.parentNode.insertBefore(b, prof.nextSibling);
+    var v=get().trim(), html=v?'<p class="kzbio-t">'+esc(v)+'</p><span class="kzbio-e">Edit</span>':'<p class="kzbio-t">Who do you want to be a year from now?</p><span class="kzbio-e">Write your bio ›</span>';
+    if(b.getAttribute('data-v')!==v){ b.setAttribute('data-v',v); b.innerHTML=html; b.classList.toggle('empty',!v); }
+  }
+  function open(){
+    if(document.querySelector('.kzbio-sh')) return;
+    var sh=document.createElement('div'); sh.className='kzbio-sh'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true');
+    sh.innerHTML='<div class="kzbio-pn"><div class="kzbio-gr"></div><div class="kzbio-hd"><button type="button" data-x="c">Cancel</button><b>Your bio</b><button type="button" class="sv" data-x="s">Save</button></div>'+
+      '<p class="kzbio-hint">Write it like it\'s already true. Who are you a year from now? How do you spend your days, what do you stand for?</p>'+
+      '<textarea class="kzbio-ta" maxlength="'+MAX+'" placeholder="A year from now I am..."></textarea><div class="kzbio-n"></div></div>';
+    document.body.appendChild(sh);
+    var ta=sh.querySelector('textarea'), n=sh.querySelector('.kzbio-n');
+    ta.value=get(); function cnt(){ n.textContent=ta.value.length+' / '+MAX; } cnt(); ta.addEventListener('input',cnt);
+    post({type:'pageScroll',on:false});
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ sh.classList.add('on'); setTimeout(function(){ try{ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){} },280); }); });
+    function close(){ sh.classList.remove('on'); ta.blur(); setTimeout(function(){ post({type:'pageScroll',on:true}); },120); setTimeout(function(){ sh.remove(); },340); }
+    sh.addEventListener('click',function(e){
+      var x=e.target.closest('[data-x]'); if(x){ if(x.getAttribute('data-x')==='s'){ put(ta.value.trim().slice(0,MAX)); paint(); try{navigator.vibrate(8)}catch(er){} } close(); return; }
+      if(e.target===sh) close();
+    });
+  }
+  window.KZopenBio=open;
+  var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; try{paint()}catch(e){} }); }
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var t=ms[i].target; if(t.closest&&t.closest('.kzbio,.kzbio-sh')) continue; soon(); return; } }).observe(document.documentElement,{childList:true,subtree:true});
+  soon(); setTimeout(soon,500); setTimeout(soon,1500);
+})();}catch(kzbioErr){setTimeout(function(){throw kzbioErr},0)}
+
+/* ==== kzme1-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James picked Me mockup 1: one profile card (photo, name, days + streak, your bio inside it), the chart, then the
+   Dashboard as a list where each line says what's going on there. Settings moved behind a gear in the header: a Settings page
+   with Profile, Your plan, Daily nudges, Feel and Data. Every row drives the real control (nothing is a dummy). */
+  if (window.__kzme1) return; window.__kzme1 = 1;
+  var K=window.KZ; if(!K) return;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<300;i++) Q+=':not(#Q)';
+  var M='html body #kz-me'+Q, F='var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  function post(m){ try{ window.webkit.messageHandlers.kaizen.postMessage(m); }catch(e){} }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var css=
+    M+' .kz-set-h,'+M+' .kz-set-card,'+M+' .kz-set-legal{display:none!important}'+
+    // Dec 4 b · James went with Me mockup 2: profile row (photo, name, bio line, settings cog on the right), a strip of four
+    // stats, the chart, then the Dashboard as 2×2 tiles that each say what's going on there.
+    M+' .kzhv-prof{position:relative;padding:6px 44px 2px 0!important;gap:14px!important}'+
+    M+' .kzhv-av{width:56px!important;height:56px!important}'+
+    M+' .kzhv-nm{font:700 22px/1.2 '+F+'!important;margin:0!important}'+
+    M+' .kzhv-st{display:none!important}'+
+    M+' .kzbio{margin:6px 0 0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}'+
+    M+' .kzbio .kzbio-t{font-size:14px!important;color:#8E8E93!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'+
+    M+' .kzbio.empty .kzbio-t{display:none!important}'+
+    M+' .kzbio .kzbio-e{margin-top:2px!important}'+
+    M+' .kzbio.empty .kzbio-e{margin-top:0!important;font-size:14px!important}'+
+    M+' .kzme-cog{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}'+
+    M+' .kzme-cog svg{width:21px;height:21px}'+
+    M+' .kzhv-chh h2{display:none!important}'+M+' .kzhv-chh{justify-content:flex-end!important}'+   // Dec 4 g · James picked option 2: filter chips and the range share one row above the chart
+    M+' .kzhv-chh{align-items:center!important;justify-content:space-between!important;margin:20px 0 12px!important;gap:8px!important}'+
+    M+' .kzhv-chh .kzhv-chips{flex:1 1 auto!important;min-width:0!important;margin:0!important;padding-right:14px!important;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}'+
+    M+' .kzhv-chh .kzhv-chips::-webkit-scrollbar{display:none}'+
+    M+' .kzhv-chh .kzhv-chips button{padding:8px 13px!important;font-weight:600!important;font-size:14px!important}'+
+    M+' .kzhv-chh .kzhv-rng{flex:none!important;background:#1C1C1E!important;border-radius:20px!important;padding:8px 12px!important;font:600 14px/1 '+F+'!important;color:'+OR+'!important}'+
+   // Dec 4 · James: no "22 check-offs this week" line
+    M+' .kzme-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}'+
+    M+' .kzme-strip div{background:#111;border-radius:14px;padding:10px 4px;text-align:center}'+
+    M+' .kzme-strip b{display:block;font:800 20px/1.1 '+F+';color:#fff;font-variant-numeric:tabular-nums}'+
+    M+' .kzme-strip b.or{color:'+OR+'}'+
+    M+' .kzme-strip span{display:block;margin-top:3px;font:500 11px/1.2 '+F+';color:#8E8E93;white-space:nowrap;letter-spacing:-.2px}'+M+' .kzme-strip div{display:flex;flex-direction:column;justify-content:center}'+
+    M+' .kzhv-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;background:none!important;padding:0!important}'+
+    M+' .kzhv-tile{background:#111!important;border-radius:18px!important;height:auto!important;min-height:104px;padding:14px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;border:0!important}'+
+    M+' .kzhv-tile svg{stroke:'+OR+'!important;width:20px!important;height:20px!important}'+
+    M+' .kzhv-tile .kzme-tx{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}'+
+    M+' .kzhv-tile .kzme-tx b{font:700 15px/1.2 '+F+';color:#fff}'+
+    M+' .kzhv-tile .kzme-tx small{font:500 11px/1.3 '+F+';color:#8E8E93;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+    M+' .kzhv-tile .kzme-tx small.hot{color:'+OR+'}'+
+    'html body'+Q+' .kzme-gear{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:none;padding:0;color:#fff;-webkit-tap-highlight-color:transparent}'+
+    'html body'+Q+' .kzme-gear svg{width:22px;height:22px}'+
+    '.kzst{position:fixed;inset:0;z-index:60;background:#000;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:'+F+'}'+
+    '.kzst.on{transform:none}'+
+    '.kzst-top{position:sticky;top:0;z-index:2;background:#000;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 8px}'+
+    '.kzst-top button{background:none;border:0;color:#fff;padding:6px;display:flex}'+
+    '.kzst-top b{font:700 26px/1.2 '+F+'}'+
+    '.kzst-in{padding:0 16px calc(var(--tabh,90px) + 40px)}'+
+    '.kzst h3{font:600 13px/1 '+F+';color:#8E8E93;text-transform:uppercase;letter-spacing:.04em;margin:20px 4px 8px}'+
+    '.kzst-g{background:#111;border-radius:16px;padding:0 14px}'+
+    '.kzst-r{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0;border:0;border-top:1px solid #1C1C1E;background:none;color:#fff;font:400 16px/1.2 '+F+';text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}'+
+    '.kzst-g>.kzst-r:first-child{border-top:0}'+
+    '.kzst-r em{font-style:normal;color:#8E8E93;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}'+
+    '.kzst-r em::after{content:" ›";color:#48484A}'+
+    '.kzst-r.sw em::after{content:none}'+
+    '.kzst-r.dg{color:#FF453A}'+
+    '.kzst-sw{flex:none;width:50px;height:30px;border-radius:15px;background:#3A3A3C;position:relative;transition:background .2s}'+
+    '.kzst-sw::after{content:"";position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}'+
+    '.kzst-sw.on{background:'+OR+'}.kzst-sw.on::after{transform:translateX(20px)}'+
+    '.kzst-leg{text-align:center;margin:22px 0 0;font:400 13px/1.6 '+F+';color:#636366}.kzst-leg a{color:#8E8E93;text-decoration:none}';
+  var st=document.createElement('style'); st.id='kzme1-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+
+  // ---------- live lines on the dashboard ----------
+  function weekHabits(){
+    var done=K.get('done',{})||{}, t=K.today(), tk=K.key(t), dow=(t.getDay()+6)%7, due=0, hit=0;
+    (K.goals?K.goals():[]).forEach(function(g){
+      if(g.archived||g.kind==='long'||g.kind==='todo') return; var dm=done[g.id]||{};
+      for(var i=0;i<=dow;i++){ var k=K.key(K.addDays(t,i-dow)), on=!!dm[k], ok=true;
+        try{ if(K.dueOn) ok=K.dueOn(g,k)!==false; }catch(e){}
+        if(g.created&&k<g.created) ok=false; if(k===tk&&!on) ok=false;
+        if(ok||on){ due++; if(on) hit++; } }
+    });
+    return due?Math.round(100*hit/due):null;
+  }
+  function goalLine(){
+    var gs=(K.goals?K.goals():[]).filter(function(g){return !g.archived&&g.kind==='long';});
+    if(!gs.length) return 'No goals yet';
+    var best=null; gs.forEach(function(g){ var p={n:0,t:0}; try{p=K.bd.prog(g);}catch(e){} if(p.t&&p.n<p.t&&(!best||p.n/p.t>best.p.n/best.p.t)) best={g:g,p:p}; });
+    return best? best.g.name+' · '+best.p.n+' of '+best.p.t+' steps' : gs.length+' goal'+(gs.length===1?'':'s');
+  }
+  function lines(){
+    var hp=weekHabits(), j=K.get('journal',{})||{}, jt=!!j[K.key(K.today())];
+    return { '/pages/profile':[hp==null?'Your week at a glance':hp+'% of habits this week',false],
+      '/pages/my-goals':[goalLine(),false],
+      '/pages/journal':[jt?'Today’s reflection written ✓':'Today’s question is waiting',!jt],
+      '/pages/calendar?only=ms':['Your medals and milestones',false] };
+  }
+  function dash(){
+    var L=lines();
+    [].forEach.call(document.querySelectorAll('#kz-me .kzhv-tile'),function(a){
+      var h=a.getAttribute('href'), l=L[h]; if(!l) return;
+      var tx=a.querySelector('.kzme-tx');
+      if(!tx){ var label=''; [].slice.call(a.childNodes).forEach(function(n){ if(n.nodeType===3){ label+=n.textContent; n.remove(); } });
+        tx=document.createElement('span'); tx.className='kzme-tx'; tx.innerHTML='<b>'+esc(label.trim())+'</b><small></small>'; a.appendChild(tx); }
+      var sm=tx.querySelector('small'); if(sm.textContent!==l[0]) sm.textContent=l[0]; if(sm.classList.contains('hot')!==l[1]) sm.classList.toggle('hot',l[1]);
+    });
+  }
+
+  // ---------- gear + Settings page ----------
+  var GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  function weekAll(){
+    var done=K.get('done',{})||{}, t=K.today(), dow=(t.getDay()+6)%7, ws=K.key(K.addDays(t,-dow)), tk=K.key(t), n=0;
+    Object.keys(done).forEach(function(g){ Object.keys(done[g]||{}).forEach(function(k){ if(done[g][k]&&k>=ws&&k<=tk) n++; }); });
+    try{ (K.todos?K.todos():[]).forEach(function(x){ if(x.done&&x.done>=ws&&x.done<=tk) n++; }); }catch(e){}
+    return n;
+  }
+  function gear(){
+    var me=document.getElementById('kz-me'); if(!me) return;
+    var old=document.querySelector('#kz-header .kzme-gear'); if(old) old.remove();
+    var prof=me.querySelector('.kzhv-prof');
+    if(prof&&!prof.querySelector('.kzme-cog')){ var b=document.createElement('button'); b.type='button'; b.className='kzme-cog'; b.setAttribute('aria-label','Settings'); b.innerHTML=GEAR; b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(); }); prof.appendChild(b); }
+    var hv=me.querySelector('.kzhv'); if(!hv||!prof) return;
+    var sts=prof.querySelectorAll('.kzhv-st b'), days=sts[0]?sts[0].textContent:'0', streak=sts[1]?sts[1].textContent:'0';
+    var k6=(hv.querySelector('.kzhv-k66')||{}).textContent||'', km=/Day\s+(\d+)/.exec(k6), k66=km?km[1]:'–';
+    var html='<div><b>'+esc(days)+'</b><span>Days</span></div><div><b class="or">'+esc(streak)+'</b><span>Streak</span></div><div><b>'+weekAll()+'</b><span>Done this week</span></div><div><b>'+k66+'</b><span>Kaizen 66</span></div>';
+    var sp=hv.querySelector('.kzme-strip'), after=hv.querySelector('.kzbio')||prof;
+    if(!sp){ sp=document.createElement('div'); sp.className='kzme-strip'; }
+    if(sp.previousElementSibling!==after) after.parentNode.insertBefore(sp,after.nextSibling);
+    if(sp.innerHTML!==html) sp.innerHTML=html;
+  }
+  function q(s){ return document.querySelector(s); }
+  function soundOn(){ var c=q('#kz-me [data-kz-sound]'); return !!(c&&c.checked); }
+  function remState(){ var e=q('#kz-me [data-kz-rem-state]'); return e?e.textContent.trim():''; }
+  function areasN(){ try{ return (K.PATHS||[]).length; }catch(e){ return 0; } }
+  function sw(on){ return '<span class="kzst-sw'+(on?' on':'')+'"></span>'; }
+  function body(){
+    var nm=(q('#kz-me [data-m="name"]')||{}).textContent||''; var bio=String(K.get('bio','')||'').trim(); var an=areasN();
+    var leg=[].map.call(document.querySelectorAll('#kz-me .kz-set-legal a'),function(a){return '<a href="'+esc(a.getAttribute('href'))+'">'+esc(a.textContent)+'</a>';}).join(' · ');
+    return '<h3>Profile</h3><div class="kzst-g"><button class="kzst-r" data-a="prof"><span>Name</span><em>'+esc(nm.trim()||'Add')+'</em></button><button class="kzst-r" data-a="bio"><span>Your bio</span><em>'+(bio?'Edit':'Write it')+'</em></button></div>'+
+      '<h3>Your plan</h3><div class="kzst-g"><button class="kzst-r" data-a="areas"><span>Areas</span><em>'+(an?an+' areas':'Edit')+'</em></button><a class="kzst-r" href="/pages/my-goals"><span>Manage goals</span><em></em></a></div>'+
+      '<h3>Daily nudges</h3><div class="kzst-g"><button class="kzst-r" data-a="rem"><span>Reminders</span><em>'+esc(remState()||'Set up')+'</em></button><button class="kzst-r sw" data-a="aq"><span>Quote of the day each morning</span>'+sw(K.get('autoQuote',true)!==false)+'</button><button class="kzst-r sw" data-a="aqq"><span>Question at 6 PM</span>'+sw(K.get('autoQuestion',true)!==false)+'</button></div>'+
+      '<h3>Feel</h3><div class="kzst-g"><button class="kzst-r sw" data-a="snd"><span>Sound effects</span>'+sw(soundOn())+'</button></div>'+
+      '<h3>Your data</h3><div class="kzst-g"><button class="kzst-r" data-a="exp"><span>Export my data</span><em>'+esc(((q('#kz-me [data-kz-backup-when]')||{}).textContent||'').trim())+'</em></button><button class="kzst-r" data-a="res"><span>Restore from a backup</span><em></em></button><button class="kzst-r dg" data-a="del"><span>Delete my data</span></button></div>'+
+      '<p class="kzst-leg">'+leg+'</p>';
+  }
+  var pg=null;
+  function render(){ if(pg) pg.querySelector('.kzst-in').innerHTML=body(); }
+  function open(){
+    if(pg) return;
+    pg=document.createElement('div'); pg.className='kzst'; pg.setAttribute('role','dialog'); pg.setAttribute('aria-label','Settings');
+    pg.innerHTML='<div class="kzst-top"><button type="button" data-a="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Settings</b></div><div class="kzst-in"></div>';
+    document.body.appendChild(pg); render();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ pg&&pg.classList.add('on'); }); });
+    pg.addEventListener('click',act);
+    var sx=0,sy=0; pg.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+    pg.addEventListener('touchend',function(e){ var t=e.changedTouches[0]; if(sx<40&&t.clientX-sx>80&&Math.abs(t.clientY-sy)<60) close(); },{passive:true});   // swipe from the left edge = back
+  }
+  function close(){ if(!pg) return; var p=pg; pg=null; p.classList.remove('on'); setTimeout(function(){ p.remove(); },340); }
+  window.KZopenSettings=open;
+  function click(s){ var e=q(s); if(e){ e.click(); return true; } return false; }
+  function act(e){
+    var r=e.target.closest('[data-a]'); if(!r) return; var a=r.getAttribute('data-a');
+    if(a==='back'){ close(); return; }
+    if(a==='prof'){ close(); setTimeout(function(){ var p=q('#kz-me .kz-set-prof'); if(p){ var card=p.closest('.kz-set-card'); if(card) card.style.setProperty('display','block','important'); p.click(); var pn=q('#kz-me-panel'); if(pn&&!pn.hidden){ card.scrollIntoView({behavior:'smooth',block:'center'}); var ip=q('#kz-me-name'); ip&&ip.focus(); } } },340); return; }
+    if(a==='bio'){ if(window.KZopenBio) window.KZopenBio(); return; }
+    if(a==='areas'){ if(window.KZopenAreas) window.KZopenAreas(function(){ render(); }); return; }
+    if(a==='rem'){ if(!click('#kz-me [data-kz-open-reminders]')&&K.openReminders) K.openReminders(); return; }
+    if(a==='aq'){ K.set('autoQuote', K.get('autoQuote',true)===false); render(); return; }
+    if(a==='aqq'){ K.set('autoQuestion', K.get('autoQuestion',true)===false); render(); return; }
+    if(a==='snd'){ var c=q('#kz-me [data-kz-sound]'); if(c){ c.click(); } setTimeout(render,30); return; }
+    if(a==='exp'){ click('#kz-me [data-kz-backup]'); setTimeout(render,400); return; }
+    if(a==='res'){ click('#kz-me [data-kz-restore]'); return; }
+    if(a==='del'){ if(!click('#kz-me [data-kz-open-delete]')&&K.openDelete) K.openDelete(); return; }
+  }
+  document.addEventListener('kz:changed',function(){ if(pg) render(); });
+  // the profile editor opened from Settings folds away again when you're done
+  document.addEventListener('submit',function(e){ if(e.target.closest&&e.target.closest('#kz-me .kz-set-name')) setTimeout(function(){ var c=q('#kz-me .kz-set-card'); if(c) c.style.removeProperty('display'); },300); },true);
+
+  var pend=0; function tick(){ if(pend) return; pend=1; requestAnimationFrame(function(){ pend=0; try{ gear(); dash(); }catch(e){} }); }
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var t=ms[i].target; if(t.closest&&t.closest('.kzst,.kzme-tx,.kzme-strip,.kzme-cog')) continue; tick(); return; } }).observe(document.documentElement,{childList:true,subtree:true});
+  tick(); document.addEventListener('DOMContentLoaded',tick); window.addEventListener('pageshow',tick);
+})();}catch(kzme1Err){setTimeout(function(){throw kzme1Err},0)}

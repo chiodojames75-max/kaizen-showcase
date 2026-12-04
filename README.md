@@ -1,25 +1,27 @@
 # Kaizen
 
-An iPhone app for organizing daily habits and long-term goals. Built and published by its founder under Kaizen Grow LLC.
+An iPhone app for organizing daily habits and goals. Built and published by its founder under Kaizen Grow LLC.
 
 **Status:** in development. Preparing for TestFlight and the App Store.
 
 <p>
   <img src="docs/screenshots/01_today_1320x2868.png" width="150" alt="Today screen">
-  <img src="docs/screenshots/02_kaizen66_1320x2868.png" width="150" alt="Kaizen 66 screen">
-  <img src="docs/screenshots/03_plan_1320x2868.png" width="150" alt="Plan screen">
-  <img src="docs/screenshots/04_progress_1320x2868.png" width="150" alt="Progress screen">
-  <img src="docs/screenshots/05_journal_1320x2868.png" width="150" alt="Journal screen">
+  <img src="docs/screenshots/02_plan_1320x2868.png" width="150" alt="Plan screen">
+  <img src="docs/screenshots/03_progress_1320x2868.png" width="150" alt="Progress screen">
+  <img src="docs/screenshots/04_goals_1320x2868.png" width="150" alt="My goals screen">
+  <img src="docs/screenshots/05_me_1320x2868.png" width="150" alt="Me screen">
 </p>
 
 ## What it does
 
-- **Today:** one simple list for the whole day: the habit you're building, habits, goals, things you're quitting, and to-dos. Type a to-do straight into the list, hold to drag it, swipe to edit or delete.
+- **Today:** one list for the whole day: your Kaizen 66 habit, habits (with a live streak flame), goals, and to-dos. Add anything from the orange + in the header.
 - **Kaizen 66:** pick one habit and give it 66 days. Each check-off climbs a mountain, and checkpoints earn shields that protect the run.
-- **Plan:** plan any day of the week, check tasks off in any order, and drag to reorder.
-- **Quit:** track something you're cutting out, with an evening check-in.
-- **Progress:** a balance view across the areas of your life, a calendar where each day shows how it actually went, and milestones.
+- **Plan:** a week of day tiles, tasks grouped by part of the day, "Plan tomorrow" in one tap, drag to reorder.
+- **My goals:** Goals, Habits, and Quit in one place, with a roadmap of steps on every goal and a calendar on each habit that shows done days in green and missed days in red.
+- **Progress:** this week's habits at a glance and how far each goal has come.
+- **Me:** a bio for who you want to be in a year, an activity chart from one week to all time, achievements as a roadmap, and settings.
 - **Journal:** a daily question, notes, and saved quotes. Type or dictate.
+- **Reminders:** they list only what's left and stop once you're done for the day.
 
 ## Privacy
 
@@ -49,6 +51,7 @@ A few things that came out of testing:
 - Replaced streak resets with shields after deciding a single missed day shouldn't erase weeks of progress.
 - Simplified the whole app in November 2026 after using it daily: one list on Today, one accent color, and only Kaizen 66 kept as a game.
 - Rebuilt drag-to-reorder on iPhone so holding a row never fights the page's scrolling.
+- Redesigned every main screen in December 2026 from side-by-side mockups, one flat dark look with a single orange accent, and fixed reminders that could cancel each other.
 
 ## Project structure
 

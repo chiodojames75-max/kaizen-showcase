@@ -49,7 +49,7 @@
     })();
     function go() {
       var s = sc(); s.classList.add('kzfx-run');
-      var ft = document.createElement('span'); ft.className = 'kzfx-ft'; ft.textContent = '+' + STEP + ' ft'; ft.setAttribute('aria-hidden', 'true'); s.appendChild(ft);
+      var ft = document.createElement('span'); ft.className = 'kzfx-ft'; ft.textContent = '+1 day'; ft.setAttribute('aria-hidden', 'true'); s.appendChild(ft);
       var st0 = pathOf().getPointAtLength(L0), Z = 1, zin = now(); cam.ox = st0.x; cam.oy = st0.y;
       [].forEach.call(s.querySelectorAll('.kzmx-puck, .kzmx-lab.you'), function (q) { q.__live = 1; q.__lx = st0.x; q.__ly = st0.y; });
       (function zoomIn() { var u = Math.min(1, (now() - zin) / 550); Z = 1 + (ZK - 1) * ease.inOut(u); cam.k = Z; camApply(); setNum(n0); if (u < 1) requestAnimationFrame(zoomIn); else { t0 = now(); frame(); } })();

@@ -316,7 +316,7 @@ window.KZ = (function () {
   };
   var fmtShort = function (k) { return new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
   K.goalFt = function (g) { var o = null; try { o = K.mtn && K.mtn(g.id || g); } catch (e) {} return o && o.kind === 'climb' ? (o.total || 0) * 131 : null; };
-  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + (ft != null ? ' · ' + ft.toLocaleString() + ' ft climbed' : '') + ' · since ' + fmtShort(s.since); };
+  K.goalStatLine = function (g) { var s = K.goalStats(g), ft = K.goalFt(g); return s.done + (s.done === 1 ? ' day' : ' days') + ' done' + '' + ' · since ' + fmtShort(s.since); };
   K.noteBoxHTML = function (g, day) {
     day = day || K.key(K.today()); var v = K.gnotes(g.id)[day] || '';
     return '<div class="kz-gnote" data-gnote="' + g.id + '" data-day="' + day + '"><label class="kz-label" for="kz-gn-' + g.id + '-' + day + '">Today’s note</label>' +
@@ -3687,7 +3687,7 @@ window.KZ = (function () {
   var K = window.KZ; if (!K || K.__kzach2) return; K.__kzach2 = 1;
   var MORE = [[10, '10 days', 'Double digits. Keep going.'], [45, '45 days', 'Forty-five days. Over halfway to a habit.'], [75, '75 days', 'Seventy-five days. Past the habit line.'],
     [120, '4 months', 'Four months of showing up.'], [150, '150 days', 'One hundred fifty days. Rare air.'], [200, '200 days', 'Two hundred days. This is just who you are.'],
-    [250, '250 days', 'Two hundred fifty days.'], [300, '300 days', 'Three hundred days. Almost a year.'], [500, '500 days', 'Five hundred days.'], [730, '2 years', 'Two years. Ancient.'], [1000, '1,000 days', 'One thousand days.']];
+    [250, '250 days', 'Two hundred fifty days.'], [300, '300 days', 'Three hundred days. Almost a year.'], [500, '500 days', 'Five hundred days.'], [730, '2 years', 'Two years. Ancient.'], [1000, '1,000 days', 'One thousand days.'], [2, '2 days', 'Two days in a row. That is how it starts.'], [4, '4 days', 'Four days. You keep coming back.'], [6, '6 days', 'Six days. One more and it is a week.'], [15, '15 days', 'Fifteen days. Halfway through the month.'], [25, '25 days', 'Twenty-five days of showing up.'], [35, '5 weeks', 'Five weeks. This is real now.'], [40, '40 days', 'Forty days. Most people never get here.'], [60, '2 months', 'Two months of small steps.'], [80, '80 days', 'Eighty days. Past the habit line.'], [90, '3 months', 'Three months. A whole season.'], [110, '110 days', 'One hundred ten days.'], [130, '130 days', 'One hundred thirty days.'], [140, '20 weeks', 'Twenty weeks.'], [160, '160 days', 'One hundred sixty days.'], [220, '220 days', 'Two hundred twenty days.'], [270, '9 months', 'Nine months of getting better.'], [330, '330 days', 'Almost a year.'], [400, '400 days', 'Four hundred days.'], [450, '450 days', 'Four hundred fifty days.'], [550, '550 days', 'Five hundred fifty days.'], [600, '600 days', 'Six hundred days.'], [650, '650 days', 'Six hundred fifty days.'], [800, '800 days', 'Eight hundred days.'], [900, '900 days', 'Nine hundred days.'], [1095, '3 years', 'Three years.'], [1460, '4 years', 'Four years.'], [1825, '5 years', 'Five years. Legendary.']];
   function extend() {
     var M = K.MILESTONES; if (!Array.isArray(M) || M.__kzs) return;
     MORE.forEach(function (m) { if (!M.some(function (x) { return x[0] === m[0]; })) M.push(m); });

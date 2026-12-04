@@ -616,3 +616,627 @@
 })();
 
 } catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzsheeth-1201.js ==== */
+;try {
+/* Dec 1 · James's screen recording: the add sheet jumped when switching Long-term / Daily habit / To-do / Quit (each has a
+   different height). The panel now glides to its new height instead of snapping, even if its content arrives in steps. */
+(function () {
+  if (window.__kzsheeth) return; window.__kzsheeth = 1;
+  function top(p) { return p.getBoundingClientRect().top; }
+  function nat(p) { return p.offsetTop; }   // position without any running transform
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('.kz-kindseg button, .kz-kindseg [role=tab]'); if (!s) return;
+    var p = s.closest('.kz-sheet-in'); if (!p || !p.animate) return;
+    var last = nat(p), anim = null, t0 = performance.now(), bg = getComputedStyle(p).backgroundColor, sh = '0 700px 0 0 ' + bg;
+    (function watch() {
+      var n = nat(p);
+      if (n !== last) {
+        var d = last - n;   // it was drawn at its old spot until now
+        if (anim) { try { d = top(p) - p.parentElement.getBoundingClientRect().top - n; anim.cancel(); } catch (x) {} }   // mid-glide: start from where it is
+        if (Math.abs(d) >= 4) { try { anim = p.animate([{ transform: 'translateY(' + d + 'px)', boxShadow: sh }, { transform: 'translateY(0)', boxShadow: sh }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (x) {} }
+        last = n;
+      }
+      if (performance.now() - t0 < 600) requestAnimationFrame(watch);
+    })();
+  }, true);
+})();
+
+} catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzthemefix-1203.js ==== */
+;try {
+/* Dec 3 · James (screenshots): pieces still in the old gold/red look.
+   - My goals: roadmap checks, bars, rings and labels were gold, "Overdue" red → black/white with the one orange accent.
+   - Journal: the "A month ago you wrote" card (orange bar + spaced caps) → a plain card like the rest.
+   - Progress page opened with ?only=bals (Me → Statistics: balance of your life) or ?only=ms (Me → Achievements) shows just that part. */
+(function () {
+  if (window.__kzthemefix) return; window.__kzthemefix = 1;
+  var P = location.pathname, OR = '#FF7A2E';
+  function rgb(s) { var m = String(s).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/); return m ? [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]] : null; }
+  function gold(c) { return c && c[3] > 0.05 && c[0] > 150 && c[1] > 110 && c[1] < 225 && c[2] < 140 && c[0] - c[2] > 70 && c[0] - c[1] < 90 && c[1] - c[2] > 40; }
+  function red(c) { return c && c[3] > 0.05 && c[0] > 220 && c[1] < 120 && c[2] < 110; }
+  function hasGold(s) { var re = /rgba?\([^)]*\)/g, m; while ((m = re.exec(s))) if (gold(rgb(m[0]))) return true; return false; }
+  function recolor(root) {
+    var els = root.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i]; if (e.__kzrc) continue;
+      var cs = getComputedStyle(e), st = e.style, hit = false;
+      if (gold(rgb(cs.color))) { st.setProperty('color', /uppercase/.test(cs.textTransform) || parseFloat(cs.letterSpacing) > 1 ? '#8E8E93' : '#8E8E93', 'important'); hit = true;
+        if (/uppercase/.test(cs.textTransform) || parseFloat(cs.letterSpacing) > 1) { st.setProperty('text-transform', 'none', 'important'); st.setProperty('letter-spacing', '0', 'important'); st.setProperty('font-size', '15px', 'important'); st.setProperty('font-weight', '600', 'important'); } }
+      else if (red(rgb(cs.color))) { st.setProperty('color', OR, 'important'); hit = true; }
+      if (gold(rgb(cs.backgroundColor)) || hasGold(cs.backgroundImage)) { st.setProperty('background', '#fff', 'important'); hit = true;
+        [].forEach.call(e.querySelectorAll('svg, path, polyline'), function (s) { s.style.setProperty('stroke', '#000', 'important'); s.style.setProperty('color', '#000', 'important'); }); e.style.setProperty('color', '#000', 'important'); }
+      if (['Top', 'Right', 'Bottom', 'Left'].some(function (k) { return gold(rgb(cs['border' + k + 'Color'])) && parseFloat(cs['border' + k + 'Width']) > 0; })) { st.setProperty('border-color', OR, 'important'); hit = true; }
+      if (hasGold(cs.boxShadow)) { st.setProperty('box-shadow', 'none', 'important'); hit = true; }
+      if (e instanceof SVGElement) { if (gold(rgb(cs.stroke))) { st.setProperty('stroke', OR, 'important'); hit = true; } if (gold(rgb(cs.fill))) { st.setProperty('fill', OR, 'important'); hit = true; } }
+      e.__kzrc = 1;
+    }
+  }
+  function journal() {
+    var all = document.querySelectorAll('main *');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i]; if (e.children.length || e.__kzjc || !/ago you wrote/i.test(e.textContent)) continue;
+      e.__kzjc = 1; var card = e.parentElement;
+      e.style.cssText += ';color:#8E8E93!important;letter-spacing:0!important;text-transform:none!important;font-size:13px!important;font-weight:600!important';
+      var t = e.textContent.trim(); e.textContent = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+      if (card) card.style.cssText += ';border:0!important;border-left:0!important;background:#1C1C1E!important;border-radius:16px!important;padding:14px 16px!important;box-shadow:none!important';
+      if (card && card.parentElement) { var cs = getComputedStyle(card.parentElement); if (parseFloat(cs.borderLeftWidth) > 0) card.parentElement.style.cssText += ';border-left:0!important'; }
+    }
+  }
+  function report(target) {   // Dec 3 · James picked the "Report card" Balance mockup
+    var K = window.KZ; if (!K || !K.pathRates || !K.PATHS) return;
+    target.style.setProperty('display', 'none', 'important');
+    var box = document.querySelector('.kzrc');
+    if (!box) {
+      var st = document.createElement('style'), F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+      st.textContent = '.kzrc{order:1;padding:0 0 40px;color:#fff;font-family:' + F + '}' +
+        '.kzrc-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.kzrc-k{background:#111;border-radius:16px;padding:12px;min-width:0}' +
+        '.kzrc-k span{display:block;font:400 12px/1.2 ' + F + ';color:#8E8E93}.kzrc-k b{display:block;font:600 26px/1.2 ' + F + ';margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kzrc-k b.w{font-size:18px;margin:8px 0 4px}.kzrc-k b.or{color:#FF7A2E}' +
+        '.kzrc-h{font:700 20px/1.2 ' + F + ';margin:26px 0 4px}.kzrc-p{font:400 13px/1.35 ' + F + ';color:#8E8E93;margin:0 0 12px}' +
+        '.kzrc-card{background:#111;border-radius:16px;overflow:hidden}.kzrc-sc{display:flex;gap:14px;align-items:center;padding:13px 14px;border-top:1px solid #1C1C1E;text-decoration:none;color:#fff}.kzrc-sc:first-child{border-top:0}' +
+        '.kzrc-gr{flex:none;width:44px;height:44px;border-radius:12px;background:#1f1f22;display:flex;align-items:center;justify-content:center;font:700 20px/1 ' + F + ';color:#fff}.kzrc-gr.or{background:#FF7A2E;color:#000}' +
+        '.kzrc-m{flex:1;min-width:0}.kzrc-t{display:flex;justify-content:space-between;align-items:baseline}.kzrc-t b{font:600 16px/1.2 ' + F + '}.kzrc-t span,.kzrc-s{font:400 12px/1.3 ' + F + ';color:#8E8E93}' +
+        '.kzrc-bar{height:6px;background:#1f1f22;border-radius:3px;margin:7px 0 5px;overflow:hidden}.kzrc-bar i{display:block;height:100%;background:#fff;border-radius:3px}' +
+        '.kzrc-add{flex:none;font:600 14px/1 ' + F + ';color:#FF7A2E}' +
+        '.kzrc-don{display:flex;align-items:center;gap:18px;padding:16px}.kzrc-lg{display:flex;align-items:center;gap:8px;font:400 13px/1.2 ' + F + ';color:#EBEBF5;padding:3px 0}.kzrc-lg i{flex:none;width:10px;height:10px;border-radius:3px}.kzrc-lg b{margin-left:auto;font-weight:600;padding-left:10px}';
+      document.head.appendChild(st);
+      box = document.createElement('section'); box.className = 'kzrc'; box.__kzkeep = 1;
+      target.parentNode.insertBefore(box, target.nextSibling);
+    }
+    var now = K.pathRates(28), all = K.pathRates(56), sig = JSON.stringify([now, all]);
+    if (box.__sig === sig) return; box.__sig = sig;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var grade = function (r) { return r >= 90 ? 'A' : r >= 75 ? 'B' : r >= 60 ? 'C' : r >= 40 ? 'D' : 'F'; };
+    var rows = now.map(function (p, i) {
+      var q = all[i] || {}, pd = (q.due || 0) - (p.due || 0), pdn = (q.done || 0) - (p.done || 0);
+      return { p: p, r: p.due ? Math.round(100 * p.done / p.due) : null, prev: pd > 0 ? Math.round(100 * pdn / pd) : null };
+    });
+    var live = rows.filter(function (x) { return x.p.goals && x.r != null; }).sort(function (a, b) { return b.r - a.r; });
+    var miss = rows.filter(function (x) { return !x.p.goals; });
+    var score = live.length ? Math.round(live.reduce(function (s, x) { return s + x.r; }, 0) / live.length) : 0;
+    var best = live[0], worst = live[live.length - 1];
+    var h = '<div class="kzrc-top"><div class="kzrc-k"><span>Balance score</span><b>' + (live.length ? score : '–') + '</b><span>' + (live.length ? 'Grade ' + grade(score) : 'No data yet') + '</span></div>' +
+      '<div class="kzrc-k"><span>Strongest</span><b class="w">' + (best ? esc(best.p.name) : '–') + '</b><span>' + (best ? best.r + '% done' : '') + '</span></div>' +
+      '<div class="kzrc-k"><span>Needs you</span><b class="w or">' + (miss.length ? esc(miss[0].p.name) : worst && worst !== best ? esc(worst.p.name) : '–') + '</b><span>' + (miss.length ? 'Nothing tracked' : worst && worst !== best ? worst.r + '% done' : '') + '</span></div></div>';
+    h += '<h2 class="kzrc-h">Report card</h2><p class="kzrc-p">How much of what was due got done in each area, last 4 weeks.</p><div class="kzrc-card">' +
+      live.map(function (x) {
+        var g = grade(x.r), d = x.prev == null ? 'new this month' : x.r - x.prev > 0 ? 'up ' + (x.r - x.prev) + ' vs last month' : x.r - x.prev < 0 ? 'down ' + (x.prev - x.r) + ' vs last month' : 'same as last month';
+        return '<div class="kzrc-sc"><div class="kzrc-gr' + (g === 'A' || g === 'B' ? ' or' : '') + '">' + g + '</div><div class="kzrc-m"><div class="kzrc-t"><b>' + esc(x.p.name) + '</b><span>' + x.r + '%</span></div><div class="kzrc-bar"><i style="width:' + x.r + '%"></i></div><span class="kzrc-s">' + x.p.goals + (x.p.goals === 1 ? ' goal' : ' goals') + ' · ' + d + '</span></div></div>';
+      }).join('') +
+      miss.map(function (x) { return '<a class="kzrc-sc" href="/pages/my-goals#add"><div class="kzrc-gr">–</div><div class="kzrc-m"><b style="font:600 16px/1.2 inherit">' + esc(x.p.name) + '</b><div class="kzrc-s">Nothing tracked here yet</div></div><span class="kzrc-add">Add</span></a>'; }).join('') + '</div>';
+    var tot = now.reduce(function (s, p) { return s + (p.done || 0); }, 0);
+    if (tot) {
+      var cols = ['#FF7A2E', '#EBEBF5', '#AEAEB2', '#8E8E93', '#636366', '#48484A', '#3A3A3C'], C = 2 * Math.PI * 52, off = 0, arcs = '', lg = '';
+      now.filter(function (p) { return p.done; }).sort(function (a, b) { return b.done - a.done; }).forEach(function (p, i) {
+        var f = p.done / tot, len = Math.max(0, C * f - 2), c = cols[Math.min(i, cols.length - 1)];
+        arcs += '<circle cx="70" cy="70" r="52" fill="none" stroke="' + c + '" stroke-width="18" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 70 70)"/>';
+        off += C * f; lg += '<div class="kzrc-lg"><i style="background:' + c + '"></i>' + esc(p.name) + '<b>' + Math.round(100 * f) + '%</b></div>';
+      });
+      h += '<h2 class="kzrc-h">Where your effort goes</h2><p class="kzrc-p">Share of your check-offs by area, last 4 weeks.</p><div class="kzrc-card kzrc-don"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">' + arcs +
+        '<text x="70" y="74" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-weight="600" font-size="20" fill="#fff">' + tot + '</text><text x="70" y="91" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#8E8E93">check-offs</text></svg><div style="flex:1;min-width:0">' + lg + '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  function showcase(target) {   // Dec 4 · James picked mockup 2: Achievements as a roadmap, flat and orange like My goals
+    var K = window.KZ; if (!K) return;
+    var M = (K.MILESTONES || []).filter(function (m) { return m[0] !== 66; }), days = []; try { days = (K.shownDays ? K.shownDays() : []).slice().sort(); } catch (e) {}
+    var n = days.length; try { n = K.daysShownUp ? K.daysShownUp() : n; } catch (e) {}
+    var got = M.filter(function (m) { return n >= m[0]; }), fut = M.filter(function (m) { return n < m[0]; }), next = fut[0];
+    var when = function (m) { var k = days[m[0] - 1]; return k ? new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''; };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var pl = function (v, w) { return v + ' ' + w + (v === 1 ? '' : 's'); };
+    target.style.setProperty('display', 'none', 'important');
+    var box = document.querySelector('.kzsc');
+    if (!box) {
+      var F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)', st = document.createElement('style');
+      st.textContent = '.kzsc{order:6;margin:6px 0 40px;color:#fff;font-family:' + F + '}' +
+        '.kzsc-hero{background:linear-gradient(135deg,#3a1d0b,#1c0f07 55%,#141414);border:1px solid rgba(255,122,46,.38);border-radius:20px;padding:16px}' +
+        '.kzsc-top{display:flex;justify-content:space-between;align-items:baseline}.kzsc-lb{font:700 12px/1 ' + F + ';letter-spacing:.08em;color:#FF7A2E}.kzsc-top em{font:400 13px/1 ' + F + ';font-style:normal;color:#8E8E93}' +
+        '.kzsc-n{font:800 34px/1.1 ' + F + ';margin:8px 0 2px}.kzsc-n span{font:600 18px/1 ' + F + ';color:#8E8E93}' +
+        '.kzsc-s{font:400 14px/1.3 ' + F + ';color:#8E8E93;margin-bottom:12px}' +
+        '.kzsc-bar{height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden}.kzsc-bar i{display:block;height:100%;background:#FF7A2E;border-radius:3px}' +
+        '.kzsc-h{font:700 20px/1.2 ' + F + ';margin:24px 0 12px}' +
+        '.kzsc-card{background:#1C1C1E;border-radius:20px;padding:4px 16px}' +
+        '.kzsc-rm{display:flex;align-items:center;gap:14px;padding:12px 0}.kzsc-rm+.kzsc-rm{border-top:1px solid #2C2C2E}.kzsc-rm.fut{opacity:.5}.kzsc-rm.fut2{opacity:.35}' +
+        '.kzsc-d{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px/1 ' + F + ';font-style:normal;border:2px solid #3A3A3C;color:#8E8E93}' +
+        '.kzsc-rm.nx .kzsc-d{border-color:#FF7A2E;color:#FF7A2E;box-shadow:0 0 0 5px rgba(255,122,46,.15)}.kzsc-rm.ok .kzsc-d{background:#FF7A2E;border-color:#FF7A2E;color:#000}' +
+        '.kzsc-rm b{display:block;font:600 16px/1.25 ' + F + '}.kzsc-rm span{font:400 13px/1.3 ' + F + ';color:#8E8E93}.kzsc-rm.nx span{color:#FF7A2E}' +
+        '.kzsc-more{display:block;width:100%;background:none;border:0;color:#8E8E93;font:500 14px/1 ' + F + ';padding:14px 0 0;text-align:center}' +
+        '.kzsc-cat{background:#1C1C1E;border-radius:20px;padding:14px 16px;margin-bottom:10px}.kzsc-ch{display:flex;justify-content:space-between;align-items:baseline}.kzsc-ch b{font:700 17px/1.2 ' + F + '}.kzsc-ch em{font:500 13px/1 ' + F + ';font-style:normal;color:#8E8E93}' +
+        '.kzsc-cs{font:400 13px/1.3 ' + F + ';color:#8E8E93;margin:3px 0 10px}.kzsc-cs b{color:#FF7A2E;font-weight:600}' +
+        '.kzsc-dots{display:flex;gap:6px;margin-top:10px}.kzsc-dots i{flex:1;height:6px;border-radius:3px;background:#2C2C2E}.kzsc-dots i.on{background:#FF7A2E}.kzsc-dots i.nx{background:rgba(255,122,46,.35)}';
+      document.head.appendChild(st);
+      box = document.createElement('section'); box.className = 'kzsc'; box.__kzkeep = 1;
+      target.parentNode.insertBefore(box, target);
+      box.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.kzsc-more'); if (!b) return; box.__open = !box.__open; box.__h = ''; showcase(target); });
+    }
+    var last = got[got.length - 1], h = '', pct = 100;
+    if (next) { var prev = last ? last[0] : 0; pct = Math.round(100 * (n - prev) / Math.max(1, next[0] - prev)); }
+    h += '<div class="kzsc-hero"><div class="kzsc-top"><span class="kzsc-lb">STREAK MEDALS</span><em>' + got.length + ' earned</em></div>' +
+      '<div class="kzsc-n">' + n + ' <span>' + (n === 1 ? 'day' : 'days') + '</span></div>' +
+      '<div class="kzsc-s">' + (next ? 'Next medal at ' + next[0] + ' · ' + pl(next[0] - n, 'day') + ' to go' : 'Every medal earned') + '</div>' +
+      '<div class="kzsc-bar"><i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i></div></div>';
+    var rows = '';
+    fut.slice(0, 3).reverse().forEach(function (m) {
+      var i = fut.indexOf(m);
+      rows += '<div class="kzsc-rm ' + (i === 0 ? 'nx' : i === 1 ? 'fut' : 'fut2') + '"><i class="kzsc-d">' + m[0] + '</i><div><b>' + esc(m[1]) + '</b><span>' + (i === 0 ? 'Next · ' : '') + pl(m[0] - n, 'day') + (i === 0 ? '' : ' away') + '</span></div></div>';
+    });
+    var show = box.__open ? got.slice().reverse() : got.slice().reverse().slice(0, 4);
+    show.forEach(function (m) { rows += '<div class="kzsc-rm ok"><i class="kzsc-d">✓</i><div><b>' + esc(m[1]) + '</b><span>' + (when(m) ? 'Earned ' + when(m) : 'Earned') + '</span></div></div>'; });
+    if (!rows) rows = '<div class="kzsc-rm"><div><b>Show up once to start</b></div></div>';
+    h += '<h2 class="kzsc-h">Roadmap</h2><div class="kzsc-card">' + rows + '</div>';
+    if (got.length > 4) h += '<button type="button" class="kzsc-more">' + (box.__open ? 'Show less' : (got.length - 4) + ' more earned ›') + '</button>';
+    try {
+      var CAT = K.achCats ? K.achCats() : [];
+      h += '<h2 class="kzsc-h">More achievements</h2>' + CAT.map(function (c) {
+        var lv = c[3], have = lv.filter(function (x) { return c[2] >= x; }).length, nx = lv[have];
+        var dots = lv.map(function (x, i) { return '<i class="' + (i < have ? 'on' : i === have ? 'nx' : '') + '"></i>'; }).join('');
+        return '<div class="kzsc-cat"><div class="kzsc-ch"><b>' + c[0] + '</b><em>' + have + ' of ' + lv.length + '</em></div><div class="kzsc-cs">' + esc(c[1]) + (nx ? ' · next at <b>' + nx.toLocaleString() + '</b>' : ' · all earned') + '</div><div class="kzsc-dots">' + dots + '</div></div>';
+      }).join('');
+    } catch (e) {}
+    if (box.__h !== h) { box.innerHTML = h; box.__h = h; }
+  }
+  function only() {
+    var m = location.search.match(/[?&]only=(bals|ms)/); if (!m) return;
+    var keep = m[1], cls = keep === 'bals' ? 'kzpc-bals' : 'kzpc-ms', title = keep === 'bals' ? 'Balance' : 'Achievements';
+    var target = document.querySelector('.' + cls); if (!target) return;
+    document.documentElement.classList.add('kzonly');
+    var main = document.querySelector('main') || document.body;
+    // hide everything in main except the path down to the target (and the page header)
+    for (var n = target; n && n !== main; n = n.parentElement) {
+      [].forEach.call(n.parentElement ? n.parentElement.children : [], function (sib) { if (sib !== n && !sib.__kzkeep && !/^(H1|HEADER)$/.test(sib.tagName) && !sib.querySelector('h1')) sib.style.setProperty('display', 'none', 'important'); });
+    }
+    var h = main.querySelector('h1'); if (h && h.textContent !== title) h.textContent = title;
+    var hb = document.querySelector('.kz-htitle b'); if (hb && hb.textContent !== title) hb.textContent = title;
+    [].forEach.call(target.querySelectorAll('.kzpc-lab button, .kzpc-lab a, .kzpc-link'), function (x) { x.style.setProperty('display', 'none', 'important'); });   // Dec 3 · James: Edit / All don't do anything here
+    if (keep === 'bals') report(target);
+    if (keep === 'ms') showcase(target);
+    if (false && keep === 'ms' && !document.querySelector('.kzall')) {   // Dec 4 · the roadmap shows what's next now
+   // Dec 3 · James: every milestone below, the ones not earned yet dimmed
+      var K = window.KZ, M = ((K && K.MILESTONES) || []).filter(function (m) { return m[0] !== 66; }), n = 0; try { n = K.daysShownUp(); } catch (e) {}
+      if (M.length) {
+        var st = document.createElement('style');
+        st.textContent = '.kzall-h{order:7}.kzall{order:7;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin:22px 0 40px}.kzall div{text-align:center}.kzall div.no{opacity:.35}' +
+          '.kzall i{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#1C1C1E;color:#8E8E93;font:700 20px/1 var(--kz-sans,-apple-system,system-ui,sans-serif);font-style:normal}' +
+          '.kzall div.yes i{background:#fff;color:#000}.kzall b{display:block;font:600 14px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#fff}.kzall span{font:400 12px/1.3 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93}' +
+          '.kzall-h{font:700 20px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#fff;margin:28px 0 0}';
+        document.head.appendChild(st);
+        var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        var h = document.createElement('h2'); h.className = 'kzall-h'; h.textContent = 'Still to earn';
+        var g = document.createElement('div'); g.className = 'kzall';
+        g.innerHTML = M.filter(function (m) { return n < m[0]; }).map(function (m) { var ok = n >= m[0]; return '<div class="' + (ok ? 'yes' : 'no') + '"><i>' + m[0] + '</i><b>' + esc(m[1]) + '</b><span>' + (ok ? 'Earned' : (m[0] - n) + ' days to go') + '</span></div>'; }).join('');
+        h.__kzkeep = g.__kzkeep = 1; target.parentNode.insertBefore(g, target.nextSibling); target.parentNode.insertBefore(h, g);
+        // Dec 3 · James: "in still to earn show alllll the more achievements": every kind's medals you don't have yet, below the days ones
+        try {
+          var cats = K.achCats ? K.achCats() : [], unit = { 'Streak': 'in a row', 'Check-offs': 'check-offs', 'Perfect days': 'perfect days', 'Journal': 'entries', 'Goal steps': 'steps', 'Clean days': 'clean days' };
+          var first = document.createElement('p'); first.className = 'kzall-s'; first.textContent = 'Days you showed up'; first.__kzkeep = 1; target.parentNode.insertBefore(first, g);
+          var after = g;
+          cats.forEach(function (c) {
+            var left = c[3].filter(function (x) { return c[2] < x; }); if (!left.length) return;
+            var sh = document.createElement('p'); sh.className = 'kzall-s'; sh.textContent = c[0]; sh.__kzkeep = 1;
+            var cg = document.createElement('div'); cg.className = 'kzall'; cg.__kzkeep = 1;
+            cg.innerHTML = left.map(function (x) { var lab = x >= 1000 ? (x / 1000) + 'k' : x; return '<div class="no"><i>' + lab + '</i><b>' + x.toLocaleString() + ' ' + (unit[c[0]] || '') + '</b><span>' + (x - c[2]).toLocaleString() + ' to go</span></div>'; }).join('');
+            after.parentNode.insertBefore(sh, after.nextSibling); sh.parentNode.insertBefore(cg, sh.nextSibling); after = cg;
+          });
+          st.textContent += '.kzall-s{order:7;font:600 15px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);color:#8E8E93;margin:22px 0 0}.kzall-s + .kzall{margin-top:14px}';
+        } catch (e) {}
+        [].forEach.call(target.querySelectorAll('.kzpc-link'), function (x) { x.style.display = 'none'; });   // the "All" toggle isn't needed here
+      }
+    }
+    try { document.title = title; } catch (e) {}
+  }
+  var busy = 0;
+  function run() {
+    busy = 0;
+    if (/goals/.test(P)) { var r = document.querySelector('main') || document.body; recolor(r); }
+    if (/journal/.test(P)) journal();
+    if (/calendar/.test(P)) only();
+  }
+  if (!/goals|journal|calendar/.test(P)) return;
+  new MutationObserver(function () { if (busy) return; busy = 1; setTimeout(run, 60); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', run); window.addEventListener('load', run); setTimeout(run, 300);
+})();
+
+} catch (kzbErr) { setTimeout(function () { throw kzbErr; }, 0); }
+
+/* ==== kzswtext-1203.js ==== */
+;try {
+/* Dec 3 · James: swipe actions are words only, centred in the pill. */
+(function () {
+  if (window.__kzswt) return; window.__kzswt = 1;
+  var Q = ''; for (var i = 0; i < 40; i++) Q += ':not(#Q)';
+  var s = document.createElement('style');
+  s.textContent = '.kz-gswipe button svg' + Q + '{display:none!important}' +
+    '.kz-gswipe button' + Q + '{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;text-align:center!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
+} catch (kzswtErr) {}
+
+/* ==== kzwordfix-1203.js ==== */
+;try {
+/* Dec 3 · leftover mountain wording in pop-ups (the reminders prompt said "Keep your mountain alive") */
+(function () {
+  if (window.__kzwf) return; window.__kzwf = 1;
+  var MAP = [[/^Keep your (mountain|tree) alive$/, 'Keep your streak alive'], [/^Every check-off climbs your mountain\.$/, 'Every check-off counts.']];
+  function fix(root) {
+    var rt = document.getElementById('kz-rem-t'); if (rt && /mountain|tree/.test(rt.textContent)) rt.textContent = 'Keep your streak alive';
+    var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var s = n.nodeValue.trim(); if (!s || s.length > 60) continue; for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(s)) { n.nodeValue = n.nodeValue.replace(s, MAP[i][1]); break; } }
+  }
+  var go = function () { if (!document.body) return; fix(document.body); var p = 0; new MutationObserver(function () { if (p) return; p = 1; requestAnimationFrame(function () { p = 0; fix(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+} catch (kzwfErr) {}
+
+/* ==== kznotrees-1203.js ==== */
+;try {
+/* Dec 3 · James: "check every page for these old images". The Kaizen 66 picker showed old tree pictures beside each habit;
+   they're now a plain orange ring, like the rest of the app. */
+(function () {
+  if (window.__kznt) return; window.__kznt = 1;
+  var Q = ''; for (var i = 0; i < 30; i++) Q += ':not(#Q)';
+  var s = document.createElement('style');
+  s.textContent = 'html body .kzsw-gt img' + Q + '{display:none!important}' +
+    'html body .kzsw-gt' + Q + '{flex:none!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#1C1C1E!important;box-shadow:inset 0 0 0 2px #FF7A2E!important;overflow:hidden!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
+} catch (kzntErr) {}
+
+/* ==== kzshine-1203.js ==== */
+;try {
+/* Dec 3 · James: every medal you've earned gets a looping shine streak (Achievements row and the medal moment). */
+(function () {
+  if (window.__kzshine) return; window.__kzshine = 1;
+  var Q = ''; for (var i = 0; i < 30; i++) Q += ':not(#Q)';
+  var M = 'html body .kzpc-mi.on .kzpc-md' + Q;
+  var s = document.createElement('style');
+  s.textContent = M + '{position:relative!important;overflow:hidden!important;isolation:isolate}' +
+    M + '::after{content:""!important;position:absolute!important;inset:-25%!important;z-index:3!important;border-radius:0!important;pointer-events:none!important;' +
+      'background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%)!important;transform:translateX(-130%);' +
+      'animation:kzShine 3.6s ease-in-out infinite!important;animation-iteration-count:infinite!important}' +
+    'html body .kzpc-mi.on:nth-child(3n+2) .kzpc-md' + Q + '::after{animation-delay:.6s!important}' +
+    'html body .kzpc-mi.on:nth-child(3n) .kzpc-md' + Q + '::after{animation-delay:1.2s!important}' +
+    'html body .kz-p3-coin' + Q + '{position:relative;overflow:hidden}' +
+    'html body .kz-p3-coin' + Q + '::after{content:"";position:absolute;inset:-25%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%);transform:translateX(-130%);animation:kzShine 3s ease-in-out 1s infinite}' +
+    '@keyframes kzShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}' +
+    '@media (prefers-reduced-motion: reduce){' + M + '::after{animation:none!important}}';
+  (document.head || document.documentElement).appendChild(s);
+})();
+} catch (kzshErr) {}
+
+/* ==== kzachcats-1203.js ==== */
+;try {
+/* Dec 3 · the kinds of achievements (Streak, Check-offs, Perfect days, Journal, Goal steps, Clean days), shared by the
+   Achievements page and the medal pop-ups on Today, so both always agree. */
+(function install() {
+  var K = window.KZ; if (!K) { setTimeout(install, 30); return; } if (K.achCats) return;   // the data layer loads after this file
+  K.achCats = function () {
+    var days = []; try { days = (K.shownDays ? K.shownDays() : []).slice().sort(); } catch (e) {}
+    var done = K.get('done', {}) || {}, gl = (K.goals ? K.goals() : []) || [], tk0 = K.key(K.today());
+    var best = 0, run = 0, pv = null; days.forEach(function (k) { var d = new Date(k + 'T12:00:00'); run = pv && Math.round((d - pv) / 864e5) === 1 ? run + 1 : 1; pv = d; if (run > best) best = run; });
+    var checks = 0; Object.keys(done).forEach(function (g) { Object.keys(done[g] || {}).forEach(function (k) { if (done[g][k]) checks++; }); });
+    var habits = gl.filter(function (g) { return !g.archived && g.kind !== 'long' && g.kind !== 'todo' && !g.quit && g.kind !== 'quit'; });
+    var perfect = 0; days.forEach(function (k) { var due = habits.filter(function (g) { return !g.created || g.created <= k; }); if (due.length && due.every(function (g) { return done[g.id] && done[g.id][k]; })) perfect++; });
+    var jr = K.get('journal', {}) || {}, notes = Object.keys(jr).filter(function (k) { return String(jr[k] || '').trim(); }).length;
+    var steps = 0; gl.forEach(function (g) { (g.ms || []).forEach(function (m) { if (m.d) steps++; }); });
+    var clean = 0; gl.filter(function (g) { return g.quit || g.kind === 'quit'; }).forEach(function (g) { var c = 0; try { c = K.quitStats ? (K.quitStats(g.id) || {}).clean || 0 : 0; } catch (e) {} if (!c) { var dm = done[g.id] || {}, sl = g.slips || [], k = dm[tk0] ? tk0 : K.key(K.addDays(K.today(), -1)); for (var i = 0; i < 3000; i++) { var kk = K.key(K.addDays(new Date(k + 'T12:00:00'), -i)); if (dm[kk] && sl.indexOf(kk) < 0) c++; else if (sl.indexOf(kk) < 0) break; } } if (c > clean) clean = c; });
+    var CAT = [
+      ['Streak', 'Days in a row you showed up · best ' + best, best, [3, 7, 14, 21, 30, 50, 66, 100, 150, 200, 365], 'd'],
+      ['Check-offs', checks + ' things checked off', checks, [10, 25, 50, 100, 250, 500, 750, 1000, 2500, 5000], ''],
+      ['Perfect days', perfect + ' days with every habit done', perfect, [1, 3, 7, 14, 30, 50, 100, 200], 'd'],
+      ['Journal', notes + ' journal entries', notes, [1, 5, 10, 25, 50, 100, 200, 365], ''],
+      ['Goal steps', steps + ' roadmap steps done', steps, [1, 3, 5, 10, 25, 50, 100], ''],
+      ['Clean days', 'Best quit · ' + clean + ' clean days', clean, [7, 14, 30, 66, 100, 180, 365], 'd']
+    ];
+    return CAT;
+  };
+})();
+} catch (kzacErr) {}
+
+/* ==== kzareas-1203.js ==== */
+;try {
+/* Dec 3 · James: "make it so you can add or edit the area … if you have something under it and you choose to delete it, it asks
+   if you're sure, says you have ___ habits under it and names them, and you can either reassign them or delete them. That carries
+   into everything, live." An "Edit areas" chip sits after the area chips in every add / edit sheet. It opens a sheet to rename,
+   add (up to 8) or delete areas. Saving goes through the app's own area store (kz_pillars), so every screen and colour updates. */
+(function () {
+  if (window.__kzareas) return; window.__kzareas = 1;
+  var post = function (m) { try { window.webkit.messageHandlers.kaizen.postMessage(m); } catch (e) {} };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var css = document.createElement('style');
+  css.textContent = 'html body .kzbd-add:not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q):not(#Q){color:#FF7A2E!important}' +   // Dec 3 · James: no yellow on "+ Add a milestone"
+    '.kzar-edit{border-style:dashed!important;color:#FF7A2E!important}' +
+    '.kzar{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;transition:opacity .2s;font-family:' + F + '}.kzar.on{opacity:1}' +
+    '.kzar-in{width:100%;max-height:88vh;overflow:auto;background:#1C1C1E;border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);color:#fff}.kzar.on .kzar-in{transform:none}' +
+    '.kzar-g{display:block;width:36px;height:5px;border-radius:3px;background:#3A3A3C;margin:0 auto 12px}.kzar h2{font:700 22px/1.2 ' + F + ';margin:0 0 4px}.kzar p{font:400 14px/1.4 ' + F + ';color:#8E8E93;margin:0 0 14px}' +
+    '.kzar-row{display:flex;align-items:center;gap:12px;background:#2C2C2E;border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}.kzar-row i{flex:none;width:14px;height:14px;border-radius:50%}' +
+    '.kzar-row input{flex:1;min-width:0;background:none;border:0;color:#fff;font:500 16px/1.2 ' + F + ';padding:10px 0;outline:0}' +
+    '.kzar-row small{flex:none;font:400 12px/1 ' + F + ';color:#8E8E93}' +
+    '.kzar-del{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#FF453A;font-size:18px}.kzar-del:disabled{color:#48484A}' +
+    '.kzar-add{display:flex;gap:8px;margin:12px 0 6px}.kzar-add input{flex:1;min-width:0;background:#2C2C2E;border:0;border-radius:14px;color:#fff;font:500 16px/1.2 ' + F + ';padding:13px 14px;outline:0}' +
+    '.kzar-btn{border:0;border-radius:14px;padding:13px 16px;font:600 16px/1 ' + F + ';background:#FF7A2E;color:#000}.kzar-btn.ghost{background:#2C2C2E;color:#fff}.kzar-btn.red{background:#FF453A;color:#fff}.kzar-btn:disabled{opacity:.4}' +
+    '.kzar-col{display:flex;flex-direction:column;gap:8px;margin-top:14px}.kzar-col .kzar-btn{width:100%}' +
+    '.kzar-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.kzar-chips button{border:1.5px solid #3A3A3C;background:transparent;color:#EBEBF5;border-radius:12px;padding:9px 12px;font:600 14px/1 ' + F + '}.kzar-chips button.on{border-color:#FF7A2E;color:#FF7A2E}' +
+    '.kzar-note{font:400 12px/1.3 ' + F + ';color:#8E8E93;margin-top:8px}';
+  (document.head || document.documentElement).appendChild(css);
+  function K() { return window.KZ; }
+  function goalsIn(id) {
+    var k = K(), a = []; try { (k.goals() || []).forEach(function (g) { if (k.pathOf(g) === id) a.push(g); }); } catch (e) {}
+    var arch = []; try { (k.archived ? k.archived() : []).forEach(function (g) { if (k.pathOf(g) === id) arch.push(g); }); } catch (e) {}
+    return { live: a, arch: arch };
+  }
+  function noun(list) {
+    var all = list.every(function (g) { return g.kind !== 'long' && g.kind !== 'todo' && !g.quit && g.kind !== 'quit'; });
+    var n = list.length; return n + ' ' + (all ? (n === 1 ? 'habit' : 'habits') : (n === 1 ? 'goal' : 'goals'));
+  }
+  function names(list) {
+    var a = list.map(function (g) { return g.name; });
+    return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+  var layer = null;
+  function open(onDone) {
+    if (layer) return;
+    layer = document.createElement('div'); layer.className = 'kzar'; layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', 'Edit areas');
+    layer.innerHTML = '<div class="kzar-in"></div>'; document.body.appendChild(layer); post({ type: 'pageScroll', on: false });
+    layer.__done = onDone; listView(); requestAnimationFrame(function () { layer.classList.add('on'); });
+    layer.addEventListener('click', function (e) { if (e.target === layer) close(); });
+  }
+  function close() {
+    if (!layer) return; var l = layer, cb = l.__done; layer = null; l.classList.remove('on'); post({ type: 'pageScroll', on: true });
+    setTimeout(function () { l.remove(); }, 260); if (cb) try { cb(); } catch (e) {}
+  }
+  function body(h) {   // a fresh panel each time, so the previous view's tap handlers go with it
+    var old = layer.querySelector('.kzar-in'), b = document.createElement('div'); b.className = 'kzar-in'; b.innerHTML = '<i class="kzar-g"></i>' + h;
+    if (old) old.replaceWith(b); else layer.appendChild(b); return b;
+  }
+  function listView() {
+    var k = K(), P = k.PATHS || [], min = k.MIN_PILLARS || 2, max = k.MAX_PILLARS || 8;
+    var b = body('<h2>Areas</h2><p>Rename an area by tapping its name. Every goal keeps its area.</p>' +
+      P.map(function (p) { var n = goalsIn(p.id).live.length; return '<div class="kzar-row" data-id="' + esc(p.id) + '"><i style="background:' + esc(p.c2) + '"></i><input value="' + esc(p.name) + '" maxlength="24" aria-label="Area name"><small>' + n + '</small><button type="button" class="kzar-del" aria-label="Delete ' + esc(p.name) + '"' + (P.length <= min ? ' disabled' : '') + '>✕</button></div>'; }).join('') +
+      (P.length < max ? '<div class="kzar-add"><input placeholder="New area" maxlength="24" aria-label="New area name"><button type="button" class="kzar-btn" data-ar="add">Add</button></div>' : '<p class="kzar-note">You have the most areas (' + max + '). Delete one to add another.</p>') +
+      '<div class="kzar-col"><button type="button" class="kzar-btn ghost" data-ar="done">Done</button></div>');
+    [].forEach.call(b.querySelectorAll('.kzar-row input'), function (inp) {
+      var save = function () { var id = inp.closest('.kzar-row').getAttribute('data-id'), v = inp.value.trim(), p = k.pillar(id); if (v && p && v !== p.name) k.updatePillar(id, { name: v }); };
+      inp.addEventListener('change', save); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    });
+    b.addEventListener('click', function (e) {
+      var d = e.target.closest('.kzar-del'), a = e.target.closest('[data-ar]');
+      if (d && !d.disabled) { [].forEach.call(b.querySelectorAll('.kzar-row input'), function (i) { i.blur(); }); askDelete(d.closest('.kzar-row').getAttribute('data-id')); return; }
+      if (!a) return; var w = a.getAttribute('data-ar');
+      if (w === 'add') { var ni = b.querySelector('.kzar-add input'), v = ni.value.trim(); if (!v) { ni.focus(); return; } k.addPillar(v); listView(); return; }
+      if (w === 'done') { [].forEach.call(b.querySelectorAll('.kzar-row input'), function (i) { i.blur(); }); close(); }
+    });
+  }
+  function askDelete(id) {
+    var k = K(), p = k.pillar(id); if (!p) return listView();
+    var gi = goalsIn(id), live = gi.live, rest = (k.PATHS || []).filter(function (x) { return x.id !== id; }), to = rest[0] && rest[0].id;
+    if (!live.length && !gi.arch.length) {
+      var b0 = body('<h2>Delete ' + esc(p.name) + '?</h2><p>Nothing is in this area.</p><div class="kzar-col"><button type="button" class="kzar-btn red" data-ar="del">Delete area</button><button type="button" class="kzar-btn ghost" data-ar="back">Cancel</button></div>');
+      b0.onclick = function (e) { var a = e.target.closest('[data-ar]'); if (!a) return; if (a.getAttribute('data-ar') === 'del') k.deletePillar(id, to); listView(); };
+      return;
+    }
+    var all = live.concat(gi.arch);
+    var b = body('<h2>Delete ' + esc(p.name) + '?</h2><p>You have ' + noun(live.length ? live : all) + ' under it: <b style="color:#fff">' + esc(names(live.length ? live : all)) + '</b>' + (live.length && gi.arch.length ? ' (plus ' + gi.arch.length + ' archived)' : '') + '.</p>' +
+      '<p style="margin:0 0 4px">Move ' + (all.length === 1 ? 'it' : 'them') + ' to:</p><div class="kzar-chips">' + rest.map(function (r) { return '<button type="button" data-to="' + esc(r.id) + '" class="' + (r.id === to ? 'on' : '') + '"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + esc(r.c2) + ';margin-right:6px"></span>' + esc(r.name) + '</button>'; }).join('') + '</div>' +
+      '<div class="kzar-col"><button type="button" class="kzar-btn" data-ar="move">Move ' + (all.length === 1 ? 'it' : 'them') + ' and delete ' + esc(p.name) + '</button>' +
+      '<button type="button" class="kzar-btn red" data-ar="wipe">Delete ' + esc(p.name) + ' and ' + (all.length === 1 ? 'its ' + noun(all).replace(/^1 /, '') : 'all ' + noun(all)) + '</button>' +
+      '<button type="button" class="kzar-btn ghost" data-ar="back">Cancel</button></div><p class="kzar-note">Deleting removes their history too. Moving keeps every check-off.</p>');
+    b.onclick = function (e) {
+      var c = e.target.closest('[data-to]'); if (c) { to = c.getAttribute('data-to'); [].forEach.call(b.querySelectorAll('[data-to]'), function (x) { x.classList.toggle('on', x === c); }); return; }
+      var a = e.target.closest('[data-ar]'); if (!a) return; var w = a.getAttribute('data-ar');
+      if (w === 'move') { k.deletePillar(id, to); }
+      else if (w === 'wipe') { all.forEach(function (g) { try { k.removeGoal(g.id); } catch (er) {} }); k.deletePillar(id, to); try { document.dispatchEvent(new CustomEvent('kz:goals')); } catch (er) {} }
+      listView();
+    };
+  }
+  K.openAreas = open; window.KZopenAreas = open;   // Dec 4: Settings → Areas opens this
+  // the "Edit areas" chip after the area chips in any add / edit sheet; the chips repaint live when areas change
+  function repaint(box) {
+    var k = K(); if (!k || !k.PATHS) return;
+    var on = box.querySelector('[data-p][aria-pressed="true"]'), cur = on && on.getAttribute('data-p');
+    var ids = k.PATHS.map(function (p) { return p.id; }); if (ids.indexOf(cur) < 0) cur = null;
+    var have = [].map.call(box.querySelectorAll('[data-p]'), function (b) { return b.getAttribute('data-p') + ':' + b.textContent.trim(); }).join('|');
+    var want = k.PATHS.map(function (p) { return p.id + ':' + p.name; }).join('|');
+    if (have !== want) {
+      [].forEach.call(box.querySelectorAll('[data-p]'), function (b) { b.remove(); });
+      var first = box.firstChild;
+      k.PATHS.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-p', p.id); b.setAttribute('aria-pressed', String(p.id === cur)); b.style.setProperty('--pc', p.c2); b.textContent = p.name; box.insertBefore(b, first); });
+      if (!cur && box.querySelector('[data-p]')) box.querySelector('[data-p]').click();   // the picked area was deleted: pick the first so the goal still has one
+    }
+  }
+  function chips() {
+    [].forEach.call(document.querySelectorAll('.kz-chips49'), function (box) {
+      if (!box.querySelector('[data-p]')) return;
+      var b = box.querySelector(':scope > .kzar-edit');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'kzar-edit'; b.textContent = 'Edit areas';
+        b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(function () { repaint(box); }); });
+        box.appendChild(b); }
+      else if (b !== box.lastElementChild) box.appendChild(b);
+    });
+  }
+  var q = 0; function soon() { if (q) return; q = requestAnimationFrame(function () { q = 0; chips(); }); }
+  function start() { chips(); new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t.nodeType === 1 && (t.classList.contains('kz-chips49') || (t.closest && t.closest('.kz-addsheet, .kz-editbox, .kz-chips49')))) { soon(); return; } } }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  document.addEventListener('kz:pillars', function () { [].forEach.call(document.querySelectorAll('.kz-chips49'), function (b) { if (b.querySelector('[data-p]')) repaint(b); }); });
+})();
+} catch (kzarErr) { setTimeout(function () { throw kzarErr; }, 0); }
+
+/* ==== kzaddv2-1203.js ==== */
+;try{(function(){
+/* Dec 3 · Add sheet = A's orange kind bar + C's clean list (James). One line of ideas you swipe sideways, the last one cut off
+   so you can tell it scrolls; lots of ideas per kind (to-dos get them too); the line hides once you type your own. */
+  if (window.__kzaddv2) return; window.__kzaddv2 = 1;
+  var OR='#FF7A2E';
+  var MORE={
+    long:['Save $5,000','Read 20 books','Get a 3.5 GPA','Land an internship','Hit a new PR','Learn 10 songs on guitar','Launch my brand','Surf a bigger wave','Do 20 pull-ups','Visit a new country','Run a half marathon','Make my first $1,000 online','Learn to cook 10 meals','Get a certification','Build an app','Pay off a card'],
+    daily:['Meditate 5 min','Walk 8k steps','No phone in bed','Read 10 pages','Journal 3 lines','Drink 3 L water','Stretch 10 min','Make my bed','Cold shower','Study 1 hour','Gym','Creatine','In bed by 11','Gratitude list','No sugar','Plan tomorrow tonight'],
+    todo:['Groceries','Book dentist','Pay rent','Email professor','Call mom','Laundry','Clean room','Haircut','Return package','Renew license','Oil change','Plan the week','Back up phone','Pay a bill','Reply to texts','Clean the car'],
+    quit:['Social media after 10 PM','Vaping','Late-night snacks','Nicotine','Energy drinks','Doomscrolling','Sugar','Alcohol','Fast food','Snoozing','Gaming on weeknights','Nail biting','Impulse buys','Weed','Caffeine after 2 PM','Skipping workouts']
+  };
+  var MAX=16;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  var Q='';for(var i=0;i<160;i++)Q+=':not(#Q)';
+  var S='html body .kz-addsheet'+Q;
+  var css=
+   S+' .kz-kindseg button[aria-checked="true"]{background:'+OR+'!important;background-image:none!important;color:#000!important;box-shadow:none!important;border-color:transparent!important}'+
+   S+' .kzp-box::before,'+S+' .kzq-box::before,'+S+' .kzav-box::before{content:none!important;display:none!important}'+
+   S+' .kzp-picks,'+S+' .kzq-picks,'+S+' .kzav-picks{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;margin:10px -20px 4px 0!important;padding:0 20px 2px 0!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}'+
+   S+' .kzp-picks::-webkit-scrollbar,'+S+' .kzq-picks::-webkit-scrollbar,'+S+' .kzav-picks::-webkit-scrollbar{display:none}'+
+   S+' .kzp-picks::after,'+S+' .kzq-picks::after{content:none!important;display:none!important}'+
+   S+' .kzp-picks>button,'+S+' .kzq-picks>button,'+S+' .kzav-picks>button{flex:none!important;white-space:nowrap!important;border:0!important;background:#2C2C2E!important;border-radius:12px!important;padding:9px 13px!important;font-size:14px!important;font-weight:600!important;color:#EBEBF5!important;box-shadow:none!important;margin:0!important;height:auto!important}'+
+   S+' .kzp-picks>button.on,'+S+' .kzq-picks>button.on,'+S+' .kzav-picks>button.on{color:'+OR+'!important}'+
+   S+'.kzav-typed .kzp-box,'+S+'.kzav-typed .kzav-box,'+S+'.kzav-typed .kzq-picks{display:none!important}'+
+   S+' .kzbd-mr>*{grid-row:1!important;align-self:center!important;transform:none!important;top:auto!important;left:auto!important}'+S+' .kzbd-mr{display:grid!important;grid-template-rows:auto!important;grid-template-areas:none!important;min-height:0!important;height:auto!important;grid-template-columns:24px minmax(0,1fr) auto 22px!important;align-items:center!important;gap:8px!important;padding:8px 0!important;border-bottom:1px solid #3A3A3C!important;margin:0!important}'+
+   S+' .kzbd-mn{grid-column:1!important;width:24px!important;height:24px!important;border-radius:50%!important;background:#3A3A3C!important;color:#fff!important;font-size:12px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important}'+
+   S+' .kzbd-mr:first-child .kzbd-mn{background:'+OR+'!important;color:#000!important}'+
+   S+' .kzbd-mt{grid-column:2!important;width:100%!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important;height:auto!important;font-size:15px!important;font-weight:500!important;color:#fff!important;margin:0!important}'+
+   S+' .kzbd-mb{grid-column:3!important;width:auto!important;min-width:0!important;max-width:100px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important;height:auto!important;font-size:13px!important;color:#8E8E93!important;text-align:right!important;margin:0!important}'+
+   S+' .kzbd-mx{grid-column:4!important;width:22px!important;height:22px!important;background:transparent!important;border:0!important;color:#8E8E93!important;font-size:18px!important;padding:0!important;margin:0!important;position:static!important}'+
+   S+' .kzbd-add{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0 2px!important;color:'+OR+'!important;font-size:15px!important;font-weight:600!important;width:auto!important}';
+  var st=document.createElement('style');st.id='kzaddv2-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+
+  function kindOf(sh){var b=sh.querySelector('.kz-kindseg [aria-checked="true"]');return b?b.getAttribute('data-kind'):'';}
+  function nameInput(sh){var k=kindOf(sh);if(k==='todo')return sh.querySelector('.kzta-in');return sh.querySelector('[data-gx="gname"],[data-t="gname"]');}
+  function fill(box,attr,list){
+    if(!box)return;var have={};[].forEach.call(box.querySelectorAll('button['+attr+']'),function(b){have[b.getAttribute(attr).toLowerCase()]=1;});
+    var n=box.querySelectorAll('button['+attr+']').length,h='';
+    for(var i=0;i<list.length&&n<MAX;i++){var x=list[i];if(have[x.toLowerCase()])continue;have[x.toLowerCase()]=1;n++;h+='<button type="button" '+attr+'="'+esc(x)+'">'+esc(x)+'</button>';}
+    if(h)box.insertAdjacentHTML('beforeend',h);
+  }
+  function todoBox(sh,show){
+    var inp=sh.querySelector('.kzta-in'),field=inp&&inp.closest('label');var box=sh.querySelector('.kzav-box');
+    if(!show||!field){if(box&&!box.hidden)box.hidden=true;return;}
+    if(!box){box=document.createElement('div');box.className='kzav-box';box.innerHTML='<div class="kzav-picks" role="group" aria-label="Ideas"></div>';}
+    if(box.previousElementSibling!==field)field.parentNode.insertBefore(box,field.nextSibling);
+    if(box.hidden)box.hidden=false;
+    var p=box.querySelector('.kzav-picks');if(!p.children.length)fill(p,'data-kzav-pick',MORE.todo);
+  }
+  function typed(sh){
+    var inp=nameInput(sh),v=inp?inp.value.trim():'';if(!v)return false;
+    var picks=sh.querySelectorAll('[data-kzp-pick],[data-q-pick],[data-kzav-pick]');
+    for(var i=0;i<picks.length;i++){var b=picks[i];var t=b.getAttribute('data-kzp-pick')||b.getAttribute('data-q-pick')||b.getAttribute('data-kzav-pick');if(t===v)return false;}
+    return true;
+  }
+  function paint(sh){
+    var k=kindOf(sh);
+    if(k==='long'||k==='daily')fill(sh.querySelector('.kzp-picks'),'data-kzp-pick',MORE[k]);
+    if(k==='quit')fill(sh.querySelector('.kzq-picks'),'data-q-pick',MORE.quit);
+    var t=sh.querySelector('h2'),fresh=!t||!/^\s*Edit/i.test(t.textContent);
+    todoBox(sh,k==='todo'&&fresh);
+    var ty=typed(sh);if(sh.classList.contains('kzav-typed')!==ty)sh.classList.toggle('kzav-typed',ty);
+  }
+  var q=0;function soon(){if(!q)q=requestAnimationFrame(function(){q=0;[].forEach.call(document.querySelectorAll('.kz-addsheet'),function(sh){try{paint(sh)}catch(e){}});});}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-kzav-pick]');
+    if(b){var sh=b.closest('.kz-addsheet'),inp=sh&&sh.querySelector('.kzta-in');if(inp){inp.value=b.getAttribute('data-kzav-pick');inp.dispatchEvent(new Event('input',{bubbles:true}));[].forEach.call(sh.querySelectorAll('[data-kzav-pick]'),function(x){x.classList.toggle('on',x===b)});}return;}
+    if(e.target.closest&&e.target.closest('.kz-addsheet'))setTimeout(soon,0);
+  });
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.kz-addsheet'))soon();},true);
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.closest&&t.closest('.kzp-picks,.kzq-picks,.kzav-picks'))continue;if(t.closest&&(t.closest('.kz-addsheet')||(t.classList&&t.classList.contains('kz-addsheet')))){soon();return;}}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-checked','hidden']});
+  soon();
+})();}catch(kzavErr){setTimeout(function(){throw kzavErr},0)}
+
+/* ==== kzfab-1203.js ==== */
+;try{(function(){
+/* Dec 4 · James: no floating + at the bottom. The + lives in the top right of Today and Plan again, kept orange so it's
+   easy to see. On Plan it still opens a to-do for the day you're looking at. */
+  if (window.__kzfab) return; window.__kzfab = 1;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<200;i++) Q+=':not(#Q)';
+  function page(){ if (document.querySelector('.kz-planpage')) return 'plan'; if (document.getElementById('kzt2')) return 'today'; return ''; }
+  var H='html.kzfab-on body'+Q+' .kz-hadd';
+  var css=H+'{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1/1!important;box-sizing:border-box!important;line-height:0!important;margin-top:0!important;margin-bottom:0!important;border-radius:50%!important;background:'+OR+'!important;background-image:none!important;color:#000!important;border:0!important;box-shadow:0 3px 10px rgba(255,122,46,.3)!important;padding:0!important;opacity:1!important;visibility:visible!important}'+
+    H+' svg{width:18px!important;height:18px!important;color:#000!important;stroke:#000!important}'+H+' svg *{stroke:#000!important}'+
+    H+'::before,'+H+'::after{display:none!important;content:none!important}'+
+    H+':active{transform:scale(.92)!important}';
+  function mount(){
+    var pg=page(); if(!pg) return;
+    if(!document.getElementById('kzfab-css')){var st=document.createElement('style');st.id='kzfab-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);}
+    document.documentElement.classList.add('kzfab-on');
+    var old=document.getElementById('kzfab'); if(old) old.remove();
+  }
+  document.addEventListener('click',function(e){
+    if(page()!=='plan'||!(e.target.closest&&e.target.closest('.kz-hadd'))) return;
+    var sel=document.querySelector('[data-p="week"] [aria-selected="true"]'), day=sel?sel.getAttribute('data-day'):'', tm='';
+    try{ tm=KZ.key(KZ.addDays(KZ.today(),1)); }catch(err){}
+    var n=0;(function pick(){
+      var sh=document.querySelector('.kz-addsheet'), t=sh&&sh.querySelector('[data-kind="todo"]');
+      if(!t){ if(n++<20) setTimeout(pick,50); return; }
+      if(t.getAttribute('aria-checked')!=='true') t.click();
+      if(day&&day===tm) setTimeout(function(){ var c=[].filter.call(sh.querySelectorAll('button'),function(x){return x.textContent.trim()==='Tomorrow'&&x.offsetParent;})[0]; if(c) c.click(); },60);
+    })();
+  });
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){mount();setTimeout(mount,800);setTimeout(mount,2000);}); else {mount();setTimeout(mount,800);setTimeout(mount,2000);}
+})();}catch(kzfabErr){setTimeout(function(){throw kzfabErr},0)}
+
+/* ==== kzgoalword-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: "just goal, not long-term goal", everywhere. Every bit of text on screen that says long-term goal now says
+   goal ("New long-term goal" → "New goal", the "Long-term" kind button → "Goal"). Labels only: the data still calls it 'long'. */
+  if (window.__kzgw) return; window.__kzgw = 1;
+  var RX=/\b(L|l)ong[- ]term (goal|climb|card)/g;
+  function fix(s){
+    if(!s||s.indexOf('ong')<0) return s;
+    var t=s.replace(RX,function(m,l,w){ return (l==='L'?w.charAt(0).toUpperCase()+w.slice(1):w); });
+    if(/^\s*Long[- ]term\s*$/.test(t)) t=t.replace(/Long[- ]term/,'Goal');
+    t=t.replace(/\b(L|l)ong[- ]term\s*·/g,function(m,l){ return (l==='L'?'Goal':'goal')+' ·'; });
+    return t;
+  }
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType===3){ var v=root.nodeValue, n=fix(v); if(n!==v) root.nodeValue=n; return; }
+    if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE') return;
+    ['aria-label','placeholder','title'].forEach(function(a){ var v=root.getAttribute&&root.getAttribute(a); if(v){ var n=fix(v); if(n!==v) root.setAttribute(a,n); } });
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), x;
+    while((x=w.nextNode())){ var p=x.parentNode; if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE')) continue; var v2=x.nodeValue, n2=fix(v2); if(n2!==v2) x.nodeValue=n2; }
+  }
+  var q=[], sch=0;
+  function flush(){ sch=0; var l=q; q=[]; for(var i=0;i<l.length;i++) walk(l[i]); }
+  new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){ var m=ms[i];
+      if(m.type==='characterData'){ q.push(m.target); }
+      else for(var j=0;j<m.addedNodes.length;j++) q.push(m.addedNodes[j]); }
+    if(q.length&&!sch){ sch=1; (window.queueMicrotask||setTimeout)(flush); }
+  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  function all(){ walk(document.body); var t=document.title, n=fix(t); if(n!==t) document.title=n; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',all); else all();
+})();}catch(kzgwErr){setTimeout(function(){throw kzgwErr},0)}
+
+/* ==== kzbtn2-1204.js ==== */
+;try{(function(){
+/* Dec 4 · James: the orange-outlined buttons ("Add a goal", "+ Add goal", gold Save buttons) get the warm gradient look of the
+   new quote cards, and their "+" shows so the label sits centred. */
+  if (document.getElementById('kzbtn2-css')) return;
+  var OR='#FF7A2E', Q=''; for (var i=0;i<220;i++) Q+=':not(#Q)';
+  var SEL=['.kz-btn.gold','.kz66-go','.kz-gnsave','.kztm-btn.gold'];   // Dec 4 g · plus timer Start / Pause / Resume / Close   // Dec 4 b · plus "Make this my Kaizen 66" and "Save note"
+  function each(suf){ return SEL.map(function(x){ return 'html body '+x+Q+suf; }).join(','); }
+  var B=each('');
+  var css=B+'{background:linear-gradient(135deg,#3a1d0b 0%,#1c0f07 55%,#141414 100%)!important;background-color:#141414!important;border:1px solid rgba(255,122,46,.38)!important;color:'+OR+'!important;box-shadow:0 6px 20px rgba(255,122,46,.10),inset 0 1px 0 rgba(255,255,255,.05)!important;text-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-weight:700!important}'+
+    each('::before')+','+each('::after')+'{display:none!important;content:none!important}'+
+    each(' svg')+'{display:block!important;flex:none!important;width:18px!important;height:18px!important;color:'+OR+'!important;stroke:'+OR+'!important;opacity:1!important;visibility:visible!important;margin:0!important;position:static!important}'+
+    each(' svg *')+'{stroke:'+OR+'!important}'+
+    each(':active')+'{transform:scale(.97)!important;background:linear-gradient(135deg,#4a250e 0%,#24130a 55%,#1a1a1a 100%)!important}'+
+    'html body'+Q+' #kz-open-add{margin-left:auto!important;margin-right:auto!important;padding-left:26px!important;padding-right:26px!important}';
+  var st=document.createElement('style'); st.id='kzbtn2-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
+})();}catch(kzbtn2Err){setTimeout(function(){throw kzbtn2Err},0)}
