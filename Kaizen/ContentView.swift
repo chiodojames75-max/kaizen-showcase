@@ -239,6 +239,38 @@ final class KaizenPage: UIViewController {
             b.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 2),
         ])
     }
+    /// Dec 4 · James: dashboard pages flashed black while they loaded. When a page needs more than a moment, a skeleton
+    /// (the page's shape in dark cards, gently pulsing) covers it until it says it's drawn. Fast pages never show one.
+    private var skeleton: UIView?
+    func showSkeleton() {
+        loadViewIfNeeded()
+        guard skeleton == nil else { return }
+        let sk = UIView(frame: view.bounds)
+        sk.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        sk.backgroundColor = kzBackground
+        sk.isUserInteractionEnabled = false
+        let top = view.window?.safeAreaInsets.top ?? 59
+        let w = view.bounds.width, card = UIColor(white: 0.11, alpha: 1)
+        func block(_ r: CGRect, _ radius: CGFloat) { let b = UIView(frame: r); b.backgroundColor = card; b.layer.cornerRadius = radius; b.layer.cornerCurve = .continuous; sk.addSubview(b) }
+        block(CGRect(x: 20, y: top + 56, width: 170, height: 30), 9)
+        block(CGRect(x: 16, y: top + 108, width: w - 32, height: 120), 20)
+        block(CGRect(x: 16, y: top + 244, width: (w - 44) / 2, height: 96), 18)
+        block(CGRect(x: 28 + (w - 44) / 2, y: top + 244, width: (w - 44) / 2, height: 96), 18)
+        block(CGRect(x: 16, y: top + 356, width: w - 32, height: 210), 20)
+        let pulse = CABasicAnimation(keyPath: "opacity")
+        pulse.fromValue = 1; pulse.toValue = 0.55; pulse.duration = 0.8; pulse.autoreverses = true; pulse.repeatCount = .infinity
+        pulse.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        if !UIAccessibility.isReduceMotionEnabled { sk.subviews.forEach { $0.layer.add(pulse, forKey: "kzpulse") } }
+        if let b = backBtn { view.insertSubview(sk, belowSubview: b) } else { view.addSubview(sk) }
+        skeleton = sk
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.hideSkeleton() }   // never stuck
+    }
+    func hideSkeleton() {
+        guard let sk = skeleton else { return }
+        skeleton = nil
+        UIView.animate(withDuration: 0.2, animations: { sk.alpha = 0 }, completion: { _ in sk.removeFromSuperview() })
+    }
+
     func attach() {
         loadViewIfNeeded()
         guard web.superview !== view else { return }
@@ -624,11 +656,11 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
             refill(key)
             let stale = dirty.remove(ObjectIdentifier(w)) != nil
             if stale && goalID == nil {
-                // Dec 3: a prebuilt page with older data slides in at once and refreshes in place (it used to reload first and wait)
+                // Dec 4: it used to slide in and reload in front of you (the black flash). Now it refreshes where it is and slides
+                // in when drawn; if that takes more than a moment it slides in at once behind a skeleton.
+                pending = (page, n)
                 reloadQuietly(w)
-                w.evaluateJavaScript("window.scrollTo(0,0)", completionHandler: nil)
-                page.attach()
-                n.pushViewController(page, animated: true)
+                slideSoon(page, w)
                 return
             }
             if stale {
@@ -676,15 +708,23 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         host.addSubview(web)
         pending = (page, n)
         load(web, url)
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 900_000_000)   // slow page: slide it in anyway rather than wait
-            self?.finishPush(web)
+        slideSoon(page, web)
+    }
+
+    /// Dec 4: give a page 0.15 s to draw (then it just slides in, no skeleton); slower than that, slide it in with a skeleton.
+    private func slideSoon(_ page: KaizenPage, _ web: WKWebView) {
+        Task { @MainActor [weak self, weak page, weak web] in
+            try? await Task.sleep(nanoseconds: 150_000_000)
+            guard let self, let page, let web, let p = self.pending, p.page === page else { return }
+            page.showSkeleton()
+            self.finishPush(web)
         }
     }
 
     /// The page says its first frame is drawn.
     func pageReady(_ web: WKWebView?) {
         if let web {
+            for n in navs { for vc in n?.viewControllers ?? [] { if let pg = vc as? KaizenPage, pg.web === web { pg.hideSkeleton() } } }
             drawn.insert(ObjectIdentifier(web))
             if let i = waitingTab, let n = navs[i], (n.topViewController as? KaizenPage)?.web === web { finishWait(i) }
         }
@@ -860,6 +900,14 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
             for w in (0..<Self.roots.count).compactMap({ self.rootWeb($0) }) where w !== seen && self.dirty.remove(ObjectIdentifier(w)) != nil {
                 self.reloadQuietly(w)
                 try? await Task.sleep(nanoseconds: 700_000_000)   // one screen at a time, so the one you're on stays smooth
+                if Task.isCancelled { return }
+            }
+            // Dec 4: the prebuilt dashboard pages refresh off screen too (they used to reload only when opened: the black flash)
+            for key in Self.warmPaths where key != "pages/goal" {
+                guard let w = self.warm[key]?.web, w !== seen, self.dirty.remove(ObjectIdentifier(w)) != nil else { continue }
+                self.drawn.remove(ObjectIdentifier(w))
+                w.evaluateJavaScript("try{sessionStorage.removeItem('kz_vtdir')}catch(e){}") { _, _ in w.reload() }
+                try? await Task.sleep(nanoseconds: 700_000_000)
                 if Task.isCancelled { return }
             }
         }

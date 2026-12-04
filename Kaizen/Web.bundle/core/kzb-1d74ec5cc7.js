@@ -1229,7 +1229,7 @@
    new quote cards, and their "+" shows so the label sits centred. */
   if (document.getElementById('kzbtn2-css')) return;
   var OR='#FF7A2E', Q=''; for (var i=0;i<220;i++) Q+=':not(#Q)';
-  var SEL=['.kz-btn.gold','.kz66-go','.kz-gnsave','.kztm-btn.gold','.kzo-save'];   // Dec 4 l · plus Edit task Save   // Dec 4 g · plus timer Start / Pause / Resume / Close   // Dec 4 b · plus "Make this my Kaizen 66" and "Save note"
+  var SEL=['.kz-btn.gold','.kz66-go','.kz-gnsave','.kztm-btn.gold','.kzo-save','.kznt-new','.kz-p3-go'];   // Dec 4 m · plus New note and the medal pop-up's Keep going   // Dec 4 l · plus Edit task Save   // Dec 4 g · plus timer Start / Pause / Resume / Close   // Dec 4 b · plus "Make this my Kaizen 66" and "Save note"
   function each(suf){ return SEL.map(function(x){ return 'html body '+x+Q+suf; }).join(','); }
   var B=each('');
   var css=B+'{background:linear-gradient(135deg,#3a1d0b 0%,#1c0f07 55%,#141414 100%)!important;background-color:#141414!important;border:1px solid rgba(255,122,46,.38)!important;color:'+OR+'!important;box-shadow:0 6px 20px rgba(255,122,46,.10),inset 0 1px 0 rgba(255,255,255,.05)!important;text-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-weight:700!important}'+
@@ -1418,3 +1418,38 @@
   }
   if (window.KZ) init(); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
 })();}catch(kztnErr){setTimeout(function(){throw kztnErr},0)}
+
+
+/* ==== kzntstyle-1204 ==== */ ;try{(function(){
+  /* Dec 4 · James: note sheet and medal pop-up still had orange outlines and gold. Same rules as the rest of the app now:
+     selected = white with black text, everything else flat grey, orange only for actions (Save, Add another time) and the
+     bell once a reminder is set; the medal pop-up's gold becomes white/orange with the gradient button. */
+  if (window.__kzntstyle) return; window.__kzntstyle = 1;
+  var Q = ''; for (var i = 0; i < 240; i++) Q += ':not(#Q)';
+  var N = 'html body .kznt-sheet' + Q, P = 'html body .kz-p3' + Q, OR = '#FF7A2E', F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var flat = 'background:#2C2C2E!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;';
+  var css = [
+    // toolbar: dictate, Area, Remind me
+    N + ' .kzntc-mic,' + N + ' .kzntc-area,' + N + ' .kzntc-rem{' + flat + 'border-radius:20px!important;font:600 15px/1 ' + F + '!important}',
+    N + ' .kzntc-area[aria-expanded="true"],' + N + ' .kzntc-rem[aria-expanded="true"],' + N + ' .kzntc-mic[aria-pressed="true"]{background:#48484A!important}',
+    N + ' .kzntc-rem svg{color:#8E8E93!important;stroke:currentColor!important}',
+    N + ' .kzntc-rem.kzntc-set svg{color:' + OR + '!important}',
+    // chips (Area, How often)
+    N + ' .kznt-chip{' + flat + 'border-radius:18px!important;font:600 14px/1 ' + F + '!important}',
+    N + ' .kznt-chip.on,' + N + ' .kznt-chip[aria-pressed="true"]{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important}',
+    // reminder card
+    N + ' .kznrp-row{background:#2C2C2E!important;border:0!important;box-shadow:none!important;border-radius:16px!important}',
+    N + ' .kznrp-row .kznt-chip{background:#3A3A3C!important}',
+    N + ' .kznrp-row .kznt-chip.on,' + N + ' .kznrp-row .kznt-chip[aria-pressed="true"]{background:#fff!important}',
+    N + ' .kznrp-at{background:#3A3A3C!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:14px!important}',
+    N + ' .kznrp-add{color:' + OR + '!important;-webkit-text-fill-color:' + OR + '!important;background:none!important;border:0!important}',
+    N + ' .kznt-lab{color:#8E8E93!important}',
+    // medal pop-up
+    P + ' .kz-p3-big{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 2px 24px rgba(255,122,46,.35)!important}',
+    P + ' .kz-p3-k{color:' + OR + '!important;-webkit-text-fill-color:' + OR + '!important}',
+    P + ' .kz-p3-art{filter:saturate(0) brightness(.85)!important}',
+    P + ' .kz-p3-art .kz-p3-big{filter:none!important}',
+    P + ' .kz-p3-share{color:#8E8E93!important}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'kzntstyle-1204'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+})();}catch(kzntErr){setTimeout(function(){throw kzntErr},0)}
