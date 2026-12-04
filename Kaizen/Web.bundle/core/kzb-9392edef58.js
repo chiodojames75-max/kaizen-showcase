@@ -3907,7 +3907,7 @@ window.KZQ = window.KZQ || (function () {
     '.kzhv-rng svg' + Q + '{width:12px;height:12px;flex:none;display:block}',
     '.kzhv-chips' + Q + '{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}',
     '.kzhv-chips button' + Q + '{flex:none;border:0;padding:8px 12px;border-radius:20px;background:#1C1C1E;color:#fff;font:500 14px/1 var(--kz-sans,-apple-system,system-ui,sans-serif)}',
-    '.kzhv-chips button.on' + Q + '{background:' + OR + ';color:#000}',
+    '.kzhv-chips button.on' + Q + '{background:#fff;color:#000}',
     '.kzhv-h' + Q + '{font:700 20px/1.2 var(--kz-sans,-apple-system,system-ui,sans-serif);margin:30px 0 12px;color:#fff}',
     '.kzhv-bal' + Q + '{background:#111;border-radius:16px;padding:10px 16px}',
     '.kzhv-br' + Q + '{display:flex;align-items:center;gap:12px;padding:8px 0}',
@@ -4193,7 +4193,8 @@ window.KZQ = window.KZQ || (function () {
     M+' .kzhv-chh .kzhv-chips{flex:1 1 auto!important;min-width:0!important;margin:0!important;padding-right:14px!important;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}'+
     M+' .kzhv-chh .kzhv-chips::-webkit-scrollbar{display:none}'+
     M+' .kzhv-chh .kzhv-chips button{padding:8px 13px!important;font-weight:600!important;font-size:14px!important}'+
-    M+' .kzhv-chh .kzhv-rng{flex:none!important;background:#1C1C1E!important;border-radius:20px!important;padding:8px 12px!important;font:600 14px/1 '+F+'!important;color:'+OR+'!important}'+
+    M+' .kzhv-chh .kzhv-rng{flex:none!important;background:#1C1C1E!important;border-radius:20px!important;padding:8px 12px!important;font:600 14px/1 '+F+'!important;color:#fff!important}'+   // Dec 4: neutral, orange stays for data and actions
+    M+' .kzhv-chh .kzhv-chips button.on{background:#fff!important;color:#000!important}'+
    // Dec 4 · James: no "22 check-offs this week" line
     M+' .kzme-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}'+
     M+' .kzme-strip div{background:#111;border-radius:14px;padding:10px 4px;text-align:center}'+
