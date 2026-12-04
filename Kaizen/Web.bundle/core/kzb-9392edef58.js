@@ -4306,7 +4306,7 @@ window.KZQ = window.KZQ || (function () {
   function render(){ if(pg) pg.querySelector('.kzst-in').innerHTML=body(); }
   function open(){
     if(pg) return;
-    pg=document.createElement('div'); pg.className='kzst'; pg.setAttribute('role','dialog'); pg.setAttribute('aria-label','Settings');
+    pg=document.createElement('div'); pg.className='kzst'; pg.setAttribute('role','region'); pg.setAttribute('aria-label','Settings');   // Dec 4 · not a dialog: the tab bar stays put (hiding and restoring it left only "Me" showing)
     pg.innerHTML='<div class="kzst-top"><button type="button" data-a="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Settings</b></div><div class="kzst-in"></div>';
     document.body.appendChild(pg); render();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ pg&&pg.classList.add('on'); }); });
