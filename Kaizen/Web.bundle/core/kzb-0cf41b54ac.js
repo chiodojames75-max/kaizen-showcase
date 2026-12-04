@@ -2996,7 +2996,14 @@ window.KZ = (function () {
         if (at <= now) return;
         if (l.timed.some(function (tm) { return Math.abs(tm - m) <= 10; })) return;   // a timed to-do has its own reminder
         var msg = message(l, m, i++, si === 0); if (!msg) return;
-        out.push({ id: 'kzn-' + dk.replace(/-/g, '') + '-' + hhmm(m).replace(':', ''), at: at.getTime(), title: msg.title, body: msg.body });
+        var it = { id: 'kzn-' + dk.replace(/-/g, '') + '-' + hhmm(m).replace(':', ''), at: at.getTime(), title: msg.title, body: msg.body };
+        // Dec 4 · evening reminder carries tonight's question (until it's answered) and opens straight into it
+        try {
+          if (m >= 18 * 60 && K.tonightQ && K.tonightState && !K.tonightState(dk).done) {
+            var tq = K.tonightQ(dk); if (tq) { var qq = tq.length > 110 ? tq.slice(0, 107) + '…' : tq; it.body = 'And tonight’s question: “' + qq + '”'; it.open = 'tonight'; it.q = qq; }
+          }
+        } catch (e) {}
+        out.push(it);
       });
     }
     return out;

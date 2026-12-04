@@ -1229,7 +1229,7 @@
    new quote cards, and their "+" shows so the label sits centred. */
   if (document.getElementById('kzbtn2-css')) return;
   var OR='#FF7A2E', Q=''; for (var i=0;i<220;i++) Q+=':not(#Q)';
-  var SEL=['.kz-btn.gold','.kz66-go','.kz-gnsave','.kztm-btn.gold'];   // Dec 4 g · plus timer Start / Pause / Resume / Close   // Dec 4 b · plus "Make this my Kaizen 66" and "Save note"
+  var SEL=['.kz-btn.gold','.kz66-go','.kz-gnsave','.kztm-btn.gold','.kzo-save'];   // Dec 4 l · plus Edit task Save   // Dec 4 g · plus timer Start / Pause / Resume / Close   // Dec 4 b · plus "Make this my Kaizen 66" and "Save note"
   function each(suf){ return SEL.map(function(x){ return 'html body '+x+Q+suf; }).join(','); }
   var B=each('');
   var css=B+'{background:linear-gradient(135deg,#3a1d0b 0%,#1c0f07 55%,#141414 100%)!important;background-color:#141414!important;border:1px solid rgba(255,122,46,.38)!important;color:'+OR+'!important;box-shadow:0 6px 20px rgba(255,122,46,.10),inset 0 1px 0 rgba(255,255,255,.05)!important;text-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-weight:700!important}'+
@@ -1240,3 +1240,181 @@
     'html body'+Q+' #kz-open-add{margin-left:auto!important;margin-right:auto!important;padding-left:26px!important;padding-right:26px!important}';
   var st=document.createElement('style'); st.id='kzbtn2-css'; st.textContent=css; (document.head||document.documentElement).appendChild(st);
 })();}catch(kzbtn2Err){setTimeout(function(){throw kzbtn2Err},0)}
+
+
+/* ==== kzet-1204 ==== */ ;try{(function(){
+  /* Dec 4 · James picked Edit task mockup 1: When and Repeat as flat segmented rows (Night folded away),
+     "Exact time" becomes Reminder quick picks (None · 8 AM · 12 PM · 9 PM · Custom…), selected = white like Me's chips,
+     gradient Save. Works on every page that opens the sheet (Plan and Today). */
+  if (window.__kzet1204) return; window.__kzet1204 = 1;
+  var Q = ''; for (var i = 0; i < 230; i++) Q += ':not(#Q)';
+  var S = 'html body .kzo-sheet' + Q, F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var seg = function (c) { return S + ' ' + c; };
+  var css = [
+    // segmented rows
+    seg('.kzo-parts') + ',' + seg('.kzer-seg') + ',' + seg('.kzrp-seg') + '{display:flex!important;flex-wrap:nowrap!important;gap:0!important;background:#2C2C2E!important;border-radius:12px!important;padding:3px!important;border:0!important;box-shadow:none!important}',
+    seg('.kzo-parts button') + ',' + seg('.kzer-seg button') + ',' + seg('.kzrp-seg button') + '{flex:1 1 0!important;min-width:0!important;margin:0!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:9px!important;padding:10px 2px!important;font:600 14px/1 ' + F + '!important;color:#8E8E93!important;-webkit-text-fill-color:#8E8E93!important;white-space:nowrap!important;text-shadow:none!important}',
+    seg('.kzo-parts button.on') + ',' + seg('.kzo-parts button.kzet-on') + ',' + seg('.kzer-seg button[aria-pressed="true"]') + ',' + seg('.kzrp-seg button.on') + ',' + seg('.kzrp-seg button[aria-checked="true"]') + ',' + seg('.kzrp-seg button.kzrp-on') + '{background:#48484A!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
+    seg('.kzo-parts button::before') + ',' + seg('.kzo-parts button::after') + ',' + seg('.kzer-seg button::before') + ',' + seg('.kzer-seg button::after') + ',' + seg('.kzrp-seg button::before') + ',' + seg('.kzrp-seg button::after') + '{display:none!important}',
+    seg('.kzo-parts [data-part="night"]:not(.on):not(.kzet-on)') + '{display:none!important}',
+    // repeat day circles
+    seg('.kzer-days button') + ',' + seg('.kzrp-days button') + '{background:#2C2C2E!important;background-image:none!important;box-shadow:none!important;border:0!important;color:#8E8E93!important;-webkit-text-fill-color:#8E8E93!important}',
+    seg('.kzer-days button[aria-pressed="true"]') + ',' + seg('.kzrp-days button.on') + ',' + seg('.kzrp-days button[aria-pressed="true"]') + ',' + seg('.kzrp-days button[aria-checked="true"]') + '{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important}',
+    // reminder chips
+    seg('.kzo-timef') + '{display:none!important}',
+    seg('.kzo-timef.kzet-custom') + '{display:block!important}',
+    seg('.kzet-rem') + '{margin:0 0 4px}',
+    seg('.kzer-hint') + '{margin:8px 0 0!important}',
+    seg('.kzet-rem > span') + '{display:block;font:500 13px/1.2 ' + F + ';color:#8E8E93;margin:0 0 8px}',
+    seg('.kzet-chips') + '{display:flex;flex-wrap:wrap;gap:8px}',
+    seg('.kzet-chips button') + '{border:0;background:#2C2C2E;color:#fff;-webkit-text-fill-color:#fff;border-radius:18px;padding:9px 14px;font:600 15px/1 ' + F + ';box-shadow:none;background-image:none}',
+    seg('.kzet-chips button.on') + '{background:#fff;color:#000;-webkit-text-fill-color:#000}',
+    seg('.kzo-del') + '{color:#FF453A!important;-webkit-text-fill-color:#FF453A!important;background:none!important;border:0!important;box-shadow:none!important}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'kzet-1204'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+
+  var PRE = [['', 'None'], ['08:00', '8:00 AM'], ['12:00', '12:00 PM'], ['20:00', '8:00 PM']];
+  function fmt(v) { var p = v.split(':'), h = +p[0], m = p[1], ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
+  function partOf(v) { var h = +v.split(':')[0]; return h < 12 ? 'am' : h < 17 ? 'pm' : h < 21 ? 'eve' : 'night'; }
+  function enhance(sh) {
+    if (sh.__kzet) return; var tf = sh.querySelector('.kzo-timef'), time = sh.querySelector('.kzo-time'); if (!tf || !time) return; sh.__kzet = 1;
+    var box = document.createElement('div'); box.className = 'kzo-f kzet-rem';
+    box.innerHTML = '<span>Reminder</span><div class="kzet-chips" role="radiogroup" aria-label="Reminder">' +
+      PRE.map(function (p) { return '<button type="button" role="radio" data-kzet="' + p[0] + '">' + p[1] + '</button>'; }).join('') +
+      '<button type="button" role="radio" data-kzet="custom">Custom…</button></div>';
+    tf.parentNode.insertBefore(box, tf);
+    var lb = tf.querySelector('span'); if (lb) lb.textContent = 'Custom time';
+    var custom = false;
+    function paint() {
+      var v = time.value || '', hit = false;
+      box.querySelectorAll('[data-kzet]').forEach(function (b) {
+        var k = b.getAttribute('data-kzet'), on = k === 'custom' ? (custom || (v && !PRE.some(function (p) { return p[0] === v; }))) : (!custom && k === v);
+        if (on) hit = true; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on));
+        if (k === 'custom') b.textContent = (v && on) ? 'Custom · ' + fmt(v) : 'Custom…';
+      });
+      tf.classList.toggle('kzet-custom', custom);
+      // with a time set the sheet un-highlights When; show the part the time falls in
+      var pt = v ? partOf(v) : '';
+      sh.querySelectorAll('.kzo-parts [data-part]').forEach(function (b) { b.classList.toggle('kzet-on', !!pt && b.getAttribute('data-part') === pt); });
+    }
+    function setT(v) { time.value = v; time.dispatchEvent(new Event('input', { bubbles: true })); paint(); }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kzet]'); if (!b) return; e.stopPropagation();
+      var k = b.getAttribute('data-kzet');
+      if (k === 'custom') { custom = true; if (!time.value) setT('07:00'); else paint(); setTimeout(function () { try { time.focus(); time.showPicker && time.showPicker(); } catch (x) {} }, 60); }
+      else { custom = false; setT(k); }
+      try { window.webkit.messageHandlers.kaizen.postMessage({ type: 'tick' }); } catch (x) {}
+    });
+    time.addEventListener('input', paint); time.addEventListener('change', paint);
+    // a picked time is a real reminder: to-dos only notify when remind >= 0 (plan tasks with a time already do)
+    var save = sh.querySelector('.kzo-save'), nameI = sh.querySelector('.kzo-name'), wasT = time.value || '';
+    if (save) save.addEventListener('click', function () {
+      var nm = (nameI && nameI.value || '').trim(), v = time.value || '', K = window.KZ; if (!K || !K.todos || !nm) return;
+      setTimeout(function () { try {
+        var ch = false, all = K.todos().map(function (t) {
+          if (t.txt === nm && (t.time || '') === v && (v ? !(t.remind >= 0) : t.remind >= 0)) { ch = true; return Object.assign({}, t, { remind: v ? 0 : -1 }); }
+          return t; });
+        if (ch) { K.set('todos', all); if (K.syncReminders) K.syncReminders(!!v); document.dispatchEvent(new CustomEvent('kz:todos')); }
+      } catch (x) {} }, 0);
+    }, true);
+    sh.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-part],[data-kzo="clear"]')) setTimeout(function () { custom = false; paint(); }, 0); });
+    custom = !!(time.value && !PRE.some(function (p) { return p[0] === time.value; }));
+    paint();
+  }
+  function watch() { new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+      var n = ms[i].addedNodes[j]; if (n.nodeType === 1 && n.classList && n.classList.contains('kzo-sheet')) { (function (s) { requestAnimationFrame(function () { enhance(s); }); })(n); }
+    }
+  }).observe(document.body, { childList: true }); var ex = document.querySelector('body > .kzo-sheet'); if (ex) enhance(ex); }
+  if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);   // core loads in <head>, before <body> exists
+})();}catch(kzetErr){setTimeout(function(){throw kzetErr},0)}
+
+/* ==== kztonight-1204 ==== */ ;try{(function(){
+  /* Dec 4 · James picked journal ideas 1+2+3: one evening flow. K.openTonight() opens "How was today?" (five faces,
+     one tap is enough) with tonight's question and an optional answer under it. Saves mood to K 'mood' {day: 1-5}
+     and the answer to K 'journal' {day: text} (same place the question sheet always saved). Opened from the Tonight
+     card on Today and from the 8 PM reminder. */
+  var K;
+  function init() { K = window.KZ; if (!K || K.openTonight) return;
+  var post = function (m) { try { window.webkit.messageHandlers.kaizen.postMessage(m); } catch (e) {} };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var FACES = [[1, '😞', 'Rough'], [2, '😕', 'Meh'], [3, '😐', 'Okay'], [4, '🙂', 'Good'], [5, '😄', 'Great']];
+  function day() { return K.key(K.today()); }
+  K.tonightQ = function (dk) {
+    // pages without the quote list (My goals, goal page…) read the copy the other pages keep for the next 8 days
+    dk = dk || day(); var Q = window.KZQ, cache = K.get('tnq', {}) || {};
+    if (!Q) return String(cache[dk] || '').trim();
+    var all = Q.all || [], by = {}; for (var i = 0; i < all.length; i++) by[all[i].d] = all[i];
+    var t0 = K.today(), keep = {}, ch = false;
+    for (var d = 0; d < 8; d++) { var k = K.key(K.addDays(t0, d)), it = by[k] || (d === 0 ? Q.today : null), n = it && it.n ? String(it.n).trim() : ''; if (n) { keep[k] = n; if (cache[k] !== n) ch = true; } }
+    if (ch || Object.keys(cache).length !== Object.keys(keep).length) K.set('tnq', keep);
+    var hit = by[dk] || (dk === day() ? Q.today : null);
+    return String((hit && hit.n) || keep[dk] || '').trim();
+  };
+  K.tonightState = function (dk) {
+    dk = dk || day(); var m = (K.get('mood', {}) || {})[dk] || 0, j = String((K.get('journal', {}) || {})[dk] || '').trim();
+    return { mood: m, text: j, done: !!(m || j) };
+  };
+  var css = '.kztn-back{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);opacity:0;transition:opacity .22s}' +
+    '.kztn-back.in{opacity:1}' +
+    '.kztn{position:fixed;left:0;right:0;bottom:0;z-index:91;background:#1C1C1E;border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:' + F + ';color:#fff;max-height:92vh;overflow:auto}' +
+    '.kztn.in{transform:none}' +
+    '.kztn-grab{width:40px;height:5px;border-radius:3px;background:#48484A;margin:0 auto 16px}' +
+    '.kztn-top{display:flex;justify-content:space-between;align-items:center}.kztn-top span{font:700 12px/1 ' + F + ';letter-spacing:.08em;color:#FF7A2E}' +
+    '.kztn-x{background:none;border:0;color:#8E8E93;font-size:22px;line-height:1;padding:4px}' +
+    '.kztn h3{font:700 24px/1.2 ' + F + ';margin:8px 0 14px}' +
+    '.kztn-faces{display:flex;justify-content:space-between;gap:6px;margin-bottom:18px}' +
+    '.kztn-faces button{flex:1;max-width:62px;aspect-ratio:1;border-radius:50%;border:0;background:#2C2C2E;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .15s}' +
+    '.kztn-faces button.on{background:#fff;box-shadow:0 0 0 3px #FF7A2E;transform:scale(1.06)}' +
+    '.kztn-q{font:600 17px/1.35 ' + F + ';margin:0 0 4px}.kztn-qs{font:400 13px/1.3 ' + F + ';color:#8E8E93;margin:0 0 10px}' +
+    '.kztn textarea{width:100%;min-height:110px;box-sizing:border-box;background:#2C2C2E;border:1px solid #2C2C2E;border-radius:14px;color:#fff;font:400 16px/1.4 ' + F + ';padding:12px 14px;resize:none;outline:none}' +
+    '.kztn textarea:focus{border-color:#FF7A2E}' +
+    '.kztn-save{display:block;width:100%;margin-top:14px;border-radius:16px;padding:15px;font:700 17px/1 ' + F + ';color:#FF7A2E;background:linear-gradient(135deg,#3a1d0b,#1c0f07 55%,#141414);border:1px solid rgba(255,122,46,.38)}' +
+    '.kztn-save:disabled{opacity:.45}' +
+    '.kztn-note{text-align:center;color:#8E8E93;font:400 13px/1.3 ' + F + ';margin:12px 0 0}';
+  var st = document.createElement('style'); st.id = 'kztonight-1204'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var open = null;
+  K.openTonight = function () {
+    if (open) return; var dk = day(), s = K.tonightState(dk), q = K.tonightQ(dk), mood = s.mood;
+    var back = document.createElement('div'); back.className = 'kztn-back';
+    var el = document.createElement('div'); el.className = 'kztn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Tonight');
+    el.innerHTML = '<div class="kztn-grab"></div><div class="kztn-top"><span>TONIGHT</span><button type="button" class="kztn-x" aria-label="Close">✕</button></div>' +
+      '<h3>How was today?</h3><div class="kztn-faces" role="radiogroup" aria-label="How was today">' +
+      FACES.map(function (f) { return '<button type="button" role="radio" data-m="' + f[0] + '" aria-label="' + f[2] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
+      (q ? '<p class="kztn-q">' + esc(q) + '</p><p class="kztn-qs">Optional. Private to you.</p>' : '<p class="kztn-q">Anything to add?</p><p class="kztn-qs">Optional. Private to you.</p>') +
+      '<textarea maxlength="2000" placeholder="A line is plenty."></textarea>' +
+      '<button type="button" class="kztn-save">Save</button><p class="kztn-note">Just the face is fine.</p>';
+    document.body.appendChild(back); document.body.appendChild(el); open = el;
+    var ta = el.querySelector('textarea'), save = el.querySelector('.kztn-save');
+    ta.value = s.text;
+    function paint() {
+      el.querySelectorAll('[data-m]').forEach(function (b) { var on = +b.getAttribute('data-m') === mood; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+      save.disabled = !mood && !ta.value.trim();
+    }
+    function close() {
+      if (!open) return; open = null; el.classList.remove('in'); back.classList.remove('in');
+      setTimeout(function () { el.remove(); back.remove(); }, 320); post({ type: 'pageScroll', on: true });
+      try { document.dispatchEvent(new CustomEvent('kz:tonight')); } catch (e) {}
+    }
+    el.querySelector('.kztn-faces').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; mood = +b.getAttribute('data-m'); paint(); post({ type: 'tick' }); });
+    ta.addEventListener('input', paint);
+    save.addEventListener('click', function () {
+      var m = K.get('mood', {}) || {}, j = K.get('journal', {}) || {}, v = ta.value.trim();
+      if (mood) m[dk] = mood; K.set('mood', m);
+      if (v) j[dk] = v; else delete j[dk]; K.set('journal', j);
+      try { K.track && K.track('kz_tonight_saved', { mood: mood, text: !!v }); } catch (e) {}
+      post({ type: 'haptic', n: 2 });
+      try { if (K.notifySync) K.notifySync(false); } catch (e) {}   // tonight answered: the 8 PM line drops the question
+      close();
+    });
+    el.querySelector('.kztn-x').addEventListener('click', close); back.addEventListener('click', close);
+    var y0 = null; el.addEventListener('touchstart', function (e) { y0 = el.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    el.addEventListener('touchend', function (e) { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) close(); y0 = null; }, { passive: true });
+    paint(); post({ type: 'pageScroll', on: false });
+    requestAnimationFrame(function () { back.classList.add('in'); el.classList.add('in'); });
+    try { K.track && K.track('kz_tonight_open'); } catch (e) {}
+  };
+  }
+  if (window.KZ) init(); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
+})();}catch(kztnErr){setTimeout(function(){throw kztnErr},0)}

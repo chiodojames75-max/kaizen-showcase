@@ -726,7 +726,7 @@
   function rewrite(msg) {
     if (!msg || msg.type !== 'notifySync') return msg;
     var now = new Date(), notes = pinItems(now).concat(noteItems(now)), items = [];
-    (msg.items || []).filter(function (x) { return !/^kzn-(note|np)-/.test(x.id); }).forEach(function (x) { var g = null; try { g = groups(x); } catch (e) {} if (g) items = items.concat(g); else items.push(listBody(x)); });
+    (msg.items || []).filter(function (x) { return !/^kzn-(note|np)-/.test(x.id); }).forEach(function (x) { var g = null; try { g = groups(x); } catch (e) {} if (g) items = items.concat(g); else items.push(listBody(x)); if (x.open === 'tonight' && x.q) items.push({ id: x.id + '-q', at: x.at, title: 'Tonight’s question', body: '“' + x.q + '” Tap to answer.', open: 'tonight' }); });   // Dec 4 · its own notification, opens How was today?
     items = items.slice(0, Math.max(0, 50 - notes.length)).concat(notes).sort(function (a, b) { return a.at - b.at; });
     msg.items = items; msg.on = !!(msg.on || notes.length);
     return msg;
@@ -4318,3 +4318,82 @@
   var st = document.createElement('style'); st.id = 'kzob-1204'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 })();}catch(e){setTimeout(function(){throw e},0)}
+
+/* ==== kzk66pin-1204 ==== */ ;try{(function(){
+  // Dec 4 · James picked Kaizen 66 mockup 3: no big card on top. Kaizen 66 is the first row of the Habits card
+  // (warm tint, "Kaizen 66 · Day N of 66" under the name, a small progress ring on the right); habits keep their flames.
+  // The "x of y done" card gets slimmer so more of the day shows.
+  if (window.__kzk66pin) return; window.__kzk66pin = 1;
+  var Q = ''; for (var i = 0; i < 240; i++) Q += ':not(#Q)';
+  var R = 'html body #kzt2' + Q, F = 'var(--kz-sans,-apple-system,system-ui,sans-serif)';
+  var K6 = R + ' .kzt-sec[data-sec="k66"]', HB = R + ' .kzt-sec[data-sec="hab"]';
+  var css = [
+    // slimmer progress card
+    R + ' .kzm-top{padding:12px 14px!important;gap:12px!important;min-height:0!important;margin-bottom:6px!important}',
+    R + ' .kzm-top svg{width:36px!important;height:36px!important;flex:0 0 36px!important}',
+    R + ' .kzm-top b{font-size:17px!important;line-height:1.2!important}',
+    R + ' .kzm-top span{font-size:13px!important}',
+    // Kaizen 66 section: no card of its own; its header reads "Habits"
+    K6 + '{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}',
+    K6 + '::before,' + K6 + '::after{display:none!important;content:none!important}',
+    K6 + ' h2{margin:18px 0 10px!important;padding:0!important}',
+    K6 + ' .kzt-fold-t{font-size:0!important;color:transparent!important}',
+    K6 + ' .kzt-fold-t::after{content:"Habits";font:700 21px/1.2 ' + F + ';color:#fff;-webkit-text-fill-color:#fff;letter-spacing:0}',
+    K6 + ' h2.gold,' + K6 + ' h2.gold *{-webkit-text-fill-color:initial}',
+    K6 + ' ul{background:#111!important;background-image:linear-gradient(90deg,rgba(255,122,46,.12),rgba(255,122,46,0) 75%)!important;border:0!important;border-radius:18px!important;margin:0!important;padding:0 14px!important;box-shadow:none!important;overflow:hidden}',
+    K6 + ' li{background:none!important;border:0!important;margin:0!important}',
+    K6 + ' li::after{content:""!important;display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0 2px 0 auto!important;border-radius:50%!important;background:conic-gradient(#FF7A2E var(--k66p,0%),#2C2C2E 0)!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))!important;mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))!important}',
+    K6 + ' .kzt-ck{border-color:#FF7A2E!important}',
+    K6 + ' li::after{order:2!important}',
+    K6 + ' .kzt-body{flex:1 1 auto!important;min-width:0!important}',
+    K6 + ' ul::before,' + K6 + ' ul::after{display:none!important;content:none!important}',
+    K6 + ' .kzt-body::after{content:attr(data-k66d);display:block;font:700 12px/1.3 ' + F + ';color:#FF7A2E;-webkit-text-fill-color:#FF7A2E;margin-top:2px}',
+    // when habits follow, the two cards join into one: Kaizen 66 on top, a hairline, then the habits; Habits' own header hides
+    K6 + ':has(+ .kzt-sec[data-sec="hab"]) ul{border-radius:18px 18px 0 0!important;border-bottom:1px solid #222!important}',
+    K6 + ' + .kzt-sec[data-sec="hab"]{margin-top:0!important}',
+    K6 + ' + .kzt-sec[data-sec="hab"] h2{display:none!important}',
+    K6 + ' + .kzt-sec[data-sec="hab"] ul{border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}',
+    // Kaizen 66 card on top of Today (old) stays hidden
+    'html body' + Q + ' #kz-today-s1 .kz66-card{display:none!important}',
+    // Dec 4 · Tonight card (journal ideas 1+2+3): last thing on Today, opens How was today? + tonight's question
+    R + ' .kztn-sec h2{margin:18px 0 10px!important;font:700 21px/1.2 ' + F + '!important;color:#fff!important}',
+    R + ' .kztn-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:18px;padding:14px;background:linear-gradient(135deg,#2a160a,#140c07 60%,#111);border:1px solid rgba(255,122,46,.25);color:#fff;font:400 16px/1.35 ' + F + '}',
+    R + ' .kztn-card.done{background:#111;border-color:#222}',
+    R + ' .kztn-ck{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid #FF7A2E;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}',
+    R + ' .kztn-card.done .kztn-ck{border-color:#fff;background:#fff}',
+    R + ' .kztn-t{flex:1;min-width:0}',
+    R + ' .kztn-t em{display:block;font:700 12px/1.3 ' + F + ';font-style:normal;color:#FF7A2E;margin-top:4px}',
+    R + ' .kztn-card.done .kztn-t em{color:#8E8E93}',
+    R + ' .kztn-chev{color:#8E8E93;font-size:20px}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'kzk66pin-1204'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var FACE = { 1: '😞', 2: '😕', 3: '😐', 4: '🙂', 5: '😄' };
+  function tonight() {
+    var K = window.KZ, list = document.querySelector('#kzt2 .kzt-list'); if (!K || !list || !K.openTonight) return;
+    var st = K.tonightState(), q = K.tonightQ() || 'How was today?', sig = q + '|' + st.mood + '|' + (st.text ? 1 : 0);
+    var box = list.querySelector('.kztn-sec');
+    if (box && box.__sig === sig && list.lastElementChild === box) return;
+    if (!box) { box = document.createElement('section'); box.className = 'kztn-sec'; box.addEventListener('click', function (e) { if (e.target.closest('.kztn-card')) K.openTonight(); }); }
+    var sub = st.done ? (st.mood ? FACE[st.mood] + ' ' : '') + (st.text ? 'Answered · tap to edit' : 'Logged · add a line?') : 'Journal · 1 min';
+    box.innerHTML = '<h2>Tonight</h2><button type="button" class="kztn-card' + (st.done ? ' done' : '') + '"><span class="kztn-ck">' + (st.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '') + '</span>' +
+      '<span class="kztn-t">' + q.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '<em>' + sub + '</em></span><span class="kztn-chev">›</span></button>';
+    box.__sig = sig; if (list.lastElementChild !== box) list.appendChild(box);
+  }
+  document.addEventListener('kz:tonight', function () { setTimeout(tonight, 60); });
+  function apply() {
+    try { tonight(); } catch (e) {}
+    var sec = document.querySelector('#kzt2 .kzt-sec[data-sec="k66"]'); if (!sec) return;
+    var t = sec.querySelector('.kzt-fold-t'), body = sec.querySelector('.kzt-body'); if (!body) return;
+    var m = /Day\s+(\d+)/.exec(t ? t.textContent : ''), d = m ? 'Kaizen 66 · Day ' + m[1] + ' of 66' : 'Kaizen 66';
+    if (body.getAttribute('data-k66d') !== d) body.setAttribute('data-k66d', d);
+    // folding "Habits" folds both parts
+    var hb = document.querySelector('#kzt2 .kzt-sec[data-sec="hab"] .kzt-fold'), f6 = sec.querySelector('.kzt-fold');
+    if (f6 && hb && !f6.__kzpin) { f6.__kzpin = 1; f6.addEventListener('click', function () { setTimeout(function () { var a = f6.getAttribute('aria-expanded'); if (hb.getAttribute('aria-expanded') !== a) hb.click(); }, 0); }); }
+  }
+  function boot() {
+    var root = document.getElementById('kzt2'); apply();
+    var host = root ? root.parentNode : document.body, q = 0;
+    new MutationObserver(function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; apply(); }); }).observe(host, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();}catch(kzk66Err){setTimeout(function(){throw kzk66Err},0)}

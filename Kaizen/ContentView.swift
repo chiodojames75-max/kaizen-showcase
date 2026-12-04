@@ -326,6 +326,8 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
         }
         let list = (0..<Self.roots.count).map { makeNav($0) }
         navs = list
+        Self.current = self
+        if Self.pendingTonight { Self.pendingTonight = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.openTonight() } }
         setViewControllers(list, animated: false)
         selectedIndex = 0
         if let w = rootWeb(0) { load(w, Self.rootURL(0)) }
@@ -519,6 +521,22 @@ final class KaizenTabs: UITabBarController, UITabBarControllerDelegate, UIGestur
     private func nav(_ i: Int) -> UINavigationController { navs[i]! }
 
     private func rootWeb(_ i: Int) -> WKWebView? { (navs[i]?.viewControllers.first as? KaizenPage)?.web }
+
+    static weak var current: KaizenTabs?
+    static var pendingTonight = false   // tapped before the tabs existed (cold start)
+    /// Dec 4: open How was today? + tonight's question on Today (from the evening reminder). Retries while the page loads (cold start).
+    func openTonight(_ tries: Int = 0) {
+        if tries == 0 {
+            selectedIndex = 0
+            navs[0]?.popToRootViewController(animated: false)
+        }
+        guard let w = rootWeb(0) else { return }
+        w.evaluateJavaScript("(window.KZ&&KZ.openTonight)?(KZ.openTonight(),1):0") { [weak self] r, _ in
+            if (r as? NSNumber)?.intValue != 1, tries < 25 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self?.openTonight(tries + 1) }
+            }
+        }
+    }
     private func webs(_ n: UINavigationController?) -> [WKWebView] { n?.viewControllers.compactMap { ($0 as? KaizenPage)?.web } ?? [] }
     var visibleWeb: WKWebView? { (navs[current]?.topViewController as? KaizenPage)?.web }
 
@@ -1257,6 +1275,12 @@ final class KaizenBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
         [.banner, .sound]
     }
 
+    // Dec 4: the evening reminder carries tonight's question; tapping it opens How was today? on Today
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        guard (response.notification.request.content.userInfo["open"] as? String) == "tonight" else { return }
+        await MainActor.run { if let t = KaizenTabs.current { t.openTonight() } else { KaizenTabs.pendingTonight = true } }
+    }
+
     // MARK: helpers
 
     /// Kaizen's reminder files are named kaizen-remind-HHMM.ics (with evening rescue) or kaizen-remind-HHMM-am.ics.
@@ -1574,6 +1598,7 @@ enum KaizenNotify {
                 if content.title.isEmpty { content.title = "Kaizen" }
                 content.sound = .default
                 content.threadIdentifier = "kz-today"
+                if (item["open"] as? String) == "tonight" { content.userInfo = ["open": "tonight"] }   // Dec 4: tapping it opens tonight's question
                 let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: Date(timeIntervalSince1970: at))
                 let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
                 try? await center.add(UNNotificationRequest(identifier: rawId, content: content, trigger: trigger))
