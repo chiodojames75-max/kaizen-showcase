@@ -1,3 +1,0 @@
-/* Oct 27 · kztoday-1027 (see kztoday-1027.js) */
-html body .kz-pm-in > [data-t="pm-save"].kzt-lock:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { position: relative !important; bottom: auto !important; top: auto !important; margin-top: 16px !important; margin-bottom: 4px !important; z-index: auto !important; }
-html body .kzseg:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { transform: translateX(var(--kzt-dx, 0px)) !important; }

@@ -13,7 +13,6 @@
   .kz-balcard .kz-progbranches { margin: 6px -2px 6px; }
   .kz-balcard .kz-progbranches .kz-brbar { background: transparent; padding: 10px 2px 0; border-top: 0.5px solid rgba(255,255,255,.08); border-radius: 0; }
 
-
   /* v99 · habits carry their goal · calmer ×N highlight · goal card stat line clear of the tree · food steps */
   .kz-ggoal { display: inline-flex; align-items: center; gap: 5px; color: var(--kz-muted); }
   .kz-ggoal svg { width: 12px; height: 12px; flex: 0 0 12px; fill: none; stroke: currentColor; stroke-width: 2.2; }
@@ -31,7 +30,6 @@
   .kz-food-steps li span { display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; line-height: 1.3; }
   .kz-food-steps li em { font-style: normal; color: #FFD60A; }
   .kz-food-steps li small { font-size: 12px; font-weight: 500; color: var(--kz-muted); }
-
 
   /* v99b · the stat line gets the full card width under the tree, so nothing runs underneath it */
   .kz49 .kz-pcard { grid-template-columns: minmax(0, 1fr) 96px; grid-template-rows: auto auto auto auto; column-gap: 14px; row-gap: 8px; align-items: center; }

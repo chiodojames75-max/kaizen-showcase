@@ -11,14 +11,12 @@
   .kz-vis-x { flex: none; width: 40px; height: 46px; border: 0; background: transparent; color: #6E7079; font-size: 15px; }
   .kz-visitor.mini.t-rare .kz-vis-pill img { box-shadow: 0 0 0 2px rgba(95,168,245,.6); } .kz-visitor.mini.t-epic .kz-vis-pill img { box-shadow: 0 0 0 2px rgba(176,124,255,.6); } .kz-visitor.mini.t-legendary .kz-vis-pill img, .kz-visitor.mini.t-mythic .kz-vis-pill img { box-shadow: 0 0 0 2px rgba(245,184,59,.7); }
 
-
   /* v87 · four tabs; "Coming up" on Today opens the Plan tab */
   .kz-tabbar { grid-template-columns: repeat(4, 1fr) !important; }
   a.kz-todo-up { display: flex; align-items: center; gap: 8px; padding: 10px 4px; color: var(--kz-soft); text-decoration: none; font: 700 14px/1 var(--kz-sans); }
   a.kz-todo-up[hidden] { display: none; }
   a.kz-todo-up b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--s2); display: inline-grid; place-items: center; font-size: 12px; }
   a.kz-todo-up i { width: 7px; height: 7px; margin-left: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
-
 
   /* v88 · designer pass: surfaces instead of outlines, one quiet edge only where it carries meaning */
   .kz49 :is(.kz-todo, .kz-planbtn, .kz-week7 button, .kz-pcard, .kz-grow, .kz-goal, .kz-qstrip, .kz-plancard, .kz-fold, .kz-xprules, .kz-visitor, .kz-pp-list, .kz-tsec-add, .kz-pv-list li, .kz-rankcard, .kz-card49, .kz-calday, .kz-refhead, .kz-wknav button, .kz-todo-empty, .kz-collcell, .kz-wildcell, .kz-balcard, .kz-tiles3 > div, .kz-shieldrow, .kz-brbar) { border-color: transparent !important; }

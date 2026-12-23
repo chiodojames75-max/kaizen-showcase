@@ -1,4 +1,0 @@
-/* Nov 6: the old "now → next" picture card is gone (both pictures were the same mountain, and "At the base" contradicted the feet climbed).
-   Its one useful line, the next checkpoint, sits under the stat tiles instead (kzgpx-1106.js). */
-html body .kzgp:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
-html body .kzgpx-next:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { margin: 10px 0 2px !important; padding: 0 !important; text-align: center !important; font: 600 15px/1.3 -apple-system, Inter, sans-serif !important; letter-spacing: .01em !important; color: #E8C25A !important; }

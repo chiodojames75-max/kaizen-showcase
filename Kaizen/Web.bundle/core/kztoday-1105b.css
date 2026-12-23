@@ -1,4 +1,0 @@
-/* Nov 5 (James): on Today, a long task shows on one line and ends in "…" (the full text is still in Plan and its editor).
-   b: the text box hugs the words (inline-block) so the hand-drawn X on a done task fits the words, not the whole row. */
-html body .kz-plan-list > li > span:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { min-width: 0 !important; overflow: visible !important; }
-html body .kz-plan-list > li > span > i.kz-tx:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: inline-block !important; vertical-align: middle; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 100% !important; width: auto !important; }

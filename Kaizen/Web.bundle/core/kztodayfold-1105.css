@@ -1,4 +1,0 @@
-/* Nov 5: Today folds done to-dos like the Plan tab (kztodayfold-1105.js) */
-html body .kz-plan-list > li.kztf-hide:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
-html body .kz-plancard > .kztf-top:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { margin: 2px 0 6px !important; padding: 0 !important; }
-html body .kz-plancard > .kztf-top[hidden]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }

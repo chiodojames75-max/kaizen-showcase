@@ -1,3 +1,0 @@
-/* Nov 5 (James): the goal page's mountain drops the "N DAYS TO THE TOP" and "DAY N · +1 SHIELD" tags; the numbers under it
-   say the same. Only on climbing goals (checkpoint dots); a long-term goal's step labels stay. YOU and the flag stay. */
-html body .kzmx-sc:has(> .kzmx-cp) > .kzmx-lab:not(.you):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }

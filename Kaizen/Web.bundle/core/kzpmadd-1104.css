@@ -1,3 +1,0 @@
-/* Nov 4: Plan tomorrow no longer shows the old multiplier tiers (2 / 4 / 6 / 8 / 10+), which read like a cap.
-   An older rule shows them with a 20-id chain, so this one carries a longer one. */
-html body .kz-planmodal .kz-tiers:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }

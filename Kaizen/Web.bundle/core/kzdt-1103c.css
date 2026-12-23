@@ -1,8 +1,0 @@
-/* Nov 3 c · Done today tiles: the goal's real climb (kzdt-1103c.js) */
-html body #kz-today-s1 .kz-goal.is-done > .kzt-th.kzdt:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { width: 48px !important; height: 48px !important; border-radius: 12px !important; background: #141416 !important; background-image: none !important; box-shadow: none !important; padding: 0 !important; overflow: hidden !important; }
-html body #kz-today-s1 .kz-goal.is-done > .kzt-th.kzdt > img:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }
-html body #kz-today-s1 .kz-goal > .kzt-th > .kzdt-w:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none; }
-html body #kz-today-s1 .kz-goal.is-done > .kzt-th.kzdt > .kzdt-w:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: block !important; position: absolute !important; inset: 0 !important; }
-html body #kz-today-s1 .kzt-th .kzdt-w > img:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; border-radius: 0 !important; display: block !important; }
-html body #kz-today-s1 .kzt-th .kzdt-w > svg:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden !important; }
-html body #kz-today-s1 :is(.kz-leaf, .kz-leafp, .kz-leaf-ring, .kz-leaf-sparks, .kz-leaffall):not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { display: none !important; }

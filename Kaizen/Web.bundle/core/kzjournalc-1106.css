@@ -1,9 +1,0 @@
-/* Nov 6 · Journal in the new look (James: "do the same for these two tabs"): no gold or orange, the selected tab is a
-   quiet gray, Nov 6 later: James wants Reflections entries to look like Notes and Quotes, so the entries keep their orange bar. */
-html body .kz-journal49 .kz-chip:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: none !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; color: #A1A1A6 !important; }
-html body .kz-journal49 .kz-chip.on:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
-html body .kz-journal49 .kz-chip[aria-selected="true"]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
-html body .kz-journal49 .kz-chip[aria-pressed="true"]:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q),
-html body .kz-journal49 .kz-chip.sel:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #3A3A3C !important; background-image: none !important; color: #F5F5F7 !important; box-shadow: none !important; }
-html body .kz-journal49 .kz-j2-today .kz-j2-k:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { color: #8E8E93 !important; }
-html body .kz-journal49 .kz-j2-today:not(#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q#Q) { background: #161618 !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }

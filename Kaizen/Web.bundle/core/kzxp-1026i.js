@@ -30,22 +30,9 @@
     { id: 'legend', name: 'Legend', xp: 25000, tier: 'mythic' }, { id: 'immortal', name: 'Immortal', xp: 40000, tier: 'mythic' }
   ];
   K.TIER_NAMES = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mythic: 'Mythic' };
-  // XP (halved from the first version so unlocks take real effort):
-  // goal checked off +5 · every goal done that day +10 · finished day plan pays its points · daily question +3 · quote rating +1
-  K.XP = { check: 5, full: 10, journal: 5, rate: 5, todo: 3 };
-  K.xp = function () {
-    var tk0 = K.key(K.today()), c = K._xpc; if (c && c.v === K._rover() && c.d === tk0) return c.x + (+window.KZ_DEV_XP || 0); /* Oct 22: memoized until data or the day changes */
-    var d = K._getRO('done', {}) || {}, x = 0, id, k, days = {};
-    for (id in d) for (k in (d[id] || {})) { x += K.XP.check; days[k] = 1; }
-    for (k in days) { var di = K.dayInfo ? K.dayInfo(k) : null; if (di && di.status === 'full') x += K.XP.full; }
-    if (K.planPointsTotal) x += K.planPointsTotal();
-    if (K.todoXP) x += K.todoXP();
-    var j = K.get('journal', {}) || {}, r = K.get('rate', {}) || {};
-    for (k in j) if (j[k]) x += K.XP.journal; for (k in r) if (r[k]) x += K.XP.rate;
-    K._xpc = { v: K._rover(), d: tk0, x: x };
-    return x + (+window.KZ_DEV_XP || 0);
-  };
-  K.unlockLabel = function (n) { return n.toLocaleString() + ' XP'; };
+  // Dec 21: XP is gone. Water replaced it (kzwater), so anything old that still asks gets lifetime water.
+  K.xp = function () { return K.water ? K.water.lifetime() : 0; };
+  K.unlockLabel = function (n) { return K.water ? K.water.oz(n) : String(n); };
   K.rank = function (xp) {
     xp = xp == null ? K.xp() : xp; var i = 0; K.RANKS.forEach(function (r, n) { if (xp >= r.xp) i = n; });
     var cur = K.RANKS[i], nx = K.RANKS[i + 1] || null;
@@ -64,8 +51,8 @@
   };
   // Wildlife, by rank. It lives in your tree while the tree is healthy and big enough (a Sapling+).
   K.ANIMALS = [
-    { id: 'robin', name: 'Robin', rank: 'sapling', bird: ['#6B4A32', '#E8793A', '#4A3222'] }, { id: 'squirrel', name: 'Squirrel', rank: 'grower' },
-    { id: 'bluebird', name: 'Bluebird', rank: 'gardener', bird: ['#3E6FC4', '#E9A15A', '#284A8A'] },
+    { id: 'robin', name: 'Robin', rank: 'sapling', bird: ['#62573A', '#D5B259', '#443C27'] }, { id: 'squirrel', name: 'Squirrel', rank: 'grower' },
+    { id: 'bluebird', name: 'Bluebird', rank: 'gardener', bird: ['#3E6FC4', '#D6B970', '#284A8A'] },
     { id: 'goldfinch', name: 'Goldfinch', rank: 'arborist', bird: ['#B9952A', '#F2D25C', '#2A2A2A'] }, { id: 'tanager', name: 'Scarlet tanager', rank: 'forester', bird: ['#E0261C', '#F04A3A', '#141414'] },
     { id: 'cardinal', name: 'Cardinal', rank: 'warden', bird: ['#C8252C', '#E8574F', '#7A1418'] }, { id: 'bluejay', name: 'Blue jay', rank: 'sage', bird: ['#4A7FD0', '#E8EEF5', '#1E3A6E'] },
     { id: 'raven', name: 'Raven', rank: 'elder', bird: ['#1A1C22', '#3A3E48', '#0A0B0E'] }, { id: 'owl', name: 'Snowy owl', rank: 'mythic', bird: ['#F2F2EE', '#D9D9D2', '#9A9A92'] },
@@ -75,10 +62,10 @@
   var VISIT_AT = { robin: 100, squirrel: 500 }; K.ANIMALS.forEach(function (a) { if (VISIT_AT[a.id]) a.at = VISIT_AT[a.id]; }); /* Oct 21 */
   var BIRD = function (fill) { return '<path d="M4 14c3 0 5-2 7-5 1.5-2.2 4-3 6-2l3 1-3 1c0 4-3 8-9 8-2 0-3.5-1-4-3z" fill="' + fill + '"/><circle cx="16.5" cy="8.4" r=".9" fill="#0B1020"/>'; };
   K.ANIMAL_ICON = {
-    squirrel: '<path d="M17 4c3 1 4 5 2 8-1 1.5-3 2-3 4v4H8c-2 0-3-1.5-3-3 0-2 2-3 4-3 0-3 2-4 4-4 0-3 2-5 4-6z" fill="#B86A34"/>',
-    nest: '<path d="M3 12h18c-1 5-5 8-9 8s-8-3-9-8z" fill="#7A5230"/><circle cx="9" cy="10" r="2" fill="#A9D4E8"/><circle cx="14" cy="9.5" r="2" fill="#B9DEEE"/>'
+    squirrel: '<path d="M17 4c3 1 4 5 2 8-1 1.5-3 2-3 4v4H8c-2 0-3-1.5-3-3 0-2 2-3 4-3 0-3 2-4 4-4 0-3 2-5 4-6z" fill="#A98E4B"/>',
+    nest: '<path d="M3 12h18c-1 5-5 8-9 8s-8-3-9-8z" fill="#70613B"/><circle cx="9" cy="10" r="2" fill="#A9D4E8"/><circle cx="14" cy="9.5" r="2" fill="#B9DEEE"/>'
   };
-  K.ANIMALS.forEach(function (a) { if (a.bird) K.ANIMAL_ICON[a.id] = BIRD(a.bird[1] === '#E8793A' ? '#C8693A' : a.bird[0] === '#1A1C22' ? '#3A3E48' : a.bird[0]); });
+  K.ANIMALS.forEach(function (a) { if (a.bird) K.ANIMAL_ICON[a.id] = BIRD(a.bird[1] === '#D5B259' ? '#B89B52' : a.bird[0] === '#1A1C22' ? '#3A3E48' : a.bird[0]); });
   K.ANIMALS.length = 0; K.STARTERS = []; // Oct 26 i: animals removed (was kznoanimal-1026h.js)
   K.animalsMet = function (G, xp) {
     var seen = K.get('unlocked', {}) || {}, out = {}; xp = xp == null ? K.xp() : xp;

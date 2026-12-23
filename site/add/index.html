@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Add me on Kaizen</title>
+<meta name="description" content="A friend wants to keep each other going on Kaizen.">
+<meta property="og:title" content="Add me on Kaizen">
+<meta property="og:description" content="Build habits together. Friends see your progress, never what your habit is.">
+<meta property="og:image" content="https://kaizengrow.app/add/og.png">
+<meta property="og:url" content="https://kaizengrow.app/add/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6844273269">
+<link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--g:#EBC055;--gr:#6FD7FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;min-height:100%}
+body{font:500 16px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.bg{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:min(520px,120vw);opacity:.07;pointer-events:none}
+.glow{position:fixed;left:50%;top:-140px;transform:translateX(-50%);width:640px;height:420px;background:radial-gradient(closest-side,rgba(63,169,255,.2),transparent);pointer-events:none}
+main{position:relative;max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 56px) 20px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center}
+.pair{display:flex;justify-content:center;align-items:center;margin-bottom:24px}
+.ring{width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(#7DF0FF,#1D6BFF)}
+.ring span{width:100%;height:100%;border-radius:50%;background:#101012;display:grid;place-items:center;font:800 34px -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;color:var(--g);border:3px solid #000}
+.ico{width:66px;height:66px;border-radius:16px;margin-left:-14px;box-shadow:0 0 0 4px #000,0 0 0 5px #2c2c30}
+h1{font:800 30px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;letter-spacing:-.02em}h1 b{color:var(--g);font-weight:800}
+.sub{color:#a1a1aa;font-size:16px;margin:12px auto 0;max-width:22em}
+ul{list-style:none;margin:28px 0 0;display:grid;gap:12px;text-align:left}
+li{display:flex;gap:12px;align-items:center;color:#e4e4e7;font-size:15px}
+li i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(63,169,255,.16);color:var(--gr);font-style:normal;font-weight:800;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:18px;margin-top:30px;font:800 17px -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;text-decoration:none;color:#FFF7E0;background:linear-gradient(160deg,rgba(255,214,110,.62),rgba(235,192,85,.34) 55%,rgba(200,150,50,.26));box-shadow:inset 0 0 0 1px rgba(255,222,140,.65),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.18),0 0 18px rgba(235,192,85,.28),0 8px 22px rgba(0,0,0,.4)}
+.btn2{display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;margin-top:12px;font:700 16px -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14)}
+.fine{color:rgba(235,235,245,.6);font-size:13px;margin-top:16px;line-height:1.45}
+.btn:focus-visible,.btn2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style></head><body>
+<div class="glow"></div>
+<svg class="bg" viewBox="56 52 88 78" aria-hidden="true"><path d="M64 122 H136 L100 60 L82 91" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/></svg>
+<main>
+  <div class="pair"><div class="ring"><span id="ini">K</span></div><img class="ico" src="/add/icon.png" alt="Kaizen app icon"></div>
+  <h1 id="h"><b>A friend</b> wants to be<br>friends on Kaizen</h1>
+  <p class="sub">Build habits and keep each other going.</p>
+  <ul>
+    <li><i>✓</i>Grow your tree, see theirs</li>
+    <li><i>✓</i>Cheer and nudge each other</li>
+    <li><i>✓</i>They see your progress, never what your habit is</li>
+  </ul>
+  <a class="btn" id="open" href="kaizengrow://add">I have Kaizen. Open it</a>
+  <a class="btn2" href="/">Get Kaizen</a>
+  <p class="fine" id="fine">Kaizen is in early access on iPhone. After you get it, tap the invite link again.</p>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), u=(q.get('u')||'').toLowerCase();
+  if(!u){var m=location.pathname.match(/\/add\/([a-z0-9._]{3,20})\/?$/i);if(m)u=m[1].toLowerCase();}
+  if(!/^[a-z0-9._]{3,20}$/.test(u)) u='';
+  if(!u) return;
+  document.getElementById('ini').textContent=u.charAt(0).toUpperCase();
+  var h=document.getElementById('h'); h.innerHTML='';
+  var b=document.createElement('b'); b.textContent='@'+u; h.appendChild(b);
+  h.appendChild(document.createTextNode(' wants to be')); h.appendChild(document.createElement('br')); h.appendChild(document.createTextNode('friends on Kaizen'));
+  document.title='Add @'+u+' on Kaizen';
+  document.getElementById('open').href='kaizengrow://add?u='+encodeURIComponent(u);
+})();
+</script>
+</body></html>
